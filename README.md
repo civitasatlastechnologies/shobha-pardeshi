@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shobha Sunil Pardeshi — Corporator Website
 
-## Getting Started
+Bilingual (English / मराठी) website for Shobha Sunil Pardeshi, BJP Corporator of
+Ward 13, Talegaon Dabhade. Built with Next.js 15 (App Router), TypeScript,
+Tailwind CSS v3, Framer Motion, next-intl, PostgreSQL + Prisma, NextAuth v5 and
+Cloudinary uploads. Deployable on Vercel.
 
-First, run the development server:
+> **Designed & Developed by Civitas Atlas Technologies, Pune.**
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. English pages are served at `/`, `/gallery`,
+`/journey`, `/contact`, `/admin`; Marathi lives under the `/mr` prefix and the
+header toggle (English / मराठी) switches locales.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build (works with no `DATABASE_URL`, using fallback content) |
+| `npm run lint` | ESLint |
+| `npx prisma generate` | Generate the Prisma client |
+| `npx prisma migrate dev` | Create/apply a development migration |
+| `npm run db:push` | Push `prisma/schema.prisma` to the database |
+| `npm run db:seed` | Seed settings, works, journey, gallery and admin user |
 
-## Learn More
+The seed and database scripts are wired up with the Prisma layer; the site
+renders seed-equivalent fallback content whenever `DATABASE_URL` is absent, so
+builds and previews never require a live database.
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy `.env.example` to `.env` and fill in the values:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection string (Prisma) |
+| `NEXTAUTH_SECRET` / `NEXTAUTH_URL` | NextAuth admin session signing and base URL |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary uploads (10MB limit) |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Public cloud name for media URLs |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Credentials seeded for the admin login (`admin@example.com` / `ChangeMe#2025` placeholders — always change them) |
 
-## Deploy on Vercel
+## Database setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npx prisma generate
+npx prisma migrate dev
+npm run db:seed
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment (Vercel)
+
+1. Push the repository to your Git host and import it in Vercel.
+2. Set every environment variable from the table above in the Vercel project
+   settings (use the production PostgreSQL and Cloudinary credentials, and
+   replace the placeholder admin credentials before seeding).
+3. Deploy — `vercel.json` pins the framework (`nextjs`) and the Mumbai region
+   (`bom1`).
+4. Run `npx prisma migrate deploy` and `npm run db:seed` against the production
+   database once, with production admin credentials in the environment.
+
+## Admin
+
+`/admin` hosts the content management panel (login, site settings, works,
+journey milestones, gallery, testimonials and contact submissions). All
+editable content is available in both English and Marathi; images and videos
+are uploaded through Cloudinary with a 10MB per-file limit.

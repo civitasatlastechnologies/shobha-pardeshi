@@ -1,0 +1,54 @@
+{
+  "nav": {
+    "siteName": "Shobha Sunil Pardeshi",
+    "home": "Home",
+    "gallery": "Gallery",
+    "journey": "Journey",
+    "contact": "Contact",
+    "admin": "Admin"
+  },
+  "language": {
+    "toggleLabel": "Change language",
+    "english": "English",
+    "marathi": "मराठी"
+  },
+  "home": {
+    "heroName": "Shobha Sunil Pardeshi",
+    "heroRole": "Corporator, Ward 13, Talegaon Dabhade",
+    "heroParty": "Bharatiya Janata Party",
+    "heroTagline": "Serving the people of Ward 13 with dedication — accessible leadership, social work and development for every citizen."
+  },
+  "pages": {
+    "galleryTitle": "Gallery",
+    "gallerySubtitle": "Photos and videos of public work, events and social initiatives.",
+    "journeyTitle": "My Journey",
+    "journeySubtitle": "From the first election in 2020 to becoming Corporator of Ward 13 — roles, milestones and social work.",
+    "contactTitle": "Contact & Office Address",
+    "contactSubtitle": "Reach out to the corporator office for ward issues, suggestions and help.",
+    "adminTitle": "Admin",
+    "adminSubtitle": "Content management area for the website administrator.",
+    "placeholder": "Content coming soon. — PLACEHOLDER"
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "connect": "Connect",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "whatsapp": "WhatsApp",
+    "office": "Corporator Office, Ward 13",
+    "address": "Talegaon Dabhade, Maharashtra — PLACEHOLDER",
+    "phone": "Phone: PLACEHOLDER",
+    "about": "About",
+    "affiliation": "Shobha Sunil Pardeshi is a proud Bharatiya Janata Party (BJP) corporator.",
+    "officeHours": "Office Hours: PLACEHOLDER",
+    "copyright": "© Shobha Sunil Pardeshi. All rights reserved.",
+    "credit": "Designed & Developed by Civitas Atlas Technologies, Pune",
+    "affiliationNote": "BJP | Ward 13, Talegaon Dabhade"
+  },
+  "common": {
+    "placeholder": "PLACEHOLDER",
+    "comingSoon": "Coming soon.",
+    "notFound": "Page not found.",
+    "backHome": "Back to home"
+  }
+}
