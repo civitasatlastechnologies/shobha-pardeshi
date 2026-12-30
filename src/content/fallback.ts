@@ -141,9 +141,9 @@ export const fallbackSettings: SiteSettingData[] = [
   {
     key: "embeds.map",
     valueEn:
-      "https://maps.google.com/maps?q=Talegaon+Dabhade+Nagar+Parishad,+Talegaon+Dabhade,+Maharashtra+410506&output=embed&z=16",
+      "https://maps.google.com/maps?q=18.729,73.676&output=embed&z=15",
     valueMr:
-      "https://maps.google.com/maps?q=Talegaon+Dabhade+Nagar+Parishad,+Talegaon+Dabhade,+Maharashtra+410506&output=embed&z=16",
+      "https://maps.google.com/maps?q=18.729,73.676&output=embed&z=15",
   },
   {
     // Rendered below the journey timeline; editable through Admin settings.

@@ -6,6 +6,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ThemeProvider from "@/components/ThemeProvider";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -24,11 +25,6 @@ export const metadata: Metadata = {
     "Official website of Shobha Sunil Pardeshi, BJP Corporator of Ward 13, Talegaon Dabhade. Works, gallery, journey and office contact details.",
 };
 
-// No generateStaticParams here on purpose: every page below this layout is
-// either force-dynamic (public content pages) or auth-guarded (admin), so the
-// [locale] segment always renders per request and no admin shell is ever
-// captured into the static prerender manifest.
-
 export default async function LocaleLayout({
   children,
   params,
@@ -46,16 +42,18 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} dir="ltr">
+    <html lang={locale} dir="ltr" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-navy text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen`}
       >
         <NextIntlClientProvider messages={messages}>
-          <Header />
-          <main className="flex min-h-[calc(100vh-8rem)] flex-col">
-            {children}
-          </main>
-          <Footer />
+          <ThemeProvider>
+            <Header />
+            <main className="bjp-bg flex min-h-[calc(100vh-8rem)] flex-col pt-20">
+              {children}
+            </main>
+            <Footer />
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

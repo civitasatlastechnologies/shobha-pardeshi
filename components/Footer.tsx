@@ -3,8 +3,6 @@ import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { Link } from "@/i18n/navigation";
 import { getSetting } from "@/src/lib/content";
 
-// Server component so the footer reads social/contact values from the content
-// layer (database rows or fallback constants) instead of hard-coded hrefs.
 const FOOTER_LINKS = [
   { href: "/", key: "home" },
   { href: "/gallery", key: "gallery" },
@@ -13,10 +11,9 @@ const FOOTER_LINKS = [
   { href: "/admin", key: "admin" },
 ] as const;
 
-// Placeholder values (containing the PLACEHOLDER marker) intentionally render
-// as inert '#' links until real URLs are entered in the admin settings.
 function safeHref(url: string): string {
-  if (!url || url.includes("PLACEHOLDER") || !/^https?:\/\//i.test(url)) return "#";
+  if (!url || url.includes("PLACEHOLDER") || !/^https?:\/\//i.test(url))
+    return "#";
   return url;
 }
 
@@ -46,8 +43,12 @@ export default async function Footer() {
       : "#";
 
   return (
-    <footer className="border-t border-white/10 bg-navy/80 backdrop-blur-md">
+    <footer className="bg-navy text-white">
+      {/* BJP gradient top bar */}
+      <div className="bjp-gradient h-1.5 w-full" aria-hidden />
+
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
+        {/* Quick Links */}
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-saffron">
             {t("quickLinks")}
@@ -55,7 +56,7 @@ export default async function Footer() {
           <ul className="mt-3 space-y-2 text-sm text-white/80">
             {FOOTER_LINKS.map(({ href, key }) => (
               <li key={key}>
-                <Link href={href} className="hover:text-saffron">
+                <Link href={href} className="hover:text-saffron transition-colors">
                   {tNav(key)}
                 </Link>
               </li>
@@ -63,6 +64,7 @@ export default async function Footer() {
           </ul>
         </div>
 
+        {/* Connect & Contact */}
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-saffron">
             {t("connect")}
@@ -71,21 +73,21 @@ export default async function Footer() {
             <a
               href={safeHref(facebook)}
               aria-label={t("facebook")}
-              className="rounded-full bg-white/10 p-2.5 text-white ring-1 ring-white/20 transition-colors hover:text-saffron"
+              className="rounded-full bg-white/10 p-2.5 text-white ring-1 ring-white/20 transition-colors hover:bg-[#1877F2]/30 hover:text-[#1877F2]"
             >
               <FaFacebookF />
             </a>
             <a
               href={safeHref(instagram)}
               aria-label={t("instagram")}
-              className="rounded-full bg-white/10 p-2.5 text-white ring-1 ring-white/20 transition-colors hover:text-saffron"
+              className="rounded-full bg-white/10 p-2.5 text-white ring-1 ring-white/20 transition-colors hover:bg-pink-500/30 hover:text-pink-400"
             >
               <FaInstagram />
             </a>
             <a
               href={whatsappHref}
               aria-label={t("whatsapp")}
-              className="rounded-full bg-white/10 p-2.5 text-white ring-1 ring-white/20 transition-colors hover:text-saffron"
+              className="rounded-full bg-white/10 p-2.5 text-white ring-1 ring-white/20 transition-colors hover:bg-bjpgreen/30 hover:text-bjpgreen"
             >
               <FaWhatsapp />
             </a>
@@ -99,6 +101,7 @@ export default async function Footer() {
           </p>
         </div>
 
+        {/* About */}
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-saffron">
             {t("about")}

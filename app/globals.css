@@ -3,26 +3,112 @@
 @tailwind utilities;
 
 :root {
-  --background: #0f172a;
-  --foreground: #ffffff;
+  --saffron: #FF6B00;
+  --bjpgreen: #138808;
+  --navy: #0F172A;
+  --cream: #FFF8F0;
+}
+
+/* ── Light mode ── */
+.light {
+  --bg-primary: #FFF8F0;
+  --bg-secondary: #FFF1E0;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --glass-bg: rgba(255,255,255,0.65);
+  --glass-border: rgba(255,107,0,0.25);
+  --glass-shadow: rgba(255,107,0,0.12);
+}
+
+/* ── Dark mode ── */
+.dark {
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --text-primary: #FFF8F0;
+  --text-secondary: #CBD5E1;
+  --glass-bg: rgba(15,23,42,0.75);
+  --glass-border: rgba(255,107,0,0.20);
+  --glass-shadow: rgba(0,0,0,0.40);
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
 }
 
-@layer components {
-  .glass-card {
-    @apply rounded-2xl bg-white/10 p-6 shadow-lg shadow-black/20 ring-1 ring-white/20 backdrop-blur-md;
-  }
+/* ── BJP 70/30 geometric background ── */
+.bjp-bg {
+  background:
+    linear-gradient(135deg, rgba(255,107,0,0.07) 0%, transparent 50%),
+    linear-gradient(225deg, rgba(19,136,8,0.07) 0%, transparent 50%),
+    var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
 
-  .glass-nav {
-    @apply bg-white/10 ring-1 ring-white/20 backdrop-blur-md;
-  }
+.bjp-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      60deg,
+      rgba(255,107,0,0.04) 0px,
+      rgba(255,107,0,0.04) 1px,
+      transparent 1px,
+      transparent 60px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      rgba(19,136,8,0.04) 0px,
+      rgba(19,136,8,0.04) 1px,
+      transparent 1px,
+      transparent 60px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
 
-  .saffron-gradient {
-    @apply bg-gradient-to-r from-saffron via-orange-400 to-amber-300;
-  }
+/* ── Glassmorphism cards ── */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+}
+
+.glass-nav {
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ── Saffron gradient ── */
+.saffron-gradient {
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C38 50%, #FFB347 100%);
+}
+
+/* ── Green gradient ── */
+.green-gradient {
+  background: linear-gradient(135deg, #0d5c05 0%, #138808 50%, #1aaa0a 100%);
+}
+
+/* ── BJP gradient (saffron → green) ── */
+.bjp-gradient {
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C38 40%, #138808 100%);
+}
+
+/* ── Geometric decorative circle ── */
+.geo-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid;
+  pointer-events: none;
+  opacity: 0.15;
 }

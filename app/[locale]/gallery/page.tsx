@@ -51,13 +51,14 @@ export default async function GalleryPage({
   const whatsappHref = `https://wa.me/${contactWhatsapp.replace(/\D/g, "")}`;
 
   return (
-    <section className="flex flex-1 flex-col px-4 py-16">
+    <section className="bjp-bg relative flex flex-1 flex-col px-4 py-16">
       <SectionHeading
         title={t("pages.galleryTitle")}
         subtitle={t("pages.gallerySubtitle")}
       />
 
       <div className="mx-auto w-full max-w-6xl space-y-16">
+        {/* Photos */}
         <AnimatedSection>
           <SectionHeading
             title={t("gallerySections.photosTitle")}
@@ -71,7 +72,7 @@ export default async function GalleryPage({
                 className="glass-card group overflow-hidden p-0"
               >
                 {isPlaceholderUrl(photo.url) ? (
-                  <div className="flex aspect-square w-full items-center justify-center border-b border-dashed border-white/25 bg-white/5 p-3 text-center text-[11px] leading-snug text-white/60">
+                  <div className="flex aspect-square w-full items-center justify-center border-b border-dashed border-white/25 bg-white/5 p-3 text-center text-[11px] leading-snug text-[var(--text-secondary)]">
                     {t("gallerySections.photoPlaceholder")}
                   </div>
                 ) : (
@@ -82,7 +83,7 @@ export default async function GalleryPage({
                     className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-110"
                   />
                 )}
-                <figcaption className="p-3 text-xs text-white/75">
+                <figcaption className="p-3 text-xs text-[var(--text-secondary)]">
                   {captionFor(photo, locale)}
                 </figcaption>
               </figure>
@@ -90,6 +91,7 @@ export default async function GalleryPage({
           </div>
         </AnimatedSection>
 
+        {/* Videos */}
         <AnimatedSection>
           <SectionHeading
             title={t("gallerySections.videosTitle")}
@@ -100,7 +102,7 @@ export default async function GalleryPage({
             {videos.map((video) => (
               <figure key={video.id} className="glass-card">
                 {isPlaceholderUrl(video.url) ? (
-                  <div className="flex aspect-video w-full items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 text-center text-sm text-white/60">
+                  <div className="flex aspect-video w-full items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 text-center text-sm text-[var(--text-secondary)]">
                     {t("gallerySections.videoPlaceholder")}
                   </div>
                 ) : (
@@ -113,7 +115,7 @@ export default async function GalleryPage({
                     allowFullScreen
                   />
                 )}
-                <figcaption className="mt-3 text-xs text-white/75">
+                <figcaption className="mt-3 text-xs text-[var(--text-secondary)]">
                   {captionFor(video, locale)}
                 </figcaption>
               </figure>
@@ -121,15 +123,20 @@ export default async function GalleryPage({
           </div>
         </AnimatedSection>
 
+        {/* Facebook section */}
         <AnimatedSection>
           <GlassCard>
-            <h3 className="text-lg font-semibold text-white">
-              {t("gallerySections.instagramTitle")}
+            <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+              {t("gallerySections.facebookTitle")}
             </h3>
             <div className="mt-4">
+              {/* Profile card */}
               <div className="mb-4 flex items-center justify-between gap-4 flex-wrap">
                 <div className="flex items-center gap-3">
-                  <div className="overflow-hidden rounded-full ring-2 ring-saffron/60" style={{width: 56, height: 56}}>
+                  <div
+                    className="overflow-hidden rounded-full ring-2 ring-[#1877F2]/60"
+                    style={{ width: 56, height: 56 }}
+                  >
                     <Image
                       src="/shobha-logo.jpg"
                       alt="Shobha Pardeshi"
@@ -138,25 +145,92 @@ export default async function GalleryPage({
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <span className="font-bold text-white">@shobha_pardeshi</span>
+                  <div>
+                    <p className="font-bold text-[var(--text-primary)]">
+                      Shobha Pardeshi
+                    </p>
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      facebook.com/shoba.pardeshi
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="https://www.facebook.com/shoba.pardeshi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1877F2] px-6 py-2.5 text-sm font-semibold text-white shadow transition-opacity hover:opacity-90"
+                >
+                  <FaFacebookF />
+                  {locale === "mr" ? "फेसबुक पेज पहा" : "Visit Facebook Page"}
+                </a>
+              </div>
+              {/* Facebook Page iframe */}
+              <div className="max-w-sm mx-auto rounded-2xl overflow-hidden">
+                <iframe
+                  src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshoba.pardeshi&tabs=timeline&width=340&height=500&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"
+                  width="100%"
+                  height="500"
+                  style={{ border: "none", overflow: "hidden" }}
+                  scrolling="no"
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  allowFullScreen
+                  title="Facebook Page"
+                  loading="lazy"
+                />
+              </div>
+              <p className="mt-2 text-xs text-center opacity-60 text-[var(--text-secondary)]">
+                {locale === "mr"
+                  ? "फीड लोड न झाल्यास वरील बटणावर क्लिक करा."
+                  : "If the feed does not load, click the button above to visit the page directly."}
+              </p>
+            </div>
+          </GlassCard>
+        </AnimatedSection>
+
+        {/* Instagram section */}
+        <AnimatedSection>
+          <GlassCard>
+            <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+              {t("gallerySections.instagramTitle")}
+            </h3>
+            <div className="mt-4">
+              <div className="mb-4 flex items-center justify-between gap-4 flex-wrap">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="overflow-hidden rounded-full ring-2 ring-saffron/60"
+                    style={{ width: 56, height: 56 }}
+                  >
+                    <Image
+                      src="/shobha-logo.jpg"
+                      alt="Shobha Pardeshi"
+                      width={56}
+                      height={56}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <span className="font-bold text-[var(--text-primary)]">
+                    @shobha_pardeshi
+                  </span>
                 </div>
                 <a
                   href="https://www.instagram.com/shobha_pardeshi/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-navy saffron-gradient shadow transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-white saffron-gradient shadow transition-opacity hover:opacity-90"
                 >
-                  {locale === "mr" ? "इन्स्टाग्राम वर फॉलो करा" : "Follow on Instagram"}
+                  {locale === "mr"
+                    ? "इन्स्टाग्राम वर फॉलो करा"
+                    : "Follow on Instagram"}
                 </a>
               </div>
               {isPlaceholderUrl(instagramEmbed) ? (
-                <div className="flex h-80 w-full items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 text-center text-sm text-white/60">
+                <div className="flex h-80 w-full items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 text-center text-sm text-[var(--text-secondary)]">
                   {t("gallerySections.embedPlaceholder")}
                 </div>
               ) : (
                 <div className="rounded-2xl overflow-hidden">
                   <iframe
-                    src={instagramEmbed}
+                    src="https://www.instagram.com/shobha_pardeshi/embed/"
                     width="100%"
                     height="480"
                     frameBorder="0"
@@ -167,60 +241,33 @@ export default async function GalleryPage({
                   />
                 </div>
               )}
+              <p className="mt-2 text-xs text-center opacity-60 text-[var(--text-secondary)]">
+                {locale === "mr"
+                  ? "फीड लोड न झाल्यास वरील बटणावर क्लिक करा."
+                  : "If the feed does not load, click the button above to visit the page directly."}
+              </p>
             </div>
           </GlassCard>
         </AnimatedSection>
 
-        <AnimatedSection>
-          <GlassCard>
-            <h3 className="text-lg font-semibold text-white">
-              {t("gallerySections.facebookTitle")}
-            </h3>
-            <div className="mt-4">
-              <div className="w-full max-w-lg mx-auto rounded-2xl overflow-hidden shadow-lg">
-                <iframe
-                  src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshoba.pardeshi&tabs=timeline&width=500&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appid="
-                  width="500"
-                  height="500"
-                  style={{border: "none", overflow: "hidden"}}
-                  scrolling="no"
-                  frameBorder="0"
-                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                  allowFullScreen
-                  title="Facebook"
-                />
-              </div>
-              <div className="mt-4 flex justify-center">
-                <a
-                  href="https://www.facebook.com/shoba.pardeshi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-navy saffron-gradient shadow transition-opacity hover:opacity-90"
-                >
-                  <FaFacebookF /> {locale === "mr" ? "फेसबुक पेज पहा" : "Visit Facebook Page"}
-                </a>
-              </div>
-            </div>
-          </GlassCard>
-        </AnimatedSection>
-
+        {/* Social links bar */}
         <AnimatedSection>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
               href={isPlaceholderUrl(socialFacebook) ? "#" : socialFacebook}
-              className="glass-card flex items-center gap-2 text-sm font-medium text-white transition-colors hover:text-saffron"
+              className="glass-card flex items-center gap-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:text-[#1877F2]"
             >
               <FaFacebookF /> {t("gallerySections.openFacebook")}
             </a>
             <a
               href={isPlaceholderUrl(socialInstagram) ? "#" : socialInstagram}
-              className="glass-card flex items-center gap-2 text-sm font-medium text-white transition-colors hover:text-saffron"
+              className="glass-card flex items-center gap-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:text-pink-400"
             >
               <FaInstagram /> {t("gallerySections.openInstagram")}
             </a>
             <a
               href={whatsappHref}
-              className="glass-card flex items-center gap-2 text-sm font-medium text-white transition-colors hover:text-saffron"
+              className="glass-card flex items-center gap-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:text-bjpgreen"
             >
               <FaWhatsapp /> {t("gallerySections.openWhatsApp")}
             </a>

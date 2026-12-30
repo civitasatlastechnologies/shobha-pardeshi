@@ -36,7 +36,7 @@ export default async function ContactPage({
   const whatsappHref = `https://wa.me/${whatsappNumber.replace(/\D/g, "")}`;
 
   return (
-    <section className="relative flex flex-1 flex-col px-4 py-16 pb-24">
+    <section className="bjp-bg relative flex flex-1 flex-col px-4 py-16 pb-24">
       <SectionHeading
         title={t("pages.contactTitle")}
         subtitle={t("pages.contactSubtitle")}
@@ -51,7 +51,7 @@ export default async function ContactPage({
                 {t("contactPage.addressTitle")}
               </h3>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-white/85">
+            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
               {address}
             </p>
           </GlassCard>
@@ -65,7 +65,7 @@ export default async function ContactPage({
                 {t("contactPage.officeHoursTitle")}
               </h3>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-white/85">
+            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
               {officeHours}
             </p>
           </GlassCard>
@@ -76,7 +76,7 @@ export default async function ContactPage({
             <h3 className="text-sm font-semibold uppercase tracking-widest text-saffron">
               {t("contactPage.formTitle")}
             </h3>
-            <p className="mt-2 mb-4 text-xs text-white/60">
+            <p className="mt-2 mb-4 text-xs text-[var(--text-secondary)]">
               {t("contactPage.formSubtitle")}
             </p>
             <ContactForm />
@@ -89,23 +89,21 @@ export default async function ContactPage({
           <SectionHeading title={t("contactPage.mapTitle")} align="left" />
           <GlassCard>
             {isPlaceholderUrl(mapEmbed) ? (
-              <div className="flex h-80 w-full items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 text-center text-sm text-white/60">
+              <div className="flex h-80 w-full items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 text-center text-sm text-[var(--text-secondary)]">
                 {t("contactPage.mapPlaceholder")}
               </div>
             ) : (
-              <div className="rounded-2xl overflow-hidden shadow-lg">
-                <iframe
-                  src={mapEmbed}
-                  title={t("contactPage.mapTitle")}
-                  width="100%"
-                  height="400"
-                  style={{border: 0}}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="block w-full"
-                />
-              </div>
+              <iframe
+                src={mapEmbed}
+                title={t("contactPage.mapTitle")}
+                width="100%"
+                height="450"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block w-full rounded-2xl"
+              />
             )}
           </GlassCard>
         </AnimatedSection>
@@ -114,7 +112,7 @@ export default async function ContactPage({
       <a
         href={whatsappHref}
         aria-label={t("contactPage.whatsappCta")}
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-2xl text-white shadow-lg shadow-black/30 ring-1 ring-white/30 transition-transform hover:scale-105"
+        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-bjpgreen text-2xl text-white shadow-lg shadow-black/30 ring-1 ring-white/30 transition-transform hover:scale-105"
       >
         <FaWhatsapp />
       </a>
