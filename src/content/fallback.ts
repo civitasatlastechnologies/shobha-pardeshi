@@ -82,6 +82,8 @@ export const fallbackSettings: SiteSettingData[] = [
     valueEn: "Shobha Sunil Pardeshi",
     valueMr: "शोभा सुनील परदेशी",
   },
+  { key: "hero.imageUrl", valueEn: "/hero-photo.jpg", valueMr: "/hero-photo.jpg" },
+  { key: "hero.logoUrl", valueEn: "/shobha-logo.jpg", valueMr: "/shobha-logo.jpg" },
   {
     key: "hero.title",
     valueEn: "Corporator, Ward 13, Talegaon Dabhade",
@@ -117,35 +119,31 @@ export const fallbackSettings: SiteSettingData[] = [
     valueMr: "सोमवार – शनिवार, सकाळी १०:०० – सायंकाळी ६:००",
   },
   {
-    // PLACEHOLDER — replace with the official Facebook page URL in Admin settings.
     key: "social.facebook",
-    valueEn: "#PLACEHOLDER_FACEBOOK_URL",
-    valueMr: "#PLACEHOLDER_FACEBOOK_URL",
+    valueEn: "https://www.facebook.com/shoba.pardeshi",
+    valueMr: "https://www.facebook.com/shoba.pardeshi",
   },
   {
-    // PLACEHOLDER — replace with the official Instagram profile URL in Admin settings.
     key: "social.instagram",
-    valueEn: "#PLACEHOLDER_INSTAGRAM_URL",
-    valueMr: "#PLACEHOLDER_INSTAGRAM_URL",
+    valueEn: "https://www.instagram.com/shobha_pardeshi/",
+    valueMr: "https://www.instagram.com/shobha_pardeshi/",
   },
   {
-    // PLACEHOLDER — Instagram embed URL rendered as an iframe on the gallery page.
     key: "embeds.instagram",
-    valueEn: "PLACEHOLDER_INSTAGRAM_EMBED_URL",
-    valueMr: "PLACEHOLDER_INSTAGRAM_EMBED_URL",
+    valueEn: "https://www.instagram.com/shobha_pardeshi/embed",
+    valueMr: "https://www.instagram.com/shobha_pardeshi/embed",
   },
   {
-    // PLACEHOLDER — Facebook page embed URL rendered as an iframe on the gallery page.
     key: "embeds.facebook",
-    valueEn: "PLACEHOLDER_FACEBOOK_EMBED_URL",
-    valueMr: "PLACEHOLDER_FACEBOOK_EMBED_URL",
+    valueEn: "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshoba.pardeshi&tabs=timeline&width=500&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appid=",
+    valueMr: "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshoba.pardeshi&tabs=timeline&width=500&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appid=",
   },
   {
     key: "embeds.map",
     valueEn:
-      "https://www.google.com/maps?q=Talegaon%20Dabhade%2C%20Pune%20410506&output=embed",
+      "https://maps.google.com/maps?q=Talegaon+Dabhade+Nagar+Parishad,+Talegaon+Dabhade,+Maharashtra+410506&output=embed&z=16",
     valueMr:
-      "https://www.google.com/maps?q=Talegaon%20Dabhade%2C%20Pune%20410506&output=embed",
+      "https://maps.google.com/maps?q=Talegaon+Dabhade+Nagar+Parishad,+Talegaon+Dabhade,+Maharashtra+410506&output=embed&z=16",
   },
   {
     // Rendered below the journey timeline; editable through Admin settings.

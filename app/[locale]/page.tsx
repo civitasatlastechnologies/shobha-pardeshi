@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
 import AnimatedSection from "@/components/AnimatedSection";
 import GlassCard from "@/components/GlassCard";
 import SectionHeading from "@/components/SectionHeading";
@@ -55,9 +56,15 @@ export default async function HomePage({
 
         <AnimatedSection className="relative w-full max-w-3xl">
           <GlassCard className="text-center">
-            {/* Party logo placeholder — replace via Admin settings in a later feature. */}
-            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full saffron-gradient text-2xl font-bold text-navy ring-2 ring-saffron/60">
-              BJP
+            <div className="mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-saffron/60 shadow-lg" style={{width: 96, height: 96}}>
+              <Image
+                src="/hero-photo.jpg"
+                alt="Shobha Sunil Pardeshi"
+                width={96}
+                height={96}
+                className="h-full w-full object-cover"
+                priority
+              />
             </div>
             <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
               {heroName}

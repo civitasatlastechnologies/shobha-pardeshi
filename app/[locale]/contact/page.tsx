@@ -93,13 +93,19 @@ export default async function ContactPage({
                 {t("contactPage.mapPlaceholder")}
               </div>
             ) : (
-              <iframe
-                src={mapEmbed}
-                title={t("contactPage.mapTitle")}
-                className="h-80 w-full rounded-xl border border-white/10"
-                loading="lazy"
-                allowFullScreen
-              />
+              <div className="rounded-2xl overflow-hidden shadow-lg">
+                <iframe
+                  src={mapEmbed}
+                  title={t("contactPage.mapTitle")}
+                  width="100%"
+                  height="400"
+                  style={{border: 0}}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="block w-full"
+                />
+              </div>
             )}
           </GlassCard>
         </AnimatedSection>

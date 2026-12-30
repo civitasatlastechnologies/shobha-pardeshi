@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import AnimatedSection from "@/components/AnimatedSection";
 import GlassCard from "@/components/GlassCard";
@@ -25,31 +26,6 @@ function captionFor(item: GalleryItemData, locale: Locale): string {
   return item.captionEn ?? item.captionMr ?? "";
 }
 
-function EmbedFrame({
-  src,
-  title,
-}: {
-  src: string;
-  title: string;
-}) {
-  if (isPlaceholderUrl(src)) {
-    return (
-      <div className="flex h-80 w-full items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 text-center text-sm text-white/60">
-        {title}
-      </div>
-    );
-  }
-  return (
-    <iframe
-      src={src}
-      title={title}
-      className="h-80 w-full rounded-xl border border-white/10"
-      loading="lazy"
-      allowFullScreen
-    />
-  );
-}
-
 export default async function GalleryPage({
   params,
 }: {
@@ -64,10 +40,9 @@ export default async function GalleryPage({
   const photos = items.filter((item) => item.type === "PHOTO");
   const videos = items.filter((item) => item.type === "VIDEO");
 
-  const [instagramEmbed, facebookEmbed, socialFacebook, socialInstagram, contactWhatsapp] =
+  const [instagramEmbed, socialFacebook, socialInstagram, contactWhatsapp] =
     await Promise.all([
       getSetting("embeds.instagram", locale),
-      getSetting("embeds.facebook", locale),
       getSetting("social.facebook", locale),
       getSetting("social.instagram", locale),
       getSetting("contact.whatsapp", locale),
@@ -152,10 +127,46 @@ export default async function GalleryPage({
               {t("gallerySections.instagramTitle")}
             </h3>
             <div className="mt-4">
-              <EmbedFrame
-                src={instagramEmbed}
-                title={t("gallerySections.embedPlaceholder")}
-              />
+              <div className="mb-4 flex items-center justify-between gap-4 flex-wrap">
+                <div className="flex items-center gap-3">
+                  <div className="overflow-hidden rounded-full ring-2 ring-saffron/60" style={{width: 56, height: 56}}>
+                    <Image
+                      src="/shobha-logo.jpg"
+                      alt="Shobha Pardeshi"
+                      width={56}
+                      height={56}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <span className="font-bold text-white">@shobha_pardeshi</span>
+                </div>
+                <a
+                  href="https://www.instagram.com/shobha_pardeshi/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-navy saffron-gradient shadow transition-opacity hover:opacity-90"
+                >
+                  {locale === "mr" ? "इन्स्टाग्राम वर फॉलो करा" : "Follow on Instagram"}
+                </a>
+              </div>
+              {isPlaceholderUrl(instagramEmbed) ? (
+                <div className="flex h-80 w-full items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 text-center text-sm text-white/60">
+                  {t("gallerySections.embedPlaceholder")}
+                </div>
+              ) : (
+                <div className="rounded-2xl overflow-hidden">
+                  <iframe
+                    src={instagramEmbed}
+                    width="100%"
+                    height="480"
+                    frameBorder="0"
+                    scrolling="no"
+                    title="Instagram"
+                    loading="lazy"
+                    className="block w-full"
+                  />
+                </div>
+              )}
             </div>
           </GlassCard>
         </AnimatedSection>
@@ -166,10 +177,29 @@ export default async function GalleryPage({
               {t("gallerySections.facebookTitle")}
             </h3>
             <div className="mt-4">
-              <EmbedFrame
-                src={facebookEmbed}
-                title={t("gallerySections.embedPlaceholder")}
-              />
+              <div className="w-full max-w-lg mx-auto rounded-2xl overflow-hidden shadow-lg">
+                <iframe
+                  src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshoba.pardeshi&tabs=timeline&width=500&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appid="
+                  width="500"
+                  height="500"
+                  style={{border: "none", overflow: "hidden"}}
+                  scrolling="no"
+                  frameBorder="0"
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  allowFullScreen
+                  title="Facebook"
+                />
+              </div>
+              <div className="mt-4 flex justify-center">
+                <a
+                  href="https://www.facebook.com/shoba.pardeshi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-navy saffron-gradient shadow transition-opacity hover:opacity-90"
+                >
+                  <FaFacebookF /> {locale === "mr" ? "फेसबुक पेज पहा" : "Visit Facebook Page"}
+                </a>
+              </div>
             </div>
           </GlassCard>
         </AnimatedSection>

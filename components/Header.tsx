@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import Image from "next/image";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 const NAV_ITEMS = [
@@ -25,9 +26,13 @@ export default function Header() {
     <header className="glass-nav sticky top-0 z-50 border-b border-white/10">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link href="/" className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full saffron-gradient text-xs font-bold text-navy ring-1 ring-saffron/60">
-            BJP
-          </span>
+          <Image
+            src="/shobha-logo.jpg"
+            alt="Shobha Pardeshi"
+            width={48}
+            height={48}
+            className="h-12 w-auto object-contain rounded-full ring-1 ring-saffron/60"
+          />
           <span className="text-sm font-semibold leading-tight text-white">
             {t("siteName")}
           </span>
