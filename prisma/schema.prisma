@@ -1,0 +1,89 @@
+// Prisma schema for the Shobha Sunil Pardeshi corporator website.
+// The site renders seed-equivalent fallback content (src/content/fallback.ts)
+// whenever DATABASE_URL is absent, so builds never require a live database.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MilestoneType {
+  LOSS
+  WORK
+  WIN
+  ROLE
+}
+
+enum GalleryItemType {
+  PHOTO
+  VIDEO
+}
+
+model User {
+  id           String @id @default(cuid())
+  email        String @unique
+  passwordHash String
+  role         String @default("ADMIN")
+}
+
+model SiteSettings {
+  key     String @id
+  valueEn String
+  valueMr String
+}
+
+model WorkItem {
+  id            String  @id @default(cuid())
+  titleEn       String
+  titleMr       String
+  descriptionEn String
+  descriptionMr String
+  imageUrl      String?
+  order         Int     @default(0)
+  visible       Boolean @default(true)
+}
+
+model JourneyMilestone {
+  id             String         @id @default(cuid())
+  year           String
+  titleEn        String
+  titleMr        String
+  descriptionEn  String
+  descriptionMr  String
+  imageUrl       String?
+  order          Int            @default(0)
+  type           MilestoneType
+}
+
+model GalleryItem {
+  id        String          @id @default(cuid())
+  type      GalleryItemType
+  url       String
+  captionEn String?
+  captionMr String?
+  order     Int             @default(0)
+  visible   Boolean         @default(true)
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  message   String
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
+}
+
+model Testimonial {
+  id      String  @id @default(cuid())
+  nameEn  String
+  nameMr  String
+  quoteEn String
+  quoteMr String
+  visible Boolean @default(true)
+  order   Int     @default(0)
+}

@@ -1,0 +1,92 @@
+// Content access layer for every server component. Each helper tries Prisma
+// first (only when DATABASE_URL is configured) and returns the seed-equivalent
+// fallback constants on any failure — including an absent client, connection
+// errors and an empty (not yet seeded) database — so the site always renders.
+
+import { getDb } from "@/src/lib/db";
+import {
+  fallbackGalleryItems,
+  fallbackMilestones,
+  fallbackSettings,
+  fallbackTestimonials,
+  fallbackWorks,
+  getFallbackSetting,
+  type GalleryItemData,
+  type JourneyMilestoneData,
+  type Locale,
+  type SiteSettingData,
+  type TestimonialData,
+  type WorkItemData,
+} from "@/src/content/fallback";
+
+export type {
+  GalleryItemData,
+  JourneyMilestoneData,
+  Locale,
+  MilestoneType,
+  SiteSettingData,
+  TestimonialData,
+  WorkItemData,
+} from "@/src/content/fallback";
+
+function resolveLocale(locale?: string): Locale {
+  return locale === "mr" ? "mr" : "en";
+}
+
+async function fromDb<T>(query: (db: NonNullable<ReturnType<typeof getDb>>) => Promise<T[]>): Promise<T[] | null> {
+  const db = getDb();
+  if (!db) return null;
+  try {
+    const rows = await query(db);
+    return rows.length > 0 ? rows : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function getSettings(): Promise<SiteSettingData[]> {
+  const rows = await fromDb((db) => db.siteSettings.findMany({ orderBy: { key: "asc" } }));
+  return rows ?? fallbackSettings;
+}
+
+export async function getWorks(): Promise<WorkItemData[]> {
+  const rows = await fromDb((db) =>
+    db.workItem.findMany({ orderBy: [{ order: "asc" }, { id: "asc" }] }),
+  );
+  return rows ?? fallbackWorks;
+}
+
+export async function getMilestones(): Promise<JourneyMilestoneData[]> {
+  const rows = await fromDb((db) =>
+    db.journeyMilestone.findMany({ orderBy: [{ order: "asc" }, { id: "asc" }] }),
+  );
+  return rows ?? fallbackMilestones;
+}
+
+export async function getGallery(): Promise<GalleryItemData[]> {
+  const rows = await fromDb((db) =>
+    db.galleryItem.findMany({ orderBy: [{ order: "asc" }, { id: "asc" }] }),
+  );
+  return rows ?? fallbackGalleryItems;
+}
+
+export async function getTestimonials(): Promise<TestimonialData[]> {
+  const rows = await fromDb((db) =>
+    db.testimonial.findMany({ orderBy: [{ order: "asc" }, { id: "asc" }] }),
+  );
+  return rows ?? fallbackTestimonials;
+}
+
+export async function getSetting(key: string, locale?: string): Promise<string> {
+  const resolved = resolveLocale(locale);
+  const db = getDb();
+  if (db) {
+    try {
+      const row = await db.siteSettings.findUnique({ where: { key } });
+      if (row) return resolved === "mr" ? row.valueMr : row.valueEn;
+    } catch {
+      // fall through to the fallback constant below
+    }
+  }
+  return getFallbackSetting(key, resolved);
+}

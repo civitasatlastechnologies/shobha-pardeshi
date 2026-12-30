@@ -28,10 +28,13 @@ header toggle (English / मराठी) switches locales.
 | `npx prisma generate` | Generate the Prisma client |
 | `npx prisma migrate dev` | Create/apply a development migration |
 | `npm run db:push` | Push `prisma/schema.prisma` to the database |
+| `npm run db:migrate` | Apply committed migrations in production (`prisma migrate deploy`) |
 | `npm run db:seed` | Seed settings, works, journey, gallery and admin user |
 
-The seed and database scripts are wired up with the Prisma layer; the site
-renders seed-equivalent fallback content whenever `DATABASE_URL` is absent, so
+The seed and database scripts need a live `DATABASE_URL`; without one,
+`npm run db:seed` fails fast with a clear "DATABASE_URL not configured"
+message. They are not part of the build gate: the site renders
+seed-equivalent fallback content whenever `DATABASE_URL` is absent, so
 builds and previews never require a live database.
 
 ## Environment variables
