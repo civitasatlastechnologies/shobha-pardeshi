@@ -22,7 +22,7 @@ export default async function PressDetailPage({
   setRequestLocale(rawLocale);
 
   const all = await getPressReleases();
-  const pr = all.find((item) => item.id === id);
+  const pr = all.find((item) => item.id === id && item.visible);
   if (!pr) notFound();
 
   const publishedDate =
