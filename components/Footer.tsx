@@ -7,6 +7,7 @@ const FOOTER_LINKS = [
   { href: "/", key: "home" },
   { href: "/gallery", key: "gallery" },
   { href: "/journey", key: "journey" },
+  { href: "/press", key: "press" },
   { href: "/contact", key: "contact" },
   { href: "/admin", key: "admin" },
 ] as const;
@@ -26,7 +27,7 @@ export default async function Footer() {
   const t = await getTranslations("footer");
   const tNav = await getTranslations("nav");
 
-  const [facebook, instagram, whatsapp, address, phone, officeHours] =
+  const [facebook, instagram, whatsapp, address, phone, officeHours, whatsappGroup] =
     await Promise.all([
       getSetting("social.facebook", locale),
       getSetting("social.instagram", locale),
@@ -34,6 +35,7 @@ export default async function Footer() {
       getSetting("contact.address", locale),
       getSetting("contact.phone", locale),
       getSetting("contact.officeHours", locale),
+      getSetting("social.whatsappGroup", locale),
     ]);
 
   const whatsappDigits = whatsapp.replace(/\D/g, "");
@@ -41,6 +43,8 @@ export default async function Footer() {
     whatsappDigits.length >= 10 && !whatsapp.includes("PLACEHOLDER")
       ? `https://wa.me/${whatsappDigits}`
       : "#";
+
+  const whatsappGroupHref = whatsappGroup.includes("PLACEHOLDER") ? "#" : whatsappGroup;
 
   return (
     <footer className="bg-navy text-white">
@@ -92,6 +96,19 @@ export default async function Footer() {
               <FaWhatsapp />
             </a>
           </div>
+          {whatsappGroupHref !== "#" && (
+            <a
+              href={whatsappGroupHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 rounded-full bg-bjpgreen/20 px-4 py-2 text-xs font-semibold text-bjpgreen ring-1 ring-bjpgreen/40 transition-colors hover:bg-bjpgreen hover:text-white"
+            >
+              <FaWhatsapp />
+              {locale === "en"
+                ? "Join WhatsApp Group"
+                : "व्हॉट्सअ‍ॅप ग्रुपमध्ये सामील व्हा"}
+            </a>
+          )}
           <p className="mt-3 text-xs text-white/60">{t("office")}</p>
           <p className="mt-1 text-xs text-white/60">
             {settingOrMessage(address, t("address"))}

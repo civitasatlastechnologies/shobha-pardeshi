@@ -8,7 +8,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url      = env("DATABASE_URL") // For Neon serverless, add ?connection_limit=5 to the connection string for best results with connection pooling
 }
 
 enum MilestoneType {
@@ -86,4 +86,18 @@ model Testimonial {
   quoteMr String
   visible Boolean @default(true)
   order   Int     @default(0)
+}
+
+model PressRelease {
+  id          String   @id @default(cuid())
+  titleEn     String
+  titleMr     String
+  summaryEn   String
+  summaryMr   String
+  contentEn   String
+  contentMr   String
+  imageUrl    String?
+  publishedAt DateTime @default(now())
+  visible     Boolean  @default(true)
+  order       Int      @default(0)
 }

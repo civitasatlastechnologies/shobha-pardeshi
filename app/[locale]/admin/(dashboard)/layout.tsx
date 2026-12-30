@@ -39,6 +39,7 @@ export default async function AdminDashboardLayout({
     gallery: t("nav.gallery"),
     contactSocial: t("nav.contactSocial"),
     submissions: t("nav.submissions"),
+    press: t("nav.press"),
   };
 
   const nav = [
@@ -48,6 +49,7 @@ export default async function AdminDashboardLayout({
     { href: "/admin/testimonials", label: labels.testimonials },
     { href: "/admin/journey", label: labels.journey },
     { href: "/admin/gallery", label: labels.gallery },
+    { href: "/admin/press", label: labels.press },
     { href: "/admin/settings#contact-social", label: labels.contactSocial },
     { href: "/admin/submissions", label: labels.submissions },
   ];

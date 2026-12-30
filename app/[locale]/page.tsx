@@ -1,11 +1,13 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
-import Link from "next/link";
+import { FaWhatsapp } from "react-icons/fa";
 import AnimatedSection from "@/components/AnimatedSection";
 import GlassCard from "@/components/GlassCard";
 import SectionHeading from "@/components/SectionHeading";
 import StatsBar from "@/components/StatsBar";
+import { Link } from "@/i18n/navigation";
 import {
+  getPressReleases,
   getSetting,
   getTestimonials,
   getWorks,
@@ -42,6 +44,7 @@ export default async function HomePage({
     statsWard,
     statsYearElected,
     statsWorksCompleted,
+    whatsappGroup,
   ] = await Promise.all([
     getSetting("hero.name", "en"),
     getSetting("hero.name", "mr"),
@@ -52,12 +55,20 @@ export default async function HomePage({
     getSetting("stats.ward", locale),
     getSetting("stats.yearElected", locale),
     getSetting("stats.worksCompleted", locale),
+    getSetting("social.whatsappGroup", locale),
   ]);
 
   const works = (await getWorks()).filter((work) => work.visible);
   const testimonials = (await getTestimonials()).filter(
     (testimonial) => testimonial.visible,
   );
+  const pressReleases = (await getPressReleases())
+    .filter((p) => p.visible)
+    .slice(0, 3);
+
+  const whatsappGroupHref = whatsappGroup.includes("PLACEHOLDER")
+    ? "#"
+    : whatsappGroup;
 
   return (
     <>
@@ -146,6 +157,19 @@ export default async function HomePage({
               >
                 {locale === "mr" ? "संपर्क करा" : "Contact Me"}
               </Link>
+              {whatsappGroupHref !== "#" && (
+                <a
+                  href={whatsappGroupHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-full border-2 border-bjpgreen bg-bjpgreen/10 px-6 py-3 font-semibold text-bjpgreen shadow transition-colors hover:bg-bjpgreen hover:text-white"
+                >
+                  <FaWhatsapp />
+                  {locale === "mr"
+                    ? "व्हॉट्सअ‍ॅप ग्रुपमध्ये सामील व्हा"
+                    : "Join WhatsApp Group"}
+                </a>
+              )}
             </div>
           </GlassCard>
         </AnimatedSection>
@@ -199,6 +223,65 @@ export default async function HomePage({
                     {locale === "mr" ? work.descriptionMr : work.descriptionEn}
                   </p>
                 </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Press Releases ── */}
+      <section className="relative px-4 pb-16 pt-8 bg-bjpgreen/5">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex items-center justify-between mb-6">
+            <SectionHeading
+              title={
+                locale === "mr"
+                  ? "प्रेस प्रकाशने"
+                  : "Press Releases & Updates"
+              }
+              subtitle={
+                locale === "mr"
+                  ? "महत्त्वाच्या घोषणा आणि अपडेट्स"
+                  : "Important announcements and latest updates from the ward."
+              }
+            />
+            <Link
+              href="/press"
+              className="shrink-0 rounded-full border border-saffron px-4 py-1.5 text-sm text-saffron hover:bg-saffron hover:text-white transition-all"
+            >
+              {locale === "mr" ? "सर्व पहा" : "View All"}
+            </Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {pressReleases.map((pr, index) => (
+              <AnimatedSection key={pr.id} delay={index * 0.05}>
+                <Link
+                  href={`/press/${pr.id}`}
+                  className="glass-card border-l-4 border-bjpgreen hover:-translate-y-1 transition-transform h-full flex flex-col block"
+                >
+                  <p className="text-xs text-bjpgreen font-medium mb-2">
+                    {pr.publishedAt instanceof Date
+                      ? pr.publishedAt.toLocaleDateString("en-IN", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                        })
+                      : new Date(pr.publishedAt).toLocaleDateString("en-IN", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                        })}
+                  </p>
+                  <h3 className="font-semibold text-[var(--text-primary)] line-clamp-2">
+                    {locale === "mr" ? pr.titleMr : pr.titleEn}
+                  </h3>
+                  <p className="mt-2 text-sm text-[var(--text-secondary)] line-clamp-2 flex-1">
+                    {locale === "mr" ? pr.summaryMr : pr.summaryEn}
+                  </p>
+                  <span className="mt-3 text-xs text-saffron font-medium">
+                    {locale === "mr" ? "अधिक वाचा →" : "Read more →"}
+                  </span>
+                </Link>
               </AnimatedSection>
             ))}
           </div>

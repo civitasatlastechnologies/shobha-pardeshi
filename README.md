@@ -57,6 +57,15 @@ npx prisma migrate dev
 npm run db:seed
 ```
 
+## Neon Database Setup
+
+1. Create a free project at https://neon.tech
+2. Copy the connection string (postgresql://...)
+3. Paste into `.env` as `DATABASE_URL=postgresql://...?sslmode=require`
+4. Run `npx prisma db push` to create tables
+5. Run `npm run db:seed` to populate with placeholder content
+6. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before seeding
+
 ## Deployment (Vercel)
 
 1. Push the repository to your Git host and import it in Vercel.

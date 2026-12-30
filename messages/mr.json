@@ -4,6 +4,7 @@
     "home": "मुख्यपृष्ठ",
     "gallery": "गॅलरी",
     "journey": "प्रवास",
+    "press": "प्रेस प्रकाशने",
     "contact": "संपर्क",
     "admin": "प्रशासन"
   },
@@ -124,7 +125,8 @@
       "journey": "प्रवास",
       "gallery": "गॅलरी व एम्बेड",
       "contactSocial": "संपर्क व सोशल",
-      "submissions": "संदेश"
+      "submissions": "संदेश",
+      "press": "प्रेस प्रकाशने"
     },
     "counts": {
       "works": "कामे",

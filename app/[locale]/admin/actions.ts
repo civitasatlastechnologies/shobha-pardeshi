@@ -69,6 +69,7 @@ async function run(
   revalidatePath(`/${locale}/gallery`);
   revalidatePath(`/${locale}/journey`);
   revalidatePath(`/${locale}/contact`);
+  revalidatePath(`/${locale}/press`);
   revalidatePath(`/${locale}/admin/${adminPath}`);
   redirect(back("?saved=1"));
 }
@@ -272,6 +273,57 @@ export async function deleteGalleryItem(formData: FormData) {
     const id = field(formData, "id");
     if (!id) return;
     await db.galleryItem.delete({ where: { id } });
+  });
+}
+
+// --- Press releases --------------------------------------------------------
+
+export async function createPressRelease(formData: FormData) {
+  await run(formData, "press", async (db) => {
+    await db.pressRelease.create({
+      data: {
+        titleEn: field(formData, "titleEn") || "Untitled",
+        titleMr: field(formData, "titleMr") || "शीर्षक नाही",
+        summaryEn: field(formData, "summaryEn"),
+        summaryMr: field(formData, "summaryMr"),
+        contentEn: field(formData, "contentEn"),
+        contentMr: field(formData, "contentMr"),
+        imageUrl: optionalField(formData, "imageUrl"),
+        publishedAt: new Date(field(formData, "publishedAt") || Date.now()),
+        order: numberField(formData, "order"),
+        visible: boolField(formData, "visible"),
+      },
+    });
+  });
+}
+
+export async function updatePressRelease(formData: FormData) {
+  await run(formData, "press", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.pressRelease.update({
+      where: { id },
+      data: {
+        titleEn: field(formData, "titleEn"),
+        titleMr: field(formData, "titleMr"),
+        summaryEn: field(formData, "summaryEn"),
+        summaryMr: field(formData, "summaryMr"),
+        contentEn: field(formData, "contentEn"),
+        contentMr: field(formData, "contentMr"),
+        imageUrl: optionalField(formData, "imageUrl"),
+        publishedAt: new Date(field(formData, "publishedAt") || Date.now()),
+        order: numberField(formData, "order"),
+        visible: boolField(formData, "visible"),
+      },
+    });
+  });
+}
+
+export async function deletePressRelease(formData: FormData) {
+  await run(formData, "press", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.pressRelease.delete({ where: { id } });
   });
 }
 

@@ -26,14 +26,16 @@ export default async function ContactPage({
   setRequestLocale(rawLocale);
   const t = await getTranslations();
 
-  const [address, officeHours, mapEmbed, whatsappNumber] = await Promise.all([
+  const [address, officeHours, mapEmbed, whatsappNumber, whatsappGroup] = await Promise.all([
     getSetting("contact.address", locale),
     getSetting("contact.officeHours", locale),
     getSetting("embeds.map", locale),
     getSetting("contact.whatsapp", locale),
+    getSetting("social.whatsappGroup", locale),
   ]);
 
   const whatsappHref = `https://wa.me/${whatsappNumber.replace(/\D/g, "")}`;
+  const whatsappGroupHref = whatsappGroup.includes("PLACEHOLDER") ? "#" : whatsappGroup;
 
   return (
     <section className="bjp-bg relative flex flex-1 flex-col px-4 py-16 pb-24">
@@ -80,6 +82,36 @@ export default async function ContactPage({
               {t("contactPage.formSubtitle")}
             </p>
             <ContactForm />
+          </GlassCard>
+        </AnimatedSection>
+      </div>
+
+      <div className="mx-auto mt-6 w-full max-w-6xl">
+        <AnimatedSection>
+          <GlassCard className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <p className="font-semibold text-[var(--text-primary)]">
+                {locale === "mr"
+                  ? "व्हॉट्सअ‍ॅप ग्रुपमध्ये सामील व्हा"
+                  : "Join the WhatsApp Group"}
+              </p>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                {locale === "mr"
+                  ? "प्रभागातील अपडेट्स, घोषणा आणि महत्त्वाच्या बातम्या थेट आपल्या फोनवर मिळवा."
+                  : "Get ward updates, announcements and important news directly on your phone."}
+              </p>
+            </div>
+            {whatsappGroupHref !== "#" && (
+              <a
+                href={whatsappGroupHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 flex items-center gap-2 green-gradient rounded-full px-6 py-3 font-semibold text-white shadow-lg hover:opacity-90 transition-opacity"
+              >
+                <FaWhatsapp />
+                {locale === "mr" ? "सामील व्हा" : "Join Group"}
+              </a>
+            )}
           </GlassCard>
         </AnimatedSection>
       </div>

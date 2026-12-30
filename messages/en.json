@@ -4,6 +4,7 @@
     "home": "Home",
     "gallery": "Gallery",
     "journey": "Journey",
+    "press": "Press Releases",
     "contact": "Contact",
     "admin": "Admin"
   },
@@ -124,7 +125,8 @@
       "journey": "Journey",
       "gallery": "Gallery & Embeds",
       "contactSocial": "Contact & Social",
-      "submissions": "Submissions"
+      "submissions": "Submissions",
+      "press": "Press Releases"
     },
     "counts": {
       "works": "Works",

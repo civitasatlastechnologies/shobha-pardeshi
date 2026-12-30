@@ -1,5 +1,10 @@
 import { PrismaClient } from "@prisma/client";
 
+// Global singleton to avoid "too many connections" in development hot-reloads.
+declare global {
+  var __prismaClient: PrismaClient | undefined;
+}
+
 let cachedClient: PrismaClient | null = null;
 
 /**
@@ -9,8 +14,20 @@ let cachedClient: PrismaClient | null = null;
  */
 export function getDb(): PrismaClient | null {
   if (!process.env.DATABASE_URL) return null;
-  if (!cachedClient) cachedClient = new PrismaClient();
-  return cachedClient;
+  if (cachedClient) return cachedClient;
+  try {
+    if (process.env.NODE_ENV === "development") {
+      if (!global.__prismaClient) {
+        global.__prismaClient = new PrismaClient();
+      }
+      cachedClient = global.__prismaClient;
+    } else {
+      cachedClient = new PrismaClient();
+    }
+    return cachedClient;
+  } catch {
+    return null;
+  }
 }
 
 /**

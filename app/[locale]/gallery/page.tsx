@@ -127,6 +127,8 @@ export default async function GalleryPage({
         </AnimatedSection>
 
         {/* ── Facebook ── */}
+        {/* FACEBOOK_HIDDEN_START */}
+        {false && (
         <AnimatedSection>
           <GlassCard>
             {/* Section header */}
@@ -197,6 +199,8 @@ export default async function GalleryPage({
             </div>
           </GlassCard>
         </AnimatedSection>
+        )}
+        {/* FACEBOOK_HIDDEN_END */}
 
         {/* ── Instagram ── */}
         <AnimatedSection>

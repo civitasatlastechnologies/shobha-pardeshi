@@ -7,6 +7,7 @@ import { getDb } from "@/src/lib/db";
 import {
   fallbackGalleryItems,
   fallbackMilestones,
+  fallbackPressReleases,
   fallbackSettings,
   fallbackTestimonials,
   fallbackWorks,
@@ -14,6 +15,7 @@ import {
   type GalleryItemData,
   type JourneyMilestoneData,
   type Locale,
+  type PressReleaseData,
   type SiteSettingData,
   type TestimonialData,
   type WorkItemData,
@@ -24,6 +26,7 @@ export type {
   JourneyMilestoneData,
   Locale,
   MilestoneType,
+  PressReleaseData,
   SiteSettingData,
   TestimonialData,
   WorkItemData,
@@ -89,4 +92,18 @@ export async function getSetting(key: string, locale?: string): Promise<string> 
     }
   }
   return getFallbackSetting(key, resolved);
+}
+
+export async function getPressReleases(): Promise<PressReleaseData[]> {
+  const db = getDb();
+  if (db) {
+    try {
+      const rows = await db.pressRelease.findMany({
+        where: { visible: true },
+        orderBy: [{ order: 'asc' }, { publishedAt: 'desc' }],
+      });
+      if (rows.length > 0) return rows;
+    } catch { /* fall through */ }
+  }
+  return fallbackPressReleases.filter((p) => p.visible);
 }
