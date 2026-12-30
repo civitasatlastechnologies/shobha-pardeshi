@@ -18,6 +18,19 @@
     "heroParty": "भारतीय जनता पक्ष",
     "heroTagline": "प्रभाग क्र. १३ च्या नागरिकांसाठी समर्पित सेवा — जनतेशी जोडलेले नेतृत्व, सामाजिक कार्य आणि विकास."
   },
+  "stats": {
+    "ward": "प्रभाग",
+    "yearElected": "निवड वर्ष",
+    "worksCompleted": "पूर्ण कामे"
+  },
+  "works": {
+    "title": "प्रभाग क्र. १३ मधील प्रमुख कामे",
+    "subtitle": "रस्ते, पाणवापु, प्रकाश, स्वच्छता आणि नागरिक सेवेतील उपक्रम."
+  },
+  "testimonials": {
+    "title": "नागरिकांचे मत",
+    "subtitle": "प्रभाग क्र. १३ आणि तळेगाव दाभाडेतील नागरिकांचे अभिप्राय."
+  },
   "pages": {
     "galleryTitle": "गॅलरी",
     "gallerySubtitle": "सार्वजनिक कार्य, कार्यक्रम आणि सामाजिक उपक्रमांचे फोटो व व्हिडिओ.",
@@ -28,6 +41,52 @@
     "adminTitle": "प्रशासन",
     "adminSubtitle": "संकेतस्थळाच्या प्रशासकासाठी मजकूर व्यवस्थापन विभाग.",
     "placeholder": "सद्यस्थितीत मजकूर येथे येईल. — PLACEHOLDER"
+  },
+  "gallerySections": {
+    "photosTitle": "फोटो",
+    "photosSubtitle": "प्रभाग कार्य, कार्यक्रम आणि सामाजिक उपक्रमांतील क्षण.",
+    "videosTitle": "व्हिडिओ",
+    "videosSubtitle": "प्रभागातील कामांचे व्हिडिओ अपडेट्स.",
+    "instagramTitle": "इन्स्टाग्राम अपडेट्स",
+    "facebookTitle": "फेसबुक अपडेट्स",
+    "embedPlaceholder": "सोशल मीडिया एम्बेड लवकरच येथे येईल — Admin सेटिंग्जमध्ये अधिकृत पेजचा URL जोडा. (PLACEHOLDER)",
+    "photoPlaceholder": "फोटो लवकरच येईल (PLACEHOLDER)",
+    "videoPlaceholder": "व्हिडिओ लवकरच येईल (PLACEHOLDER)",
+    "openFacebook": "फेसबुक पेज उघडा",
+    "openInstagram": "इन्स्टाग्राम प्रोफाइल उघडा",
+    "openWhatsApp": "व्हॉट्सअॅपवर संवाद साधा"
+  },
+  "journeySections": {
+    "timelineTitle": "प्रवास",
+    "currentRolesTitle": "सध्याच्या पदव्या व जबाबदाऱ्या",
+    "milestoneTypes": {
+      "LOSS": "निवडणूक",
+      "WORK": "सामाजिक कार्य",
+      "WIN": "निवडणूक विजय",
+      "ROLE": "पदवी"
+    }
+  },
+  "contactPage": {
+    "addressTitle": "कार्यालयाचा पत्ता",
+    "officeHoursTitle": "कार्यालयाची वेळ",
+    "mapTitle": "कार्यालयाचे स्थान",
+    "mapPlaceholder": "नकाशा एम्बेड लवकरच येथे येईल — Admin सेटिंग्जमध्ये कार्यालयाचा स्थान URL जोडा. (PLACEHOLDER)",
+    "whatsappCta": "व्हॉट्सअॅपवर संवाद साधा",
+    "formTitle": "संदेश पाठवा",
+    "formSubtitle": "प्रभागाच्या प्रश्न, सूचना किंवा मदतीच्या विनंत्यांसाठी.",
+    "form": {
+      "name": "तुमचे नाव",
+      "phone": "दूरध्वनी क्रमांक",
+      "message": "संदेश",
+      "submit": "संदेश पाठवा",
+      "submitting": "पाठवत आहे…",
+      "success": "धन्यवाद! तुमचा संदेश कार्यालयात पोहोचला आहे.",
+      "successFallback": "धन्यवाद! तुमचा संदेश पाठवला गेला आहे.",
+      "error": "संदेश पाठवता आला नाही. कृपया नंतर पुन्हा प्रयत्न करा.",
+      "nameRequired": "कृपया तुमचे नाव लिहा.",
+      "phoneInvalid": "कृपया वैध १० अंकी दूरध्वनी क्रमांक टाका.",
+      "messageRequired": "कृपया संदेश लिहा."
+    }
   },
   "footer": {
     "quickLinks": "झटपट दुवे",

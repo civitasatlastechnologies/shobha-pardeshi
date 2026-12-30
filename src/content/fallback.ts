@@ -58,6 +58,11 @@ export interface TestimonialData {
   order: number;
 }
 
+const currentRolesEn =
+  "Corporator, Ward 13, Talegaon Dabhade · Member of the BJP municipal parliamentary party · Ward development committee participant";
+const currentRolesMr =
+  "पार्षा, प्रभाग १३, तळेगाव दाभाडे · भाजप नगरपालिका संसदीय पक्ष सदस्य · प्रभाग विकास समिती सदस्य";
+
 export const fallbackSettings: SiteSettingData[] = [
   {
     key: "site.title",
@@ -141,6 +146,12 @@ export const fallbackSettings: SiteSettingData[] = [
       "https://www.google.com/maps?q=Talegaon%20Dabhade%2C%20Pune%20410506&output=embed",
     valueMr:
       "https://www.google.com/maps?q=Talegaon%20Dabhade%2C%20Pune%20410506&output=embed",
+  },
+  {
+    // Rendered below the journey timeline; editable through Admin settings.
+    key: "currentRoles",
+    valueEn: currentRolesEn,
+    valueMr: currentRolesMr,
   },
 ];
 
@@ -357,10 +368,11 @@ export const fallbackTestimonials: TestimonialData[] = [
   },
 ];
 
-// PLACEHOLDER — refine the role list through the admin settings page.
+// Kept for reference/admin tooling; the journey page reads the same text via
+// the "currentRoles" SiteSettings key above.
 export const currentRoles: Record<Locale, string> = {
-  en: "Corporator, Ward 13, Talegaon Dabhade · Member of the BJP municipal parliamentary party · Ward development committee participant",
-  mr: "पार्षा, प्रभाग १३, तळेगाव दाभाडे · भाजप नगरपालिका संसदीय पक्ष सदस्य · प्रभाग विकास समिती सदस्य",
+  en: currentRolesEn,
+  mr: currentRolesMr,
 };
 
 export function getFallbackSetting(key: string, locale: Locale): string {

@@ -18,6 +18,19 @@
     "heroParty": "Bharatiya Janata Party",
     "heroTagline": "Serving the people of Ward 13 with dedication — accessible leadership, social work and development for every citizen."
   },
+  "stats": {
+    "ward": "Ward",
+    "yearElected": "Elected Year",
+    "worksCompleted": "Works Completed"
+  },
+  "works": {
+    "title": "Key Works in Ward 13",
+    "subtitle": "Roads, water, lighting, cleanliness and citizen service initiatives delivered for the ward."
+  },
+  "testimonials": {
+    "title": "What Residents Say",
+    "subtitle": "Feedback from the people of Ward 13 and Talegaon Dabhade."
+  },
   "pages": {
     "galleryTitle": "Gallery",
     "gallerySubtitle": "Photos and videos of public work, events and social initiatives.",
@@ -28,6 +41,52 @@
     "adminTitle": "Admin",
     "adminSubtitle": "Content management area for the website administrator.",
     "placeholder": "Content coming soon. — PLACEHOLDER"
+  },
+  "gallerySections": {
+    "photosTitle": "Photos",
+    "photosSubtitle": "Moments from ward work, events and social initiatives.",
+    "videosTitle": "Videos",
+    "videosSubtitle": "Video updates about the ward's work.",
+    "instagramTitle": "Instagram Updates",
+    "facebookTitle": "Facebook Updates",
+    "embedPlaceholder": "Social media embed coming soon — connect the official page URL in Admin settings. (PLACEHOLDER)",
+    "photoPlaceholder": "Photo coming soon (PLACEHOLDER)",
+    "videoPlaceholder": "Video coming soon (PLACEHOLDER)",
+    "openFacebook": "Open Facebook Page",
+    "openInstagram": "Open Instagram Profile",
+    "openWhatsApp": "Chat on WhatsApp"
+  },
+  "journeySections": {
+    "timelineTitle": "The Journey",
+    "currentRolesTitle": "Current Roles & Responsibilities",
+    "milestoneTypes": {
+      "LOSS": "Election",
+      "WORK": "Social Work",
+      "WIN": "Election Victory",
+      "ROLE": "Role"
+    }
+  },
+  "contactPage": {
+    "addressTitle": "Office Address",
+    "officeHoursTitle": "Office Hours",
+    "mapTitle": "Find the Office",
+    "mapPlaceholder": "Map embed coming soon — connect the office location URL in Admin settings. (PLACEHOLDER)",
+    "whatsappCta": "Chat on WhatsApp",
+    "formTitle": "Send a Message",
+    "formSubtitle": "For ward issues, suggestions or requests for help.",
+    "form": {
+      "name": "Your Name",
+      "phone": "Phone Number",
+      "message": "Message",
+      "submit": "Send Message",
+      "submitting": "Sending…",
+      "success": "Thank you! Your message has reached the office.",
+      "successFallback": "Thank you! Your message has been sent.",
+      "error": "Could not send your message. Please try again later.",
+      "nameRequired": "Please enter your name.",
+      "phoneInvalid": "Please enter a valid 10-digit phone number.",
+      "messageRequired": "Please write a message."
+    }
   },
   "footer": {
     "quickLinks": "Quick Links",
