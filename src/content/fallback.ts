@@ -59,9 +59,9 @@ export interface TestimonialData {
 }
 
 const currentRolesEn =
-  "Corporator, Ward 13, Talegaon Dabhade · Member of the BJP municipal parliamentary party · Ward development committee participant";
+  "Corporator, Ward 13, Talegaon Dabhade · Deputy Chairperson, Women & Child Welfare Committee, Talegaon Dabhade Municipal Council · Member, Police Dakshata Samiti, Talegaon Dabhade · Member, BJP Municipal Parliamentary Party";
 const currentRolesMr =
-  "पार्षा, प्रभाग १३, तळेगाव दाभाडे · भाजप नगरपालिका संसदीय पक्ष सदस्य · प्रभाग विकास समिती सदस्य";
+  "पार्षा, प्रभाग १३, तळेगाव दाभाडे · उपसभापती, महिला व बाल कल्याण समिती, तळेगाव दाभाडे नगरपालिका · सदस्य, पोलीस दक्षता समिती, तळेगाव दाभाडे · सदस्य, भाजप नगरपालिका संसदीय पक्ष";
 
 export const fallbackSettings: SiteSettingData[] = [
   {
@@ -86,8 +86,8 @@ export const fallbackSettings: SiteSettingData[] = [
   { key: "hero.logoUrl", valueEn: "/shobha-logo.jpg", valueMr: "/shobha-logo.jpg" },
   {
     key: "hero.title",
-    valueEn: "Corporator, Ward 13, Talegaon Dabhade",
-    valueMr: "पार्षा, प्रभाग १३, तळेगाव दाभाडे",
+    valueEn: "Corporator, Ward 13 · Deputy Chairperson, Women & Child Welfare Committee",
+    valueMr: "पार्षा, प्रभाग १३ · उपसभापती, महिला व बाल कल्याण समिती",
   },
   {
     key: "hero.party",
@@ -104,14 +104,13 @@ export const fallbackSettings: SiteSettingData[] = [
   },
   {
     key: "contact.phone",
-    valueEn: "+91 00000 00000 (PLACEHOLDER)",
-    valueMr: "+९१ ००००० ००००० (प्लेसहोल्डर)",
+    valueEn: "+91 77759 50957",
+    valueMr: "+९१ ७७७५९ ५०९५७",
   },
   {
-    // PLACEHOLDER — replace with the office WhatsApp number in Admin settings.
     key: "contact.whatsapp",
-    valueEn: "0000000000",
-    valueMr: "0000000000",
+    valueEn: "917775950957",
+    valueMr: "917775950957",
   },
   {
     key: "contact.officeHours",
