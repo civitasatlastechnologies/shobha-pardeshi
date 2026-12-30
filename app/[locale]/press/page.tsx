@@ -20,7 +20,7 @@ export default async function PressPage({
   const locale = resolveLocale(rawLocale);
   setRequestLocale(rawLocale);
 
-  const pressReleases = await getPressReleases();
+  const pressReleases = (await getPressReleases()).filter((p) => p.visible);
 
   return (
     <section className="bjp-bg relative flex flex-1 flex-col px-4 py-16">

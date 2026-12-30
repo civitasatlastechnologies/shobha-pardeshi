@@ -99,11 +99,10 @@ export async function getPressReleases(): Promise<PressReleaseData[]> {
   if (db) {
     try {
       const rows = await db.pressRelease.findMany({
-        where: { visible: true },
         orderBy: [{ order: 'asc' }, { publishedAt: 'desc' }],
       });
       if (rows.length > 0) return rows;
     } catch { /* fall through */ }
   }
-  return fallbackPressReleases.filter((p) => p.visible);
+  return fallbackPressReleases;
 }

@@ -1,0 +1,17 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": "B1",
+      "title": "Admin press page cannot display or re-enable hidden press releases",
+      "files": [
+        "src/lib/content.ts:109",
+        "app/[locale]/admin/(dashboard)/press/page.tsx:155"
+      ],
+      "description": "getPressReleases() hard-codes WHERE visible=true in its Prisma query. The admin press page calls getPressReleases() to build its edit/delete form list, so any press release whose visible flag is false is invisible in the admin UI and cannot be re-enabled. Every other admin entity (works, testimonials, gallery, milestones) fetches all rows without a visible filter. An admin who hides a press release has no UI path to restore it.",
+      "consequence": "Press releases set to hidden are permanently uneditable through the admin UI; recovery requires a direct database change.",
+      "correction": "Remove the `where: { visible: true }` clause from the findMany call in getPressReleases(), or introduce a separate admin fetch that omits it. Public pages (home page already does .filter((p) => p.visible), press list page should do the same) must filter visible items themselves."
+    }
+  ],
+  "reviewDoc": "c:\\Users\\OMW\\OneDrive\\Desktop\\PROJECTS\\DPG\\shobha-pardeshi-website\\.agents\\review.md"
+}
