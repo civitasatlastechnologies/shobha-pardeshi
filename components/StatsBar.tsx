@@ -12,7 +12,7 @@ export default function StatsBar({ items }: { items: StatItem[] }) {
       {items.map(({ label, value }) => (
         <div key={label} className="glass-card text-center">
           <p className="text-3xl font-bold text-saffron">{value}</p>
-          <p className="mt-1 text-xs font-medium uppercase tracking-widest text-white/70">
+          <p className="mt-1 text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]">
             {label}
           </p>
         </div>
