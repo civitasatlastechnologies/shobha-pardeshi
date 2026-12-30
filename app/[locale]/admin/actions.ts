@@ -1,0 +1,297 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import type { PrismaClient } from "@prisma/client";
+import { auth } from "@/src/auth";
+import { getDb } from "@/src/lib/db";
+
+// Every admin mutation flows through this module. Each action verifies the
+// NextAuth session (belt-and-braces alongside the middleware guard), writes
+// through Prisma when DATABASE_URL is configured, revalidates the dynamic
+// public pages and finally redirects back to the admin list.
+
+function field(formData: FormData, name: string): string {
+  const value = formData.get(name);
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function optionalField(formData: FormData, name: string): string | null {
+  const value = field(formData, name);
+  return value === "" ? null : value;
+}
+
+function numberField(formData: FormData, name: string): number {
+  const parsed = Number(field(formData, name));
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function boolField(formData: FormData, name: string): boolean {
+  return formData.get(name) === "on" || formData.get(name) === "true";
+}
+
+function localeField(formData: FormData): "en" | "mr" {
+  return field(formData, "locale") === "mr" ? "mr" : "en";
+}
+
+function oneOf<T extends string>(value: string, allowed: readonly T[], fallback: T): T {
+  return (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
+}
+
+const MILESTONE_TYPES = ["LOSS", "WORK", "WIN", "ROLE"] as const;
+const GALLERY_TYPES = ["PHOTO", "VIDEO"] as const;
+
+async function requireAdmin() {
+  const session = await auth();
+  if (!session?.user) redirect("/admin/login");
+}
+
+async function run(
+  formData: FormData,
+  adminPath: string,
+  mutate: (db: PrismaClient) => Promise<unknown>,
+): Promise<never> {
+  const locale = localeField(formData);
+  const back = (query: string) => `/${locale}/admin/${adminPath}${query}`;
+
+  await requireAdmin();
+
+  const db = getDb();
+  if (!db) redirect(back("?error=db"));
+
+  try {
+    await mutate(db);
+  } catch {
+    redirect(back("?error=db"));
+  }
+
+  revalidatePath(`/${locale}`);
+  revalidatePath(`/${locale}/gallery`);
+  revalidatePath(`/${locale}/journey`);
+  revalidatePath(`/${locale}/contact`);
+  revalidatePath(`/${locale}/admin/${adminPath}`);
+  redirect(back("?saved=1"));
+}
+
+// --- Site settings ---------------------------------------------------------
+
+export async function saveSetting(formData: FormData) {
+  await run(formData, "settings", async (db) => {
+    const key = field(formData, "key");
+    const valueEn = field(formData, "valueEn");
+    const valueMr = field(formData, "valueMr");
+    if (!key) return;
+    await db.siteSettings.upsert({
+      where: { key },
+      update: { valueEn, valueMr },
+      create: { key, valueEn, valueMr },
+    });
+  });
+}
+
+export async function deleteSetting(formData: FormData) {
+  await run(formData, "settings", async (db) => {
+    const key = field(formData, "key");
+    if (!key) return;
+    await db.siteSettings.delete({ where: { key } });
+  });
+}
+
+// --- Works -----------------------------------------------------------------
+
+export async function createWork(formData: FormData) {
+  await run(formData, "works", async (db) => {
+    await db.workItem.create({
+      data: {
+        titleEn: field(formData, "titleEn") || "Untitled",
+        titleMr: field(formData, "titleMr") || "शीर्षक नाही",
+        descriptionEn: field(formData, "descriptionEn"),
+        descriptionMr: field(formData, "descriptionMr"),
+        imageUrl: optionalField(formData, "imageUrl"),
+        order: numberField(formData, "order"),
+        visible: boolField(formData, "visible"),
+      },
+    });
+  });
+}
+
+export async function updateWork(formData: FormData) {
+  await run(formData, "works", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.workItem.update({
+      where: { id },
+      data: {
+        titleEn: field(formData, "titleEn"),
+        titleMr: field(formData, "titleMr"),
+        descriptionEn: field(formData, "descriptionEn"),
+        descriptionMr: field(formData, "descriptionMr"),
+        imageUrl: optionalField(formData, "imageUrl"),
+        order: numberField(formData, "order"),
+        visible: boolField(formData, "visible"),
+      },
+    });
+  });
+}
+
+export async function deleteWork(formData: FormData) {
+  await run(formData, "works", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.workItem.delete({ where: { id } });
+  });
+}
+
+// --- Testimonials ----------------------------------------------------------
+
+export async function createTestimonial(formData: FormData) {
+  await run(formData, "testimonials", async (db) => {
+    await db.testimonial.create({
+      data: {
+        nameEn: field(formData, "nameEn") || "Resident",
+        nameMr: field(formData, "nameMr") || "नागरिक",
+        quoteEn: field(formData, "quoteEn"),
+        quoteMr: field(formData, "quoteMr"),
+        order: numberField(formData, "order"),
+        visible: boolField(formData, "visible"),
+      },
+    });
+  });
+}
+
+export async function updateTestimonial(formData: FormData) {
+  await run(formData, "testimonials", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.testimonial.update({
+      where: { id },
+      data: {
+        nameEn: field(formData, "nameEn"),
+        nameMr: field(formData, "nameMr"),
+        quoteEn: field(formData, "quoteEn"),
+        quoteMr: field(formData, "quoteMr"),
+        order: numberField(formData, "order"),
+        visible: boolField(formData, "visible"),
+      },
+    });
+  });
+}
+
+export async function deleteTestimonial(formData: FormData) {
+  await run(formData, "testimonials", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.testimonial.delete({ where: { id } });
+  });
+}
+
+// --- Journey milestones ----------------------------------------------------
+
+export async function createMilestone(formData: FormData) {
+  await run(formData, "journey", async (db) => {
+    await db.journeyMilestone.create({
+      data: {
+        year: field(formData, "year") || "2025",
+        titleEn: field(formData, "titleEn") || "Milestone",
+        titleMr: field(formData, "titleMr") || "टप्पा",
+        descriptionEn: field(formData, "descriptionEn"),
+        descriptionMr: field(formData, "descriptionMr"),
+        imageUrl: optionalField(formData, "imageUrl"),
+        order: numberField(formData, "order"),
+        type: oneOf(field(formData, "type"), MILESTONE_TYPES, "WORK"),
+      },
+    });
+  });
+}
+
+export async function updateMilestone(formData: FormData) {
+  await run(formData, "journey", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.journeyMilestone.update({
+      where: { id },
+      data: {
+        year: field(formData, "year"),
+        titleEn: field(formData, "titleEn"),
+        titleMr: field(formData, "titleMr"),
+        descriptionEn: field(formData, "descriptionEn"),
+        descriptionMr: field(formData, "descriptionMr"),
+        imageUrl: optionalField(formData, "imageUrl"),
+        order: numberField(formData, "order"),
+        type: oneOf(field(formData, "type"), MILESTONE_TYPES, "WORK"),
+      },
+    });
+  });
+}
+
+export async function deleteMilestone(formData: FormData) {
+  await run(formData, "journey", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.journeyMilestone.delete({ where: { id } });
+  });
+}
+
+// --- Gallery items ---------------------------------------------------------
+
+export async function createGalleryItem(formData: FormData) {
+  await run(formData, "gallery", async (db) => {
+    await db.galleryItem.create({
+      data: {
+        type: oneOf(field(formData, "type"), GALLERY_TYPES, "PHOTO"),
+        url: field(formData, "url") || "PLACEHOLDER_MEDIA_URL",
+        captionEn: optionalField(formData, "captionEn"),
+        captionMr: optionalField(formData, "captionMr"),
+        order: numberField(formData, "order"),
+        visible: boolField(formData, "visible"),
+      },
+    });
+  });
+}
+
+export async function updateGalleryItem(formData: FormData) {
+  await run(formData, "gallery", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.galleryItem.update({
+      where: { id },
+      data: {
+        type: oneOf(field(formData, "type"), GALLERY_TYPES, "PHOTO"),
+        url: field(formData, "url"),
+        captionEn: optionalField(formData, "captionEn"),
+        captionMr: optionalField(formData, "captionMr"),
+        order: numberField(formData, "order"),
+        visible: boolField(formData, "visible"),
+      },
+    });
+  });
+}
+
+export async function deleteGalleryItem(formData: FormData) {
+  await run(formData, "gallery", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.galleryItem.delete({ where: { id } });
+  });
+}
+
+// --- Contact submissions ---------------------------------------------------
+
+export async function toggleSubmissionRead(formData: FormData) {
+  await run(formData, "submissions", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.contactSubmission.update({
+      where: { id },
+      data: { read: boolField(formData, "read") },
+    });
+  });
+}
+
+export async function deleteSubmission(formData: FormData) {
+  await run(formData, "submissions", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    await db.contactSubmission.delete({ where: { id } });
+  });
+}

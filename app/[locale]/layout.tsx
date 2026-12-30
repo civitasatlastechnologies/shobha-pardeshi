@@ -24,9 +24,10 @@ export const metadata: Metadata = {
     "Official website of Shobha Sunil Pardeshi, BJP Corporator of Ward 13, Talegaon Dabhade. Works, gallery, journey and office contact details.",
 };
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
+// No generateStaticParams here on purpose: every page below this layout is
+// either force-dynamic (public content pages) or auth-guarded (admin), so the
+// [locale] segment always renders per request and no admin shell is ever
+// captured into the static prerender manifest.
 
 export default async function LocaleLayout({
   children,

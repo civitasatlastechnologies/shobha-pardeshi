@@ -70,7 +70,22 @@ npm run db:seed
 
 ## Admin
 
-`/admin` hosts the content management panel (login, site settings, works,
-journey milestones, gallery, testimonials and contact submissions). All
-editable content is available in both English and Marathi; images and videos
-are uploaded through Cloudinary with a 10MB per-file limit.
+`/admin` hosts the content management panel. Unauthenticated visits are
+redirected to `/admin/login` by the middleware, and the admin layout enforces
+the session again before rendering any CRUD page. The panel manages site
+settings (every text in English and Marathi), works, testimonials, journey
+milestones, gallery items and contact submissions (read/unread toggle and
+delete). All editable content is available in both English and Marathi.
+
+Sign in with the seeded `ADMIN_EMAIL` / `ADMIN_PASSWORD` credentials. The
+seed defaults are placeholders (`admin@example.com` / `ChangeMe#2025`) —
+always replace them before deploying.
+
+### Uploads
+
+Media uploads go through `POST /api/admin/upload`, which requires an admin
+session, rejects any file over 10MB (HTTP 413) and returns
+`501 {"error":"Cloudinary credentials not configured"}` when the
+`CLOUDINARY_*` variables are absent, so the admin panel keeps working without
+uploads. Every gallery/work/journey form also accepts a pasted URL.
+
