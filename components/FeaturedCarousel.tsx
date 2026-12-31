@@ -18,7 +18,9 @@ type Props = {
 
 export default function FeaturedCarousel({ items, locale = "en" }: Props) {
   const [current, setCurrent] = useState(0);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const count = items.length;
 
@@ -47,6 +49,16 @@ export default function FeaturedCarousel({ items, locale = "en" }: Props) {
     };
   }, [count, startTimer]);
 
+  // Pause auto-advance while the centered video is playing
+  useEffect(() => {
+    if (count <= 1) return;
+    if (videoPlaying) {
+      if (timerRef.current) clearInterval(timerRef.current);
+    } else {
+      startTimer();
+    }
+  }, [videoPlaying, count, startTimer]);
+
   const handleDotClick = (index: number) => {
     goTo(index);
     startTimer();
@@ -72,16 +84,37 @@ export default function FeaturedCarousel({ items, locale = "en" }: Props) {
   }
 
   return (
-    <section className="relative w-full overflow-hidden py-8 select-none">
-      {/* Section label */}
-      <div className="relative z-10 mb-4 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-saffron">
-          {locale === "mr" ? "निवडक गॅलरी" : "Featured"}
-        </p>
-      </div>
-
+    <div className="relative w-full overflow-hidden select-none">
       {/* Carousel viewport */}
-      <div className="relative z-10 flex h-[300px] items-center justify-center sm:h-[380px] md:h-[460px]">
+      <div
+        className="relative z-10 flex h-[300px] items-center justify-center sm:h-[380px] md:h-[460px]"
+        tabIndex={0}
+        role="group"
+        aria-roledescription="carousel"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            handleDotClick(leftIdx);
+          }
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            handleDotClick(rightIdx);
+          }
+        }}
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          const startX = touchStartX.current;
+          touchStartX.current = null;
+          if (startX === null) return;
+          const endX = e.changedTouches[0]?.clientX ?? startX;
+          const delta = endX - startX;
+          if (Math.abs(delta) < 40) return;
+          if (delta < 0) handleDotClick(rightIdx);
+          else handleDotClick(leftIdx);
+        }}
+      >
         {items.map((item, idx) => {
           const pos = getPosition(idx);
           if (pos === "hidden" && count > 3) return null;
@@ -134,11 +167,13 @@ export default function FeaturedCarousel({ items, locale = "en" }: Props) {
                 {item.type === "VIDEO" ? (
                   <video
                     src={item.url}
-                    crossOrigin="anonymous"
                     preload="metadata"
                     controls={isCenter}
                     muted
                     playsInline
+                    onPlay={isCenter ? () => setVideoPlaying(true) : undefined}
+                    onPause={isCenter ? () => setVideoPlaying(false) : undefined}
+                    onEnded={isCenter ? () => setVideoPlaying(false) : undefined}
                     className="h-full w-full object-cover"
                     style={{ display: "block" }}
                   />
@@ -179,6 +214,6 @@ export default function FeaturedCarousel({ items, locale = "en" }: Props) {
           ))}
         </div>
       )}
-    </section>
+    </div>
   );
 }

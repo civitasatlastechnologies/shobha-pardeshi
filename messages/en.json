@@ -2,7 +2,7 @@
   "nav": {
     "siteName": "Shobha Sunil Pardeshi",
     "home": "Home",
-    "gallery": "Gallery",
+    "gallery": "Works",
     "journey": "Journey",
     "press": "Press Releases",
     "contact": "Contact",
@@ -33,8 +33,8 @@
     "subtitle": "Feedback from the people of Ward 13 and Talegaon Dabhade."
   },
   "pages": {
-    "galleryTitle": "Gallery",
-    "gallerySubtitle": "Photos and videos of public work, events and social initiatives.",
+    "galleryTitle": "Work Gallery",
+    "gallerySubtitle": "Every work presented on its own — dates, captions and details with its photos and videos.",
     "journeyTitle": "My Journey",
     "journeySubtitle": "From the first election in 2020 to becoming Corporator of Ward 13 — roles, milestones and social work.",
     "contactTitle": "Contact & Office Address",
@@ -42,6 +42,10 @@
     "adminTitle": "Admin",
     "adminSubtitle": "Content management area for the website administrator.",
     "placeholder": "Content coming soon. — PLACEHOLDER"
+  },
+  "worksGallery": {
+    "empty": "Works will appear here soon — add photos and videos through the admin panel.",
+    "swipeHint": "Swipe or drag to see more media"
   },
   "gallerySections": {
     "photosTitle": "Photos",
@@ -120,10 +124,10 @@
     "nav": {
       "dashboard": "Dashboard",
       "settings": "Site Settings",
-      "works": "Works",
+      "works": "Key Works",
       "testimonials": "Testimonials",
       "journey": "Journey",
-      "gallery": "Gallery & Embeds",
+      "gallery": "Works Gallery",
       "contactSocial": "Contact & Social",
       "submissions": "Submissions",
       "press": "Press Releases"
@@ -162,8 +166,9 @@
     "testimonialsSubtitle": "Resident feedback shown on the home page.",
     "journeyTitle": "Journey Milestones",
     "journeySubtitle": "Timeline entries shown on the journey page.",
-    "galleryTitle": "Gallery",
-    "gallerySubtitle": "Photos, videos and embed sources shown on the gallery page.",
+    "galleryTitle": "Works Gallery",
+    "gallerySubtitle": "Works shown on the public Works Gallery page.",
+    "worksGallerySubtitle": "Create works with dates, captions and details, then add one or many photos and videos to each work — featured works appear in the home page carousel.",
     "submissionsTitle": "Contact Submissions",
     "submissionsSubtitle": "Messages sent through the contact form.",
     "newItem": "Add new",
@@ -188,6 +193,19 @@
     "fileTooLarge": "This file is larger than 10MB.",
     "year": "Year",
     "type": "Type",
+    "date": "Date",
+    "featured": "Show on home carousel",
+    "featuredHint": "Featured works appear in the carousel just below the header on the home page.",
+    "addMedia": "Media for this work",
+    "chooseMedia": "📁 Choose images / videos",
+    "uploadMedia": "☁️ Upload",
+    "uploadAll": "☁️ Upload all",
+    "uploadingMedia": "Uploading…",
+    "removeMedia": "Remove",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "pendingUpload": "Pending files — upload them before saving so they are added to this work.",
+    "mediaCount": "Media",
     "order": "Order",
     "visible": "Visible",
     "hidden": "Hidden",

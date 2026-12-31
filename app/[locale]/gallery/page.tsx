@@ -5,12 +5,12 @@ import AnimatedSection from "@/components/AnimatedSection";
 import GlassCard from "@/components/GlassCard";
 import SectionHeading from "@/components/SectionHeading";
 import FloatingBackground from "@/components/FloatingBackground";
-import GalleryWork from "@/components/GalleryWork";
+import WorkMediaStrip from "@/components/WorkMediaStrip";
 import {
-  getGallery,
+  getGalleryWorks,
   getSetting,
-  type GalleryItemData,
   type Locale,
+  type WorkGalleryData,
 } from "@/src/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +23,17 @@ function resolveLocale(locale: string): Locale {
   return locale === "mr" ? "mr" : "en";
 }
 
+function formatDate(date: Date | string | null, locale: Locale): string | null {
+  if (!date) return null;
+  const parsed = date instanceof Date ? date : new Date(date);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString(locale === "mr" ? "mr-IN" : "en-IN", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+}
+
 export default async function GalleryPage({
   params,
 }: {
@@ -32,10 +43,11 @@ export default async function GalleryPage({
   const locale = resolveLocale(rawLocale);
   setRequestLocale(rawLocale);
   const t = await getTranslations();
+  const tWorks = await getTranslations("worksGallery");
 
-  const items = (await getGallery()).filter((item) => item.visible);
-  const photos = items.filter((item) => item.type === "PHOTO");
-  const videos = items.filter((item) => item.type === "VIDEO");
+  const works = (await getGalleryWorks()).filter(
+    (work) => work.visible && work.media.length > 0,
+  );
 
   const [instagramEmbed, socialFacebook, socialInstagram, contactWhatsapp] =
     await Promise.all([
@@ -48,67 +60,117 @@ export default async function GalleryPage({
   const whatsappHref = `https://wa.me/${contactWhatsapp.replace(/\D/g, "")}`;
   const isMr = locale === "mr";
 
-  // Group items into "works" — photos section and videos section
-  const photoWork: GalleryItemData[] = photos;
-  const videoWork: GalleryItemData[] = videos;
-
   return (
-    <section className="bjp-bg relative flex flex-1 flex-col overflow-hidden px-4 py-16">
-      <FloatingBackground />
+    <>
+      {/* Page heading */}
+      <section className="bjp-bg relative overflow-hidden px-4 pt-16 pb-8">
+        <FloatingBackground />
+        <div className="relative z-10">
+          <SectionHeading
+            title={t("pages.galleryTitle")}
+            subtitle={t("pages.gallerySubtitle")}
+          />
+        </div>
+      </section>
 
-      <div className="relative z-10">
-        <SectionHeading
-          title={t("pages.galleryTitle")}
-          subtitle={t("pages.gallerySubtitle")}
-        />
+      {/* ── Serial works flow: one full-screen presentation per work ── */}
+      {works.length === 0 ? (
+        <section className="bjp-bg relative flex min-h-[60vh] items-center justify-center px-4 py-16">
+          <FloatingBackground />
+          <div className="glass-card relative z-10 max-w-xl text-center text-sm text-[var(--text-secondary)]">
+            {tWorks("empty")}
+          </div>
+        </section>
+      ) : (
+        works.map((work: WorkGalleryData, index: number) => {
+          const dateLabel = formatDate(work.date, locale);
+          const caption =
+            (isMr ? work.captionMr ?? work.captionEn : work.captionEn ?? work.captionMr) ?? null;
+          const description = (
+            isMr ? work.descriptionMr ?? work.descriptionEn : work.descriptionEn ?? work.descriptionMr
+          )?.trim();
+          const media = work.media
+            .filter((item) => !isPlaceholderUrl(item.url))
+            .map((item) => ({
+              id: item.id,
+              type: item.type,
+              url: item.url,
+              captionEn: item.captionEn,
+              captionMr: item.captionMr,
+            }));
 
-        <div className="mx-auto w-full max-w-6xl">
+          return (
+            <section
+              key={work.id}
+              id={`work-${work.id}`}
+              className="bjp-bg relative flex min-h-[calc(100vh-8rem)] snap-start flex-col items-center justify-center overflow-hidden px-4 py-16"
+            >
+              <FloatingBackground />
 
-          {/* ── Photos — cinematic horizontal scroll ── */}
-          <AnimatedSection>
-            <div className="mb-2 flex items-center gap-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
-                {t("gallerySections.photosTitle")}
-              </span>
-            </div>
+              <AnimatedSection className="relative z-10 w-full max-w-5xl">
+                {/* Work header block */}
+                <div className="mb-8 text-center">
+                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+                    {isMr ? `काम ${index + 1}` : `Work ${index + 1}`}
+                  </p>
 
-            {photoWork.length === 0 ? (
-              <div className="glass-card flex h-40 items-center justify-center text-sm text-[var(--text-secondary)]">
-                {t("gallerySections.photoPlaceholder")}
-              </div>
-            ) : (
-              <GalleryWork
-                title={t("gallerySections.photosTitle")}
-                items={photoWork.map((p) => ({
-                  id: p.id,
-                  type: p.type,
-                  url: p.url,
-                  captionEn: p.captionEn,
-                  captionMr: p.captionMr,
-                }))}
-                locale={locale}
-              />
-            )}
-          </AnimatedSection>
+                  <div className="mt-3 flex items-center justify-center gap-3">
+                    <span aria-hidden className="h-px w-12 bg-gradient-to-r from-transparent to-saffron/60" />
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-saffron" />
+                    <span aria-hidden className="h-px w-12 bg-gradient-to-l from-transparent to-saffron/60" />
+                  </div>
 
-          {/* ── Videos — cinematic horizontal scroll ── */}
-          {videoWork.length > 0 && (
-            <AnimatedSection>
-              <GalleryWork
-                title={t("gallerySections.videosTitle")}
-                items={videoWork.map((v) => ({
-                  id: v.id,
-                  type: v.type,
-                  url: v.url,
-                  captionEn: v.captionEn,
-                  captionMr: v.captionMr,
-                }))}
-                locale={locale}
-              />
-            </AnimatedSection>
-          )}
+                  <h2 className="mt-4 text-3xl font-bold tracking-tight text-saffron sm:text-4xl">
+                    {isMr ? work.titleMr : work.titleEn}
+                  </h2>
 
-          {/* ── Instagram ── */}
+                  {dateLabel && (
+                    <p className="mt-2 text-sm font-medium uppercase tracking-[0.2em] text-gold">
+                      🗓 {dateLabel}
+                    </p>
+                  )}
+
+                  {caption && (
+                    <p className="mx-auto mt-3 max-w-2xl text-base italic text-[var(--text-secondary)]">
+                      {caption}
+                    </p>
+                  )}
+
+                  {description && (
+                    <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {description}
+                    </p>
+                  )}
+
+                  <div className="mt-4 flex items-center justify-center gap-2">
+                    <span className="rounded-full border border-saffron/30 bg-saffron/10 px-3 py-1 text-xs font-semibold text-saffron">
+                      {isMr
+                        ? `${media.length} मीडिया`
+                        : `${media.length} ${media.length === 1 ? "media item" : "media items"}`}
+                    </span>
+                  </div>
+
+                  <div aria-hidden className="mx-auto mt-5 h-0.5 w-24 rounded-full bg-gradient-to-r from-saffron via-gold to-bjpgreen" />
+                </div>
+
+                {/* Instagram-style media strip */}
+                {media.length > 0 && (
+                  <WorkMediaStrip
+                    media={media}
+                    locale={locale}
+                    swipeHint={tWorks("swipeHint")}
+                  />
+                )}
+              </AnimatedSection>
+            </section>
+          );
+        })
+      )}
+
+      {/* ── Instagram ── */}
+      <section className="bjp-bg relative overflow-hidden px-4 py-16">
+        <FloatingBackground />
+        <div className="relative z-10 mx-auto w-full max-w-6xl">
           <AnimatedSection>
             <GlassCard>
               <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -196,9 +258,8 @@ export default async function GalleryPage({
               </a>
             </div>
           </AnimatedSection>
-
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

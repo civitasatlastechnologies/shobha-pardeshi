@@ -1,9 +1,15 @@
 "use client";
 
+import { usePathname } from "@/i18n/navigation";
 import { useTheme } from "@/components/ThemeProvider";
 
 export default function ThemeToggle() {
+  const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+
+  // Admin pages always keep the fixed royal dark theme — never render the
+  // site-wide toggle there.
+  if (pathname.includes("/admin")) return null;
 
   return (
     <button

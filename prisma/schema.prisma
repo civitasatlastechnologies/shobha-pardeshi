@@ -61,15 +61,32 @@ model JourneyMilestone {
   type           MilestoneType
 }
 
-model GalleryItem {
+// A "work" in the Works gallery: one work = one or many media items
+// (photos and/or videos) shown together as a single full-screen presentation.
+model GalleryWork {
+  id            String            @id @default(cuid())
+  titleEn       String
+  titleMr       String
+  captionEn     String?
+  captionMr     String?
+  descriptionEn String?
+  descriptionMr String?
+  date          DateTime?
+  featured      Boolean           @default(false)
+  order         Int               @default(0)
+  visible       Boolean           @default(true)
+  media         GalleryWorkMedia[]
+}
+
+model GalleryWorkMedia {
   id        String          @id @default(cuid())
+  workId    String
+  work      GalleryWork     @relation(fields: [workId], references: [id], onDelete: Cascade)
   type      GalleryItemType
   url       String
   captionEn String?
   captionMr String?
   order     Int             @default(0)
-  visible   Boolean         @default(true)
-  featured  Boolean         @default(false)
 }
 
 model ContactSubmission {

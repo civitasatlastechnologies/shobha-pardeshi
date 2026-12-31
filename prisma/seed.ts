@@ -6,7 +6,7 @@
 import { hashSync } from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
 import {
-  fallbackGalleryItems,
+  fallbackGalleryWorks,
   fallbackMilestones,
   fallbackPressReleases,
   fallbackSettings,
@@ -74,19 +74,58 @@ async function main() {
     });
   }
 
-  for (const item of fallbackGalleryItems) {
-    await prisma.galleryItem.upsert({
-      where: { id: item.id },
+  for (const work of fallbackGalleryWorks) {
+    await prisma.galleryWork.upsert({
+      where: { id: work.id },
       update: {
-        type: item.type,
-        url: item.url,
-        captionEn: item.captionEn,
-        captionMr: item.captionMr,
-        order: item.order,
-        visible: item.visible,
+        titleEn: work.titleEn,
+        titleMr: work.titleMr,
+        captionEn: work.captionEn,
+        captionMr: work.captionMr,
+        descriptionEn: work.descriptionEn,
+        descriptionMr: work.descriptionMr,
+        date: work.date,
+        featured: work.featured,
+        order: work.order,
+        visible: work.visible,
       },
-      create: { ...item },
+      create: {
+        id: work.id,
+        titleEn: work.titleEn,
+        titleMr: work.titleMr,
+        captionEn: work.captionEn,
+        captionMr: work.captionMr,
+        descriptionEn: work.descriptionEn,
+        descriptionMr: work.descriptionMr,
+        date: work.date,
+        featured: work.featured,
+        order: work.order,
+        visible: work.visible,
+      },
     });
+
+    for (const media of work.media) {
+      await prisma.galleryWorkMedia.upsert({
+        where: { id: media.id },
+        update: {
+          workId: work.id,
+          type: media.type,
+          url: media.url,
+          captionEn: media.captionEn,
+          captionMr: media.captionMr,
+          order: media.order,
+        },
+        create: {
+          id: media.id,
+          workId: work.id,
+          type: media.type,
+          url: media.url,
+          captionEn: media.captionEn,
+          captionMr: media.captionMr,
+          order: media.order,
+        },
+      });
+    }
   }
 
   for (const testimonial of fallbackTestimonials) {

@@ -38,15 +38,28 @@ export interface JourneyMilestoneData {
   type: MilestoneType;
 }
 
-export interface GalleryItemData {
+export interface WorkGalleryMediaData {
   id: string;
   type: GalleryItemType;
   url: string;
   captionEn: string | null;
   captionMr: string | null;
   order: number;
+}
+
+export interface WorkGalleryData {
+  id: string;
+  titleEn: string;
+  titleMr: string;
+  captionEn: string | null;
+  captionMr: string | null;
+  descriptionEn: string | null;
+  descriptionMr: string | null;
+  date: Date | null;
+  featured: boolean;
+  order: number;
   visible: boolean;
-  featured?: boolean;
+  media: WorkGalleryMediaData[];
 }
 
 export interface TestimonialData {
@@ -304,36 +317,78 @@ export const fallbackMilestones: JourneyMilestoneData[] = [
   },
 ];
 
-export const fallbackGalleryItems: GalleryItemData[] = [
+export const fallbackGalleryWorks: WorkGalleryData[] = [
   {
     id: "gallery-photo-1",
-    type: "PHOTO",
-    // PLACEHOLDER — replace with a Cloudinary upload or image URL in Admin.
-    url: "PLACEHOLDER_PHOTO_1",
+    titleEn: "Ward work site visit",
+    titleMr: "प्रभाग कामाच्या ठिकाणी स्थळाभेट",
     captionEn: "Ward work site visit (PLACEHOLDER photo)",
     captionMr: "प्रभाग कामाच्या ठिकाणी स्थळाभेट (प्लेसहोल्डर फोटो)",
+    descriptionEn: null,
+    descriptionMr: null,
+    date: null,
+    featured: false,
     order: 1,
     visible: true,
+    media: [
+      {
+        id: "gallery-photo-1-m1",
+        type: "PHOTO",
+        // PLACEHOLDER — replace with a Cloudinary upload or image URL in Admin.
+        url: "PLACEHOLDER_PHOTO_1",
+        captionEn: "Ward work site visit (PLACEHOLDER photo)",
+        captionMr: "प्रभाग कामाच्या ठिकाणी स्थळाभेट (प्लेसहोल्डर फोटो)",
+        order: 0,
+      },
+    ],
   },
   {
     id: "gallery-photo-2",
-    type: "PHOTO",
-    // PLACEHOLDER — replace with a Cloudinary upload or image URL in Admin.
-    url: "PLACEHOLDER_PHOTO_2",
+    titleEn: "Cleanliness drive with residents",
+    titleMr: "नागरिकांसोबत स्वच्छता मोहीम",
     captionEn: "Cleanliness drive with residents (PLACEHOLDER photo)",
     captionMr: "नागरिकांसोबत स्वच्छता मोहीम (प्लेसहोल्डर फोटो)",
+    descriptionEn: null,
+    descriptionMr: null,
+    date: null,
+    featured: false,
     order: 2,
     visible: true,
+    media: [
+      {
+        id: "gallery-photo-2-m1",
+        type: "PHOTO",
+        // PLACEHOLDER — replace with a Cloudinary upload or image URL in Admin.
+        url: "PLACEHOLDER_PHOTO_2",
+        captionEn: "Cleanliness drive with residents (PLACEHOLDER photo)",
+        captionMr: "नागरिकांसोबत स्वच्छता मोहीम (प्लेसहोल्डर फोटो)",
+        order: 0,
+      },
+    ],
   },
   {
     id: "gallery-video-1",
-    type: "VIDEO",
-    // PLACEHOLDER — replace with an embeddable video URL in Admin.
-    url: "PLACEHOLDER_VIDEO_1",
+    titleEn: "Ward update address",
+    titleMr: "प्रभागातील कामांचा आढावा",
     captionEn: "Ward update address (PLACEHOLDER video)",
     captionMr: "प्रभागातील कामांचा आढावा (प्लेसहोल्डर व्हिडिओ)",
+    descriptionEn: null,
+    descriptionMr: null,
+    date: null,
+    featured: false,
     order: 3,
     visible: true,
+    media: [
+      {
+        id: "gallery-video-1-m1",
+        type: "VIDEO",
+        // PLACEHOLDER — replace with an embeddable video URL in Admin.
+        url: "PLACEHOLDER_VIDEO_1",
+        captionEn: "Ward update address (PLACEHOLDER video)",
+        captionMr: "प्रभागातील कामांचा आढावा (प्लेसहोल्डर व्हिडिओ)",
+        order: 0,
+      },
+    ],
   },
 ];
 

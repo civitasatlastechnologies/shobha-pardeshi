@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { useRouter, useParams } from "next/navigation";
+import FloatingBackground from "@/components/FloatingBackground";
 
 const USERS_HINT = [
   { label: "Sushant", user: "sushant" },
@@ -86,23 +87,9 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center overflow-hidden">
-
-      {/* Full-screen BJP background */}
-      <div className="absolute inset-0 bg-[#FFF8F0]">
-        {/* Saffron radial glow */}
-        <div className="absolute -top-32 -right-32 h-[600px] w-[600px] rounded-full bg-saffron/15 blur-3xl" />
-        <div className="absolute top-1/2 -right-20 h-[400px] w-[400px] rounded-full bg-saffron/8 blur-2xl" />
-        {/* Green accent */}
-        <div className="absolute -bottom-20 -left-20 h-[400px] w-[400px] rounded-full bg-bjpgreen/10 blur-3xl" />
-        {/* Pattern */}
-        <div className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage: `repeating-linear-gradient(-45deg, #FF6B00 0px, #FF6B00 1px, transparent 1px, transparent 28px),
-              repeating-linear-gradient(45deg, #138808 0px, #138808 1px, transparent 1px, transparent 56px)`
-          }}
-        />
-      </div>
+    <div className="admin-bg fixed inset-0 flex items-center justify-center overflow-hidden">
+      {/* Royal navy background with floating saffron/green circles */}
+      <FloatingBackground />
 
       {/* Login card */}
       <div className="relative z-10 w-full max-w-md px-4">
@@ -113,32 +100,32 @@ export default function AdminLoginPage() {
           <span className="h-full bg-bjpgreen" style={{ width: "30%" }} />
         </div>
 
-        <div className="rounded-3xl border border-saffron/20 bg-white shadow-2xl shadow-saffron/15 overflow-hidden">
+        <div className="glass-card gold-glow relative rounded-3xl px-8 pt-8 pb-6">
 
-          {/* Card header strip */}
-          <div className="bg-gradient-to-r from-saffron/10 via-orange-50 to-bjpgreen/5 px-8 pt-8 pb-6 text-center border-b border-orange-100">
+          {/* Card header */}
+          <div className="border-b border-white/10 pb-6 text-center">
             {/* Lock icon */}
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-saffron to-orange-400 shadow-lg shadow-saffron/40">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl saffron-gradient shadow-lg shadow-saffron/40 ring-2 ring-gold/40">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" className="h-8 w-8">
                 <path fillRule="evenodd" d="M12 1.5a5.25 5.25 0 00-5.25 5.25v3a3 3 0 00-3 3v6.75a3 3 0 003 3h10.5a3 3 0 003-3v-6.75a3 3 0 00-3-3v-3c0-2.9-2.35-5.25-5.25-5.25zm3.75 8.25v-3a3.75 3.75 0 10-7.5 0v3h7.5z" clipRule="evenodd" />
               </svg>
             </div>
-            <h1 className="text-xl font-black text-slate-800 tracking-tight">Admin Access</h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <h1 className="text-xl font-black tracking-tight text-[var(--text-primary)]">Admin Access</h1>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
               Shobha Pardeshi · Ward 13 · Talegaon Dabhade
             </p>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleLogin} className="px-8 py-7 space-y-5">
+          <form onSubmit={handleLogin} className="pt-7 space-y-5">
 
             {/* Username */}
             <div className="space-y-1.5">
-              <label htmlFor="username" className="block text-sm font-semibold text-slate-700">
+              <label htmlFor="username" className="block text-sm font-semibold text-[var(--text-primary)]">
                 Username
               </label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] pointer-events-none">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
                     <path d="M10 8a3 3 0 100-6 3 3 0 000 6zM3.465 14.493a1.23 1.23 0 00.41 1.412A9.957 9.957 0 0010 18c2.31 0 4.438-.784 6.131-2.1.43-.333.604-.903.408-1.41a7.002 7.002 0 00-13.074.003z" />
                   </svg>
@@ -152,7 +139,7 @@ export default function AdminLoginPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter your username"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm text-slate-800 placeholder-slate-400 outline-none transition focus:border-saffron focus:bg-white focus:ring-2 focus:ring-saffron/20"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] outline-none transition focus:border-saffron focus:bg-white/10 focus:ring-2 focus:ring-saffron/30"
                 />
               </div>
 
@@ -166,7 +153,7 @@ export default function AdminLoginPage() {
                     className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-all ${
                       username === user
                         ? "border-saffron bg-saffron text-white shadow-sm"
-                        : "border-slate-200 bg-white text-slate-600 hover:border-saffron/50 hover:text-saffron"
+                        : "border-saffron/30 bg-saffron/10 text-saffron hover:border-saffron/60 hover:bg-saffron/20"
                     }`}
                   >
                     {label}
@@ -177,11 +164,11 @@ export default function AdminLoginPage() {
 
             {/* Password */}
             <div className="space-y-1.5">
-              <label htmlFor="password" className="block text-sm font-semibold text-slate-700">
+              <label htmlFor="password" className="block text-sm font-semibold text-[var(--text-primary)]">
                 Password
               </label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] pointer-events-none">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
                     <path fillRule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clipRule="evenodd" />
                   </svg>
@@ -195,12 +182,12 @@ export default function AdminLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-11 text-sm text-slate-800 placeholder-slate-400 outline-none transition focus:border-saffron focus:bg-white focus:ring-2 focus:ring-saffron/20"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-10 pr-11 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] outline-none transition focus:border-saffron focus:bg-white/10 focus:ring-2 focus:ring-saffron/30"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass((v) => !v)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-saffron transition-colors"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] hover:text-saffron transition-colors"
                   tabIndex={-1}
                 >
                   {showPass ? (
@@ -220,8 +207,8 @@ export default function AdminLoginPage() {
 
             {/* Error */}
             {error && (
-              <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="mt-0.5 h-4 w-4 shrink-0 text-red-500">
+              <div className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="mt-0.5 h-4 w-4 shrink-0 text-red-400">
                   <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
                 </svg>
                 <span>{error}</span>
@@ -232,7 +219,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading || !username || !password}
-              className="relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-saffron to-orange-400 py-3.5 text-sm font-bold text-white shadow-lg shadow-saffron/30 transition-all hover:shadow-saffron/50 hover:scale-[1.01] disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100"
+              className="relative w-full overflow-hidden rounded-xl saffron-gradient py-3.5 text-sm font-bold text-white shadow-lg shadow-saffron/30 transition-all hover:shadow-saffron/50 hover:scale-[1.01] disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
@@ -255,8 +242,8 @@ export default function AdminLoginPage() {
           </form>
 
           {/* Footer */}
-          <div className="border-t border-slate-100 bg-slate-50 px-8 py-4">
-            <p className="text-center text-xs text-slate-400">
+          <div className="mt-6 border-t border-white/10 pt-4">
+            <p className="text-center text-xs text-[var(--text-secondary)]">
               🔒 Secured with JWT · Rate limited · Session expires in 8 hours
             </p>
           </div>

@@ -10,8 +10,8 @@ export const dynamic = "force-dynamic";
 const NAV = [
   { href: "/admin",             label: "🏠 Dashboard" },
   { href: "/admin/press",       label: "📰 Press Releases" },
-  { href: "/admin/works",       label: "🏗️ Works" },
-  { href: "/admin/gallery",     label: "🖼️ Gallery" },
+  { href: "/admin/works",       label: "🏗️ Key Works" },
+  { href: "/admin/gallery",     label: "🖼️ Works Gallery" },
   { href: "/admin/journey",     label: "🛤️ Journey" },
   { href: "/admin/testimonials",label: "💬 Testimonials" },
   { href: "/admin/submissions", label: "📩 Messages" },

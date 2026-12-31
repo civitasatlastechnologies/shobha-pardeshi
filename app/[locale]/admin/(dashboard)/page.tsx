@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { setRequestLocale } from "next-intl/server";
-import { getGallery, getMilestones, getPressReleases, getTestimonials, getWorks } from "@/src/lib/content";
+import { getGalleryWorks, getMilestones, getPressReleases, getTestimonials, getWorks } from "@/src/lib/content";
 import { getDb } from "@/src/lib/db";
 import AiAssistant from "@/components/admin/AiAssistant";
 
@@ -8,8 +8,8 @@ export const dynamic = "force-dynamic";
 
 const NAV_CARDS = [
   { href: "press", label: "Press Releases", icon: "📰", color: "from-saffron/20 to-orange-500/10", border: "border-saffron/30" },
-  { href: "works", label: "Works", icon: "🏗️", color: "from-bjpgreen/20 to-green-500/10", border: "border-bjpgreen/30" },
-  { href: "gallery", label: "Gallery", icon: "🖼️", color: "from-blue-500/20 to-blue-400/10", border: "border-blue-500/30" },
+  { href: "works", label: "Key Works", icon: "🏗️", color: "from-bjpgreen/20 to-green-500/10", border: "border-bjpgreen/30" },
+  { href: "gallery", label: "Works Gallery", icon: "🖼️", color: "from-blue-500/20 to-blue-400/10", border: "border-blue-500/30" },
   { href: "journey", label: "Journey", icon: "🛤️", color: "from-purple-500/20 to-purple-400/10", border: "border-purple-500/30" },
   { href: "testimonials", label: "Testimonials", icon: "💬", color: "from-pink-500/20 to-pink-400/10", border: "border-pink-500/30" },
   { href: "submissions", label: "Contact Msgs", icon: "📩", color: "from-amber-500/20 to-amber-400/10", border: "border-amber-500/30" },
@@ -28,10 +28,10 @@ export default async function AdminDashboardPage({
   await connection();
   setRequestLocale(locale);
 
-  const [works, milestones, gallery, testimonials, press] = await Promise.all([
+  const [works, milestones, galleryWorks, testimonials, press] = await Promise.all([
     getWorks(),
     getMilestones(),
-    getGallery(),
+    getGalleryWorks(),
     getTestimonials(),
     getPressReleases(),
   ]);
@@ -46,7 +46,7 @@ export default async function AdminDashboardPage({
   const stats = [
     { label: "Press Releases", value: press.length, icon: "📰", color: "text-saffron" },
     { label: "Works", value: works.length, icon: "🏗️", color: "text-bjpgreen" },
-    { label: "Gallery Items", value: gallery.length, icon: "🖼️", color: "text-blue-400" },
+    { label: "Works Gallery", value: galleryWorks.length, icon: "🖼️", color: "text-blue-400" },
     { label: "Journey Milestones", value: milestones.length, icon: "🛤️", color: "text-purple-400" },
     { label: "Testimonials", value: testimonials.length, icon: "💬", color: "text-pink-400" },
     { label: "Contact Messages", value: submissions, icon: "📩", color: "text-amber-400" },

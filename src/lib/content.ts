@@ -5,30 +5,32 @@
 
 import { getDb } from "@/src/lib/db";
 import {
-  fallbackGalleryItems,
+  fallbackGalleryWorks,
   fallbackMilestones,
   fallbackPressReleases,
   fallbackSettings,
   fallbackTestimonials,
   fallbackWorks,
   getFallbackSetting,
-  type GalleryItemData,
   type JourneyMilestoneData,
   type Locale,
   type PressReleaseData,
   type SiteSettingData,
   type TestimonialData,
+  type WorkGalleryData,
   type WorkItemData,
 } from "@/src/content/fallback";
 
 export type {
-  GalleryItemData,
+  GalleryItemType,
   JourneyMilestoneData,
   Locale,
   MilestoneType,
   PressReleaseData,
   SiteSettingData,
   TestimonialData,
+  WorkGalleryData,
+  WorkGalleryMediaData,
   WorkItemData,
 } from "@/src/content/fallback";
 
@@ -66,17 +68,21 @@ export async function getMilestones(): Promise<JourneyMilestoneData[]> {
   return rows ?? fallbackMilestones;
 }
 
-export async function getGallery(): Promise<GalleryItemData[]> {
+export async function getGalleryWorks(): Promise<WorkGalleryData[]> {
   const rows = await fromDb((db) =>
-    db.galleryItem.findMany({ orderBy: [{ order: "asc" }, { id: "asc" }] }),
+    db.galleryWork.findMany({
+      include: { media: { orderBy: [{ order: "asc" }, { id: "asc" }] } },
+      orderBy: [{ order: "asc" }, { id: "asc" }],
+    }),
   );
-  return rows ?? fallbackGalleryItems;
+  return rows ?? fallbackGalleryWorks;
 }
 
-export async function getFeaturedGallery(): Promise<GalleryItemData[]> {
+export async function getFeaturedWorks(): Promise<WorkGalleryData[]> {
   const rows = await fromDb((db) =>
-    db.galleryItem.findMany({
+    db.galleryWork.findMany({
       where: { featured: true, visible: true },
+      include: { media: { orderBy: [{ order: "asc" }, { id: "asc" }] } },
       orderBy: [{ order: "asc" }, { id: "asc" }],
     }),
   );

@@ -10,7 +10,7 @@ import FeaturedCarousel from "@/components/FeaturedCarousel";
 import HomePressReleases from "@/components/HomePressReleases";
 import { Link } from "@/i18n/navigation";
 import {
-  getFeaturedGallery,
+  getFeaturedWorks,
   getPressReleases,
   getSetting,
   getTestimonials,
@@ -65,42 +65,33 @@ export default async function HomePage({
   const works = (await getWorks()).filter((w) => w.visible);
   const testimonials = (await getTestimonials()).filter((t) => t.visible);
   const pressReleases = (await getPressReleases()).filter((p) => p.visible).slice(0, 4);
-  const featuredItems = await getFeaturedGallery();
+  const featuredWorks = await getFeaturedWorks();
+  const featuredItems = featuredWorks
+    .flatMap((work) =>
+      work.media.map((media) => ({
+        id: media.id,
+        type: media.type,
+        url: media.url,
+        captionEn: media.captionEn ?? work.captionEn,
+        captionMr: media.captionMr ?? work.captionMr,
+      })),
+    )
+    .filter((item) => item.url && !item.url.includes("PLACEHOLDER"));
 
   const whatsappGroupHref = whatsappGroup.includes("PLACEHOLDER") ? "#" : whatsappGroup;
 
   return (
     <>
-      {/* ══════════════════════════════════════════
-          FEATURED GALLERY — full-width before hero
-          ══════════════════════════════════════════ */}
-      {featuredItems.length > 0 && (
-        <section className="bjp-bg relative overflow-hidden pt-6 pb-2">
-          <FloatingBackground />
-          <div className="relative z-10 mx-auto max-w-6xl px-4">
-            <div className="mb-3 text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-saffron">
-                {locale === "mr" ? "निवडक फोटो व व्हिडिओ" : "Featured Gallery"}
-              </p>
-            </div>
-            <FeaturedCarousel
-              items={featuredItems.map((item) => ({
-                id: item.id,
-                type: item.type,
-                url: item.url,
-                captionEn: item.captionEn,
-                captionMr: item.captionMr,
-              }))}
-              locale={locale}
-            />
-          </div>
-        </section>
-      )}
 
       {/* ══════════════════════════════════════════
-          HERO
+          HERO — featured media carousel sits directly
+          below the header, inside the hero section
           ══════════════════════════════════════════ */}
-      <section className="bjp-bg relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-20 min-h-[90vh]">
+      <section
+        className={`bjp-bg relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 min-h-[90vh] ${
+          featuredItems.length > 0 ? "pt-28 pb-16" : "py-20"
+        }`}
+      >
         <FloatingBackground />
 
         {/* Deep glow behind card */}
@@ -109,6 +100,17 @@ export default async function HomePage({
           className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
           style={{ background: "rgba(255,107,0,0.06)" }}
         />
+
+        {featuredItems.length > 0 && (
+          <div className="relative z-10 mx-auto mb-10 w-full max-w-6xl">
+            <div className="mb-3 text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-saffron">
+                {locale === "mr" ? "निवडक फोटो व व्हिडिओ" : "Featured Gallery"}
+              </p>
+            </div>
+            <FeaturedCarousel items={featuredItems} locale={locale} />
+          </div>
+        )}
 
         <AnimatedSection className="relative z-10 w-full max-w-4xl">
           <GlassCard className="text-center">

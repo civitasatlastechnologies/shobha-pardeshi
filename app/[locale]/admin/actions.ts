@@ -233,58 +233,129 @@ export async function deleteMilestone(formData: FormData) {
   });
 }
 
-// --- Gallery items ---------------------------------------------------------
+// --- Works gallery (multi-media works) --------------------------------------
 
-export async function createGalleryItem(formData: FormData) {
+type MediaPayload = {
+  id?: string;
+  type: string;
+  url: string;
+  captionEn?: string | null;
+  captionMr?: string | null;
+};
+
+function parseMediaJson(formData: FormData): MediaPayload[] {
+  const raw = field(formData, "mediaJson");
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (entry): entry is MediaPayload =>
+        typeof entry === "object" &&
+        entry !== null &&
+        typeof (entry as MediaPayload).url === "string" &&
+        (entry as MediaPayload).url !== "",
+    );
+  } catch {
+    return [];
+  }
+}
+
+function dateField(formData: FormData, name: string): Date | null {
+  const value = field(formData, name);
+  if (!value) return null;
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+async function syncWorkMedia(
+  db: PrismaClient,
+  workId: string,
+  media: MediaPayload[],
+): Promise<void> {
+  const keptIds = media
+    .map((entry) => entry.id)
+    .filter((id): id is string => typeof id === "string" && id !== "");
+
+  await db.$transaction([
+    db.galleryWorkMedia.deleteMany({
+      where: {
+        workId,
+        ...(keptIds.length > 0 ? { id: { notIn: keptIds } } : {}),
+      },
+    }),
+    ...media.map((entry, index) =>
+      db.galleryWorkMedia.upsert({
+        where: { id: entry.id ?? `__missing__-${index}` },
+        update: {
+          type: oneOf(entry.type, GALLERY_TYPES, "PHOTO"),
+          url: entry.url,
+          captionEn: entry.captionEn || null,
+          captionMr: entry.captionMr || null,
+          order: index,
+        },
+        create: {
+          ...(entry.id ? { id: entry.id } : {}),
+          workId,
+          type: oneOf(entry.type, GALLERY_TYPES, "PHOTO"),
+          url: entry.url,
+          captionEn: entry.captionEn || null,
+          captionMr: entry.captionMr || null,
+          order: index,
+        },
+      }),
+    ),
+  ]);
+}
+
+export async function createGalleryWork(formData: FormData) {
   await run(formData, "gallery", async (db) => {
-    await db.galleryItem.create({
+    const work = await db.galleryWork.create({
       data: {
-        type: oneOf(field(formData, "type"), GALLERY_TYPES, "PHOTO"),
-        url: field(formData, "url") || "PLACEHOLDER_MEDIA_URL",
+        titleEn: field(formData, "titleEn") || "Untitled Work",
+        titleMr: field(formData, "titleMr") || "काम",
         captionEn: optionalField(formData, "captionEn"),
         captionMr: optionalField(formData, "captionMr"),
+        descriptionEn: optionalField(formData, "descriptionEn"),
+        descriptionMr: optionalField(formData, "descriptionMr"),
+        date: dateField(formData, "date"),
         order: numberField(formData, "order"),
         visible: boolField(formData, "visible"),
+        featured: boolField(formData, "featured"),
       },
     });
+    await syncWorkMedia(db, work.id, parseMediaJson(formData));
   });
 }
 
-export async function updateGalleryItem(formData: FormData) {
+export async function updateGalleryWork(formData: FormData) {
   await run(formData, "gallery", async (db) => {
     const id = field(formData, "id");
     if (!id) return;
-    await db.galleryItem.update({
+    await db.galleryWork.update({
       where: { id },
       data: {
-        type: oneOf(field(formData, "type"), GALLERY_TYPES, "PHOTO"),
-        url: field(formData, "url"),
+        titleEn: field(formData, "titleEn") || "Untitled Work",
+        titleMr: field(formData, "titleMr") || "काम",
         captionEn: optionalField(formData, "captionEn"),
         captionMr: optionalField(formData, "captionMr"),
+        descriptionEn: optionalField(formData, "descriptionEn"),
+        descriptionMr: optionalField(formData, "descriptionMr"),
+        date: dateField(formData, "date"),
         order: numberField(formData, "order"),
         visible: boolField(formData, "visible"),
+        featured: boolField(formData, "featured"),
       },
     });
+    await syncWorkMedia(db, id, parseMediaJson(formData));
   });
 }
 
-export async function deleteGalleryItem(formData: FormData) {
+export async function deleteGalleryWork(formData: FormData) {
   await run(formData, "gallery", async (db) => {
     const id = field(formData, "id");
     if (!id) return;
-    await db.galleryItem.delete({ where: { id } });
-  });
-}
-
-export async function updateGalleryFeatured(formData: FormData) {
-  await run(formData, "gallery", async (db) => {
-    const id = field(formData, "id");
-    if (!id) return;
-    const featured = boolField(formData, "featured");
-    await db.galleryItem.update({
-      where: { id },
-      data: { featured },
-    });
+    await db.galleryWork.delete({ where: { id } });
   });
 }
 
