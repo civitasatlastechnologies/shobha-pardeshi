@@ -101,7 +101,7 @@ export async function getPressReleases(): Promise<PressReleaseData[]> {
       const rows = await db.pressRelease.findMany({
         orderBy: [{ order: 'asc' }, { publishedAt: 'desc' }],
       });
-      if (rows.length > 0) return rows;
+      if (rows.length > 0) return rows as unknown as PressReleaseData[];
     } catch { /* fall through */ }
   }
   return fallbackPressReleases;

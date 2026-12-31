@@ -74,34 +74,57 @@ export default async function HomePage({
     <>
       {/* ── Hero ── */}
       <section className="bjp-bg relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-20 min-h-screen">
-        {/* Geometric decorative circles */}
+        {/* Large saffron circle top-right — BJP dominant color */}
         <span
           aria-hidden
           className="geo-circle border-saffron"
-          style={{ width: 400, height: 400, top: "-100px", right: "-100px" }}
+          style={{ width: 500, height: 500, top: "-150px", right: "-150px", opacity: 0.18 }}
         />
+        {/* Smaller saffron ring mid-left */}
+        <span
+          aria-hidden
+          className="geo-circle border-saffron"
+          style={{ width: 200, height: 200, top: "30%", left: "-60px", opacity: 0.10 }}
+        />
+        {/* Green accent circle bottom-left — 30% feel */}
         <span
           aria-hidden
           className="geo-circle border-bjpgreen"
-          style={{ width: 300, height: 300, bottom: "-80px", left: "-80px" }}
+          style={{ width: 280, height: 280, bottom: "-80px", left: "-80px", opacity: 0.12 }}
         />
+        {/* Saffron hexagon top-left */}
+        <div aria-hidden className="geo-hex bg-saffron" style={{width:220, height:220, top:'-40px', left:'-40px'}} />
+        {/* Green diamond bottom-right */}
+        <div aria-hidden className="geo-diamond bg-bjpgreen" style={{width:180, height:180, bottom:'-30px', right:'5%'}} />
 
+        {/* Saffron glow blob behind card */}
         <div
           aria-hidden
-          className="absolute -top-32 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-saffron/10 blur-3xl"
+          className="absolute top-1/2 left-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron/8 blur-3xl pointer-events-none"
         />
 
         <AnimatedSection className="relative z-10 w-full max-w-4xl">
           <GlassCard className="text-center">
+            {/* Animated glow ring behind photo */}
             <div
-              className="mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-saffron shadow-xl shadow-saffron/30"
-              style={{ width: 140, height: 140 }}
+              aria-hidden
+              className="hero-glow absolute left-1/2 -translate-x-1/2"
+              style={{
+                width: 220,
+                height: 220,
+                top: 'calc(20px)',
+                background: 'radial-gradient(circle, rgba(255,107,0,0.3) 0%, transparent 70%)',
+              }}
+            />
+            <div
+              className="mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-saffron shadow-2xl"
+              style={{ width: 180, height: 180 }}
             >
               <Image
                 src="/hero-photo.jpg"
                 alt="Shobha Sunil Pardeshi"
-                width={140}
-                height={140}
+                width={180}
+                height={180}
                 className="h-full w-full object-cover"
                 priority
               />
@@ -129,14 +152,13 @@ export default async function HomePage({
               {heroPartyEn}
             </p>
 
-            {/* BJP tricolor bar */}
+            {/* BJP tricolor bar — 70% saffron, 30% green */}
             <div
               aria-hidden
               className="mt-6 flex h-2 w-full overflow-hidden rounded-full"
             >
-              <span className="h-full flex-1 bg-saffron" />
-              <span className="h-full flex-1 bg-white" />
-              <span className="h-full flex-1 bg-bjpgreen" />
+              <span className="h-full bg-saffron" style={{ width: "70%" }} />
+              <span className="h-full bg-bjpgreen" style={{ width: "30%" }} />
             </div>
 
             <p className="mt-6 text-lg text-[var(--text-secondary)]">
@@ -194,7 +216,7 @@ export default async function HomePage({
       </section>
 
       {/* ── Works ── */}
-      <section id="works" className="relative bg-saffron/5 px-4 pb-16 pt-8">
+      <section id="works" className="relative section-saffron px-4 pb-16 pt-8">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             title={t("works.title")}
@@ -203,7 +225,7 @@ export default async function HomePage({
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {works.map((work, index) => (
               <AnimatedSection key={work.id} delay={index * 0.05}>
-                <div className="glass-card relative overflow-hidden border-l-4 border-saffron hover:-translate-y-1 transition-transform h-full">
+                <div className="glass-card card-hover relative overflow-hidden border-l-4 border-saffron h-full">
                   <span
                     aria-hidden
                     className="saffron-gradient absolute inset-x-0 top-0 h-1"
@@ -230,7 +252,7 @@ export default async function HomePage({
       </section>
 
       {/* ── Press Releases ── */}
-      <section className="relative px-4 pb-16 pt-8 bg-bjpgreen/5">
+      <section className="relative section-saffron px-4 pb-16 pt-8">
         <div className="mx-auto max-w-6xl">
           <div className="flex items-center justify-between mb-6">
             <SectionHeading
@@ -289,7 +311,7 @@ export default async function HomePage({
       </section>
 
       {/* ── Testimonials ── */}
-      <section className="relative bg-bjpgreen/5 px-4 pb-20 pt-8">
+      <section className="relative section-green px-4 pb-20 pt-8">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             title={t("testimonials.title")}

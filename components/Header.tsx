@@ -12,7 +12,6 @@ const NAV_ITEMS = [
   { href: "/journey", key: "journey" },
   { href: "/press", key: "press" },
   { href: "/contact", key: "contact" },
-  { href: "/admin", key: "admin" },
 ] as const;
 
 export default function Header() {
@@ -37,21 +36,21 @@ export default function Header() {
 
   return (
     <header
-      className={`glass-nav fixed left-4 right-4 top-3 z-50 rounded-2xl px-5 py-3 transition-shadow duration-300 ${
+      className={`glass-nav fixed left-4 right-4 top-3 z-50 rounded-2xl px-3 py-2.5 sm:px-5 sm:py-3 transition-shadow duration-300 ${
         scrolled ? "shadow-xl shadow-saffron/20" : "shadow-sm"
       }`}
     >
       <div className="flex items-center justify-between gap-3">
         {/* Logo + name */}
-        <Link href="/" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-2 sm:gap-3">
           <Image
             src="/shobha-logo.jpg"
             alt="Shobha Pardeshi"
-            width={40}
-            height={40}
-            className="h-10 w-auto rounded-full ring-2 ring-saffron/60 object-cover"
+            width={44}
+            height={44}
+            className="h-9 w-9 sm:h-11 sm:w-11 rounded-full ring-2 ring-saffron/60 object-cover"
           />
-          <span className="text-sm font-semibold leading-tight text-[var(--text-primary)]">
+          <span className="hidden sm:block text-sm font-semibold leading-tight text-[var(--text-primary)]">
             {t("siteName")}
           </span>
         </Link>
@@ -82,12 +81,30 @@ export default function Header() {
                 locale: locale === "en" ? "mr" : "en",
               })
             }
-            className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] backdrop-blur-md transition-colors hover:border-saffron/60 hover:text-saffron"
+            className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 sm:px-3 text-xs font-medium text-[var(--text-primary)] backdrop-blur-md transition-colors hover:border-saffron/60 hover:text-saffron"
             aria-label={tLanguage("toggleLabel")}
           >
-            {locale === "en" ? tLanguage("marathi") : tLanguage("english")}
+            {/* Abbreviated on mobile, full on sm+ */}
+            <span className="sm:hidden">
+              {locale === "en" ? "मरा" : "EN"}
+            </span>
+            <span className="hidden sm:inline">
+              {locale === "en" ? tLanguage("marathi") : tLanguage("english")}
+            </span>
           </button>
           <ThemeToggle />
+
+          {/* Admin login — small discreet lock icon */}
+          <Link
+            href="/admin"
+            className="rounded-full border border-white/20 bg-white/10 p-2 text-[var(--text-primary)] transition-colors hover:border-saffron/60 hover:text-saffron"
+            aria-label="Admin login"
+            title="Admin"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
+              <path fillRule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clipRule="evenodd" />
+            </svg>
+          </Link>
 
           {/* Mobile hamburger */}
           <button

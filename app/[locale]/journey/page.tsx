@@ -62,6 +62,8 @@ export default async function JourneyPage({
 
   return (
     <section className="bjp-bg relative flex flex-1 flex-col px-4 py-16">
+      <div aria-hidden className="geo-hex bg-saffron" style={{width:300, height:300, top:'-60px', right:'-60px', position:'absolute', opacity:0.06}} />
+      <div aria-hidden className="geo-diamond bg-bjpgreen" style={{width:200, height:200, bottom:'10%', left:'-40px', position:'absolute', opacity:0.06}} />
       <SectionHeading
         title={t("pages.journeyTitle")}
         subtitle={t("pages.journeySubtitle")}

@@ -38,7 +38,7 @@
     "journeyTitle": "My Journey",
     "journeySubtitle": "From the first election in 2020 to becoming Corporator of Ward 13 — roles, milestones and social work.",
     "contactTitle": "Contact & Office Address",
-    "contactSubtitle": "Reach out to the corporator office for ward issues, suggestions and help.",
+    "contactSubtitle": "Reach the ward office on WhatsApp — no forms, just a direct message.",
     "adminTitle": "Admin",
     "adminSubtitle": "Content management area for the website administrator.",
     "placeholder": "Content coming soon. — PLACEHOLDER"
@@ -73,8 +73,8 @@
     "mapTitle": "Find the Office",
     "mapPlaceholder": "Map embed coming soon — connect the office location URL in Admin settings. (PLACEHOLDER)",
     "whatsappCta": "Chat on WhatsApp",
-    "formTitle": "Send a Message",
-    "formSubtitle": "For ward issues, suggestions or requests for help.",
+    "formTitle": "WhatsApp Us",
+    "formSubtitle": "Send a direct WhatsApp message for ward issues, help or suggestions.",
     "form": {
       "name": "Your Name",
       "phone": "Phone Number",

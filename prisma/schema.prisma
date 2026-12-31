@@ -97,6 +97,7 @@ model PressRelease {
   contentEn   String
   contentMr   String
   imageUrl    String?
+  sourceUrl   String?
   publishedAt DateTime @default(now())
   visible     Boolean  @default(true)
   order       Int      @default(0)

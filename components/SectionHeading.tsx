@@ -20,6 +20,13 @@ export default function SectionHeading({
       <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
         {title}
       </h2>
+      <div
+        className="mt-3 flex items-center gap-2"
+        style={{ justifyContent: align === "center" ? "center" : "flex-start" }}
+      >
+        <div className="h-1 w-12 rounded-full saffron-gradient" />
+        <div className="h-1 w-4 rounded-full green-gradient" />
+      </div>
       {subtitle ? (
         <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
           {subtitle}

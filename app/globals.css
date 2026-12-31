@@ -9,18 +9,18 @@
   --cream: #FFF8F0;
 }
 
-/* ── Light mode ── */
-.light {
+/* ── Light mode (DEFAULT) ── */
+html, .light {
   --bg-primary: #FFF8F0;
   --bg-secondary: #FFF1E0;
   --text-primary: #0F172A;
   --text-secondary: #334155;
-  --glass-bg: rgba(255,255,255,0.65);
-  --glass-border: rgba(255,107,0,0.25);
-  --glass-shadow: rgba(255,107,0,0.12);
+  --glass-bg: rgba(255,255,255,0.80);
+  --glass-border: rgba(255,107,0,0.30);
+  --glass-shadow: rgba(255,107,0,0.10);
 }
 
-/* ── Dark mode ── */
+/* ── Dark mode (optional, user toggle) ── */
 .dark {
   --bg-primary: #0F172A;
   --bg-secondary: #1E293B;
@@ -38,12 +38,9 @@ body {
   transition: background-color 0.3s, color 0.3s;
 }
 
-/* ── BJP 70/30 geometric background ── */
+/* ── BJP geometric background ── */
 .bjp-bg {
-  background:
-    linear-gradient(135deg, rgba(255,107,0,0.07) 0%, transparent 50%),
-    linear-gradient(225deg, rgba(19,136,8,0.07) 0%, transparent 50%),
-    var(--bg-primary);
+  background-color: var(--bg-primary);
   position: relative;
   overflow: hidden;
 }
@@ -53,20 +50,53 @@ body {
   position: absolute;
   inset: 0;
   background-image:
+    /* Saffron diagonal grid — dominant 70% feel */
     repeating-linear-gradient(
-      60deg,
-      rgba(255,107,0,0.04) 0px,
-      rgba(255,107,0,0.04) 1px,
-      transparent 1px,
-      transparent 60px
+      -55deg,
+      rgba(255,107,0,0.06) 0px,
+      rgba(255,107,0,0.06) 1.5px,
+      transparent 1.5px,
+      transparent 36px
     ),
     repeating-linear-gradient(
-      -60deg,
-      rgba(19,136,8,0.04) 0px,
-      rgba(19,136,8,0.04) 1px,
+      35deg,
+      rgba(255,107,0,0.03) 0px,
+      rgba(255,107,0,0.03) 1px,
       transparent 1px,
-      transparent 60px
+      transparent 54px
+    ),
+    /* Green cross-hatch — 30% accent */
+    repeating-linear-gradient(
+      90deg,
+      rgba(19,136,8,0.025) 0px,
+      rgba(19,136,8,0.025) 1px,
+      transparent 1px,
+      transparent 72px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(19,136,8,0.025) 0px,
+      rgba(19,136,8,0.025) 1px,
+      transparent 1px,
+      transparent 72px
     );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bjp-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    /* Large saffron spotlight top-right */
+    radial-gradient(ellipse 60% 50% at 90% 5%,  rgba(255,107,0,0.13) 0%, transparent 65%),
+    /* Medium saffron mid-left */
+    radial-gradient(ellipse 40% 35% at 5%  50%,  rgba(255,140,56,0.08) 0%, transparent 60%),
+    /* Green accent bottom-right */
+    radial-gradient(ellipse 35% 30% at 95% 95%,  rgba(19,136,8,0.08)  0%, transparent 60%),
+    /* Green accent top-left */
+    radial-gradient(ellipse 25% 25% at 0%   0%,   rgba(19,136,8,0.05)  0%, transparent 55%);
   pointer-events: none;
   z-index: 0;
 }
@@ -99,9 +129,9 @@ body {
   background: linear-gradient(135deg, #0d5c05 0%, #138808 50%, #1aaa0a 100%);
 }
 
-/* ── BJP gradient (saffron → green) ── */
+/* ── BJP top bar gradient (saffron → green) ── */
 .bjp-gradient {
-  background: linear-gradient(135deg, #FF6B00 0%, #FF8C38 40%, #138808 100%);
+  background: linear-gradient(90deg, #FF6B00 0%, #FF8C38 60%, #138808 100%);
 }
 
 /* ── Geometric decorative circle ── */
@@ -111,4 +141,55 @@ body {
   border: 1.5px solid;
   pointer-events: none;
   opacity: 0.15;
+}
+
+/* ── Geometric SVG-like decorators (used as absolute positioned divs) ── */
+.geo-hex {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.07;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.geo-diamond {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.08;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  transform: rotate(0deg);
+}
+
+/* ── Lotus motif: a layered radial for section backgrounds ── */
+.section-saffron {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,107,0,0.07) 0%, transparent 70%),
+    rgba(255,107,0,0.03);
+}
+
+.section-green {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(19,136,8,0.07) 0%, transparent 70%),
+    rgba(19,136,8,0.03);
+}
+
+/* ── Hero glow ring (animated) ── */
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.15; transform: scale(1) translateX(-50%); }
+  50%       { opacity: 0.28; transform: scale(1.06) translateX(-50%); }
+}
+
+/* ── Card hover lift ── */
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(255,107,0,0.18);
 }

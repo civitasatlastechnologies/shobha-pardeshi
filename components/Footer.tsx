@@ -9,7 +9,6 @@ const FOOTER_LINKS = [
   { href: "/journey", key: "journey" },
   { href: "/press", key: "press" },
   { href: "/contact", key: "contact" },
-  { href: "/admin", key: "admin" },
 ] as const;
 
 function safeHref(url: string): string {
@@ -135,6 +134,13 @@ export default async function Footer() {
         <p className="mt-1 font-medium text-white">
           {t("credit")} — {t("affiliationNote")}
         </p>
+        <Link
+          href="/admin"
+          className="mt-2 inline-block text-white/20 hover:text-white/50 transition-colors text-xs"
+          aria-label="Admin login"
+        >
+          🔒
+        </Link>
       </div>
     </footer>
   );

@@ -87,7 +87,7 @@ export const fallbackSettings: SiteSettingData[] = [
   {
     key: "hero.title",
     valueEn: "Corporator, Ward 13 · Deputy Chairperson, Women & Child Welfare Committee",
-    valueMr: "पार्षा, प्रभाग १३ · उपसभापती, महिला व बाल कल्याण समिती",
+    valueMr: "प्रभाग १३ · उपसभापती, महिला व बाल कल्याण समिती",
   },
   {
     key: "hero.party",
@@ -99,8 +99,8 @@ export const fallbackSettings: SiteSettingData[] = [
   { key: "stats.worksCompleted", valueEn: "120+", valueMr: "१२०+" },
   {
     key: "contact.address",
-    valueEn: "Ward 13 Office, Talegaon Dabhade, Pune 410506",
-    valueMr: "प्रभाग १३ कार्यालय, तळेगाव दाभाडे, पुणे ४१०५०६",
+    valueEn: "Bhoi Ali, Near Amar Khadkeshwar Mandir, Talegaon Dabhade, Pune 410506\n(Shobha Sunil Pardeshi's Residence)",
+    valueMr: "भोई आळी, अमर खडकेश्वर मंदिराजवळ, तळेगाव दाभाडे, पुणे ४१०५०६\n(शोभा सुनील परदेशी यांचे निवासस्थान)",
   },
   {
     key: "contact.phone",
@@ -114,8 +114,8 @@ export const fallbackSettings: SiteSettingData[] = [
   },
   {
     key: "contact.officeHours",
-    valueEn: "Monday – Saturday, 10:00 AM – 6:00 PM",
-    valueMr: "सोमवार – शनिवार, सकाळी १०:०० – सायंकाळी ६:००",
+    valueEn: "Monday to Saturday\n10:00 AM – 6:00 PM",
+    valueMr: "सोमवार ते शनिवार\nसकाळी १०:०० – सायंकाळी ६:००",
   },
   {
     key: "social.facebook",
@@ -386,6 +386,7 @@ export interface PressReleaseData {
   contentEn: string;
   contentMr: string;
   imageUrl: string | null;
+  sourceUrl: string | null;
   publishedAt: Date;
   visible: boolean;
   order: number;
@@ -401,6 +402,7 @@ export const fallbackPressReleases: PressReleaseData[] = [
     contentEn: 'Corporator Shobha Sunil Pardeshi is pleased to announce that all major road repair works in Ward 13, Talegaon Dabhade have been completed. The work included resurfacing of internal roads and pothole repairs on key routes. (PLACEHOLDER — edit in admin)',
     contentMr: 'पार्षा शोभा सुनील परदेशी यांनी घोषित केले की प्रभाग १३, तळेगाव दाभाडे येथील सर्व प्रमुख रस्ते दुरुस्तीचे काम पूर्ण झाले आहे. (प्लेसहोल्डर — अ‍ॅडमिनमध्ये संपादित करा)',
     imageUrl: null,
+    sourceUrl: null,
     publishedAt: new Date('2025-04-01'),
     visible: true,
     order: 1,
@@ -414,6 +416,7 @@ export const fallbackPressReleases: PressReleaseData[] = [
     contentEn: 'We are proud to announce that Corporator Shobha Sunil Pardeshi has been appointed as Deputy Chairperson of the Women & Child Welfare Committee of Talegaon Dabhade Municipal Council. (PLACEHOLDER — edit in admin)',
     contentMr: 'पार्षा शोभा सुनील परदेशी यांची तळेगाव दाभाडे नगरपालिकेच्या महिला व बाल कल्याण समितीच्या उपसभापती म्हणून नियुक्ती झाल्याचे आम्हाला अभिमानाने सांगायचे आहे. (प्लेसहोल्डर — अ‍ॅडमिनमध्ये संपादित करा)',
     imageUrl: null,
+    sourceUrl: null,
     publishedAt: new Date('2025-03-15'),
     visible: true,
     order: 2,
@@ -427,6 +430,7 @@ export const fallbackPressReleases: PressReleaseData[] = [
     contentEn: 'The people and party of Ward 13, Talegaon Dabhade have reposed their trust in Corporator Shobha Sunil Pardeshi by electing her unopposed to the Talegaon Dabhade Municipal Council in 2025. (PLACEHOLDER — edit in admin)',
     contentMr: 'तळेगाव दाभाडे, प्रभाग १३ च्या नागरिकांनी व पक्षाने पार्षा शोभा सुनील परदेशी यांच्यावर विश्वास ठेवत त्यांना २०२५ मध्ये तळेगाव दाभाडे नगरपालिकेसाठी बिनविरोध निवडले. (प्लेसहोल्डर — अ‍ॅडमिनमध्ये संपादित करा)',
     imageUrl: null,
+    sourceUrl: null,
     publishedAt: new Date('2025-02-01'),
     visible: true,
     order: 3,
