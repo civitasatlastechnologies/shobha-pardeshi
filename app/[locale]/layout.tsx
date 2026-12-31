@@ -45,6 +45,7 @@ export default async function LocaleLayout({
     <html lang={locale} dir="ltr" suppressHydrationWarning className="light">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen`}
+        style={{ backgroundColor: "#0a0f2e" }}
       >
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>

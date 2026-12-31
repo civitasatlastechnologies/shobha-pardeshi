@@ -1,17 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
-import NextAuth from "next-auth";
-import { authConfig } from "@/src/auth.config";
 import { routing } from "@/i18n/routing";
+import { getSessionFromRequest } from "@/src/lib/custom-auth";
 
 const intlMiddleware = createIntlMiddleware(routing);
-// Edge-safe NextAuth instance built from the shared config (no Prisma here).
-const { auth } = NextAuth(authConfig);
 
-// Strips the optional /en or /mr prefix so admin detection is prefix-agnostic.
 function withoutLocale(pathname: string): string {
   const match = /^\/(?:en|mr)(\/.*)?$/.exec(pathname);
-  return match ? match[1] ?? "/" : pathname;
+  return match ? (match[1] ?? "/") : pathname;
 }
 
 function detectLocale(pathname: string): string {
@@ -19,48 +15,64 @@ function detectLocale(pathname: string): string {
 }
 
 function isAdminPage(pathname: string): boolean {
-  const path = withoutLocale(pathname);
-  return path === "/admin" || path.startsWith("/admin/");
+  const p = withoutLocale(pathname);
+  return p === "/admin" || p.startsWith("/admin/");
 }
 
-function isAdminLoginPage(pathname: string): boolean {
-  const path = withoutLocale(pathname);
-  return path === "/admin/login" || path.startsWith("/admin/login/");
+function isLoginPage(pathname: string): boolean {
+  const p = withoutLocale(pathname);
+  return p === "/admin/login" || p.startsWith("/admin/login");
 }
 
-export default auth((request) => {
-  const { nextUrl } = request;
-  const pathname = nextUrl.pathname;
+export async function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
 
-  // Admin API routes: JSON 401 instead of a redirect, and never handed to the
-  // next-intl middleware (which only deals with page routes).
-  if (pathname.startsWith("/api/admin")) {
-    if (!request.auth) {
-      return NextResponse.json(
-        { error: "Unauthorized" },
-        { status: 401 },
-      );
+  // ── API routes: never touch with intl middleware ──────────────────────────
+  if (pathname.startsWith("/api/")) {
+    // Protect admin API routes (except login/logout which are public)
+    if (
+      pathname.startsWith("/api/admin/") &&
+      !pathname.startsWith("/api/admin/login") &&
+      !pathname.startsWith("/api/admin/logout")
+    ) {
+      const session = await getSessionFromRequest(request);
+      if (!session) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      }
     }
     return NextResponse.next();
   }
 
-  if (
-    isAdminPage(pathname) &&
-    !isAdminLoginPage(pathname) &&
-    !request.auth
-  ) {
-    const locale = detectLocale(pathname);
-    return NextResponse.redirect(new URL(`/${locale}/admin/login`, nextUrl));
+  // ── Admin pages: guard with session check ─────────────────────────────────
+  if (isAdminPage(pathname)) {
+    if (isLoginPage(pathname)) {
+      // Already logged in? redirect to dashboard
+      const session = await getSessionFromRequest(request);
+      if (session) {
+        const locale = detectLocale(pathname);
+        return NextResponse.redirect(new URL(`/${locale}/admin`, request.nextUrl));
+      }
+      // Not logged in — allow through (run intl for locale prefix handling)
+      return intlMiddleware(request);
+    }
+
+    // Protected admin page
+    const session = await getSessionFromRequest(request);
+    if (!session) {
+      const locale = detectLocale(pathname);
+      return NextResponse.redirect(new URL(`/${locale}/admin/login`, request.nextUrl));
+    }
+    return intlMiddleware(request);
   }
 
-  return intlMiddleware(request as NextRequest);
-});
+  // ── Everything else: normal intl routing ─────────────────────────────────
+  return intlMiddleware(request);
+}
 
 export const config = {
-  // Match every page pathname except Next.js internals and files with an
-  // extension, plus the admin API routes that need auth enforcement.
+  // Match all pages + API admin routes, skip Next internals and static files
   matcher: [
-    "/((?!api|_next|_vercel|.*\\..*).*)",
+    "/((?!_next|_vercel|.*\\..*).*)",
     "/api/admin/:path*",
   ],
 };

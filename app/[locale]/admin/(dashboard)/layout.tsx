@@ -1,15 +1,23 @@
 import { redirect } from "next/navigation";
-import { connection } from "next/server";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { auth } from "@/src/auth";
+import { setRequestLocale } from "next-intl/server";
+import { getAdminSession } from "@/src/lib/custom-auth";
 import { Link } from "@/i18n/navigation";
 import LogoutButton from "@/components/admin/LogoutButton";
-import { Badge } from "@/components/ui/badge";
+import AiAssistant from "@/components/admin/AiAssistant";
 
 export const dynamic = "force-dynamic";
 
-// Route-group layout: guards every /admin page (except /admin/login, which
-// lives outside this group) with auth() on top of the middleware redirect.
+const NAV = [
+  { href: "/admin",             label: "🏠 Dashboard" },
+  { href: "/admin/press",       label: "📰 Press Releases" },
+  { href: "/admin/works",       label: "🏗️ Works" },
+  { href: "/admin/gallery",     label: "🖼️ Gallery" },
+  { href: "/admin/journey",     label: "🛤️ Journey" },
+  { href: "/admin/testimonials",label: "💬 Testimonials" },
+  { href: "/admin/submissions", label: "📩 Messages" },
+  { href: "/admin/settings",    label: "⚙️ Settings" },
+];
+
 export default async function AdminDashboardLayout({
   children,
   params,
@@ -20,68 +28,74 @@ export default async function AdminDashboardLayout({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // Opt the whole admin subtree out of static prerendering so the auth() guard
-  // and per-user dashboard always run at request time.
-  await connection();
+  const session = await getAdminSession();
+  if (!session) redirect(`/${locale}/admin/login`);
 
-  const session = await auth();
-  if (!session?.user) {
-    redirect(`/${locale}/admin/login`);
-  }
-
-  const t = await getTranslations("admin");
-  const labels = {
-    dashboard: t("nav.dashboard"),
-    settings: t("nav.settings"),
-    works: t("nav.works"),
-    testimonials: t("nav.testimonials"),
-    journey: t("nav.journey"),
-    gallery: t("nav.gallery"),
-    contactSocial: t("nav.contactSocial"),
-    submissions: t("nav.submissions"),
-    press: t("nav.press"),
-  };
-
-  const nav = [
-    { href: "/admin", label: labels.dashboard },
-    { href: "/admin/settings", label: labels.settings },
-    { href: "/admin/works", label: labels.works },
-    { href: "/admin/testimonials", label: labels.testimonials },
-    { href: "/admin/journey", label: labels.journey },
-    { href: "/admin/gallery", label: labels.gallery },
-    { href: "/admin/press", label: labels.press },
-    { href: "/admin/settings#contact-social", label: labels.contactSocial },
-    { href: "/admin/submissions", label: labels.submissions },
-  ];
+  const roleColor = session.role === "SUPER"
+    ? "bg-bjpgreen/20 text-bjpgreen ring-1 ring-bjpgreen/40"
+    : "bg-saffron/20 text-saffron ring-1 ring-saffron/40";
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 lg:flex-row">
-      <aside className="glass-card h-fit w-full shrink-0 lg:sticky lg:top-20 lg:w-60">
-        <p className="text-sm font-semibold uppercase tracking-widest text-saffron">
-          {t("dashboardTitle")}
-        </p>
-        <nav className="mt-4 flex flex-col gap-1">
-          {nav.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className="rounded-lg px-3 py-2 text-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white"
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <div className="mt-4 border-t border-white/10 pt-4">
-          <p className="text-xs text-white/50">{t("signedInAs")}</p>
-          <p className="mt-1 truncate text-sm text-white/80">
-            {session.user.email}
-          </p>
-          <Badge className="mt-2">{session.user.role ?? "ADMIN"}</Badge>
-          <LogoutButton label={t("logout")} />
-        </div>
-      </aside>
+    <div className="admin-bg min-h-screen">
+      {/* Top 70/30 BJP bar */}
+      <div className="flex h-1.5 w-full">
+        <span className="h-full bg-saffron" style={{ width: "70%" }} />
+        <span className="h-full bg-bjpgreen" style={{ width: "30%" }} />
+      </div>
 
-      <section className="min-w-0 flex-1 space-y-6">{children}</section>
+      <div className="mx-auto flex w-full max-w-7xl gap-6 px-4 py-6 lg:flex-row lg:items-start flex-col">
+
+        {/* ── Sidebar ── */}
+        <aside className="w-full shrink-0 lg:sticky lg:top-6 lg:w-60">
+          <div className="admin-card rounded-2xl p-4 space-y-4">
+
+            {/* Brand */}
+            <div className="rounded-xl bg-gradient-to-r from-saffron/15 to-bjpgreen/10 px-4 py-3 border border-saffron/20">
+              <p className="text-xs font-black uppercase tracking-widest text-saffron">⚡ Admin Panel</p>
+              <p className="mt-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                Shobha Pardeshi · Ward 13
+              </p>
+            </div>
+
+            {/* Nav */}
+            <nav className="space-y-0.5">
+              {NAV.map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 transition-all hover:bg-saffron/10 hover:text-saffron hover:translate-x-0.5"
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+
+            {/* User card */}
+            <div className="border-t border-slate-200 dark:border-white/10 pt-4 space-y-3">
+              <div className="rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 px-3 py-3">
+                <p className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                  Signed in as
+                </p>
+                <p className="mt-1 text-sm font-bold text-slate-800 dark:text-slate-200 capitalize">
+                  {session.username}
+                </p>
+                <span className={`mt-1.5 inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${roleColor}`}>
+                  {session.role}
+                </span>
+              </div>
+              <LogoutButton label="🚪 Sign Out" />
+            </div>
+          </div>
+        </aside>
+
+        {/* ── Main content ── */}
+        <section className="min-w-0 flex-1 space-y-6">
+          {children}
+        </section>
+      </div>
+
+      {/* AI Assistant floating */}
+      <AiAssistant />
     </div>
   );
 }

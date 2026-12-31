@@ -5,6 +5,7 @@ import {
   createGalleryItem,
   deleteGalleryItem,
   updateGalleryItem,
+  updateGalleryFeatured,
 } from "../../actions";
 import ImageUpload from "@/components/admin/ImageUpload";
 import { Button } from "@/components/ui/button";
@@ -32,6 +33,7 @@ type GalleryFieldsProps = {
     captionMr: string | null;
     order: number;
     visible: boolean;
+    featured?: boolean;
   };
 };
 
@@ -154,10 +156,28 @@ export default async function AdminGalleryPage({
               <Badge variant={item.visible ? "success" : "warning"}>
                 {item.visible ? t("visible") : t("hidden")}
               </Badge>
+              <Badge variant={item.featured ? "success" : "secondary"}>
+                {item.featured ? "⭐ Featured" : "Not Featured"}
+              </Badge>
               <Badge variant="secondary">#{item.order}</Badge>
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
+            {/* Featured toggle */}
+            <form action={updateGalleryFeatured} className="flex items-center gap-3 p-3 rounded-lg border border-gold/20 bg-gold/5">
+              <input type="hidden" name="locale" value={locale} />
+              <input type="hidden" name="id" value={item.id} />
+              <Switch
+                name="featured"
+                defaultChecked={item.featured ?? false}
+                id={`featured-${item.id}`}
+              />
+              <Label htmlFor={`featured-${item.id}`} className="text-sm font-medium text-amber-300">
+                ⭐ Show on Home Carousel (Featured)
+              </Label>
+              <Button type="submit" size="sm" variant="secondary">Save</Button>
+            </form>
+
             <form action={updateGalleryItem} className="space-y-4">
               <GalleryFields locale={locale} labels={labels} item={item} />
               <Button type="submit">{t("update")}</Button>

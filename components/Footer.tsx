@@ -46,20 +46,24 @@ export default async function Footer() {
   const whatsappGroupHref = whatsappGroup.includes("PLACEHOLDER") ? "#" : whatsappGroup;
 
   return (
-    <footer className="bg-navy text-white">
-      {/* BJP gradient top bar */}
-      <div className="bjp-gradient h-1.5 w-full" aria-hidden />
+    <footer className="bg-navy text-white" style={{ borderTop: "1px solid rgba(201,168,76,0.2)" }}>
+      {/* Gold gradient top bar */}
+      <div
+        className="h-1 w-full"
+        style={{ background: "linear-gradient(90deg, #c9a84c 0%, #f0d080 50%, #c9a84c 100%)" }}
+        aria-hidden
+      />
 
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
         {/* Quick Links */}
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-saffron">
+          <p className="text-sm font-semibold uppercase tracking-widest text-gold">
             {t("quickLinks")}
           </p>
           <ul className="mt-3 space-y-2 text-sm text-white/80">
             {FOOTER_LINKS.map(({ href, key }) => (
               <li key={key}>
-                <Link href={href} className="hover:text-saffron transition-colors">
+                <Link href={href} className="hover:text-gold transition-colors">
                   {tNav(key)}
                 </Link>
               </li>
@@ -69,7 +73,7 @@ export default async function Footer() {
 
         {/* Connect & Contact */}
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-saffron">
+          <p className="text-sm font-semibold uppercase tracking-widest text-gold">
             {t("connect")}
           </p>
           <div className="mt-3 flex gap-3">
@@ -119,7 +123,7 @@ export default async function Footer() {
 
         {/* About */}
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-saffron">
+          <p className="text-sm font-semibold uppercase tracking-widest text-gold">
             {t("about")}
           </p>
           <p className="mt-3 text-xs text-white/70">{t("affiliation")}</p>

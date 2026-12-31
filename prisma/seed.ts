@@ -24,13 +24,13 @@ if (!process.env.DATABASE_URL) {
 const prisma = new PrismaClient();
 
 async function main() {
-  const email = process.env.ADMIN_EMAIL ?? "admin@example.com";
+  const username = (process.env.ADMIN_USERNAME ?? "admin").toLowerCase();
   const password = process.env.ADMIN_PASSWORD ?? "ChangeMe#2025";
 
   await prisma.user.upsert({
-    where: { email },
+    where: { username },
     update: { passwordHash: hashSync(password, 10), role: "ADMIN" },
-    create: { email, passwordHash: hashSync(password, 10), role: "ADMIN" },
+    create: { username, passwordHash: hashSync(password, 10), role: "ADMIN" },
   });
 
   for (const setting of fallbackSettings) {

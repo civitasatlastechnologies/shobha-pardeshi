@@ -1,18 +1,14 @@
 import type { NextAuthConfig } from "next-auth";
 
-// Edge-safe NextAuth configuration shared by the middleware. It deliberately
-// avoids importing Prisma or bcryptjs so it can run in the edge runtime; the
-// full Credentials provider lives in src/auth.ts (Node runtime only).
 export const authConfig = {
   trustHost: true,
-  // Fallback keeps builds and local development from crashing when the secret
-  // is unset; production must always set NEXTAUTH_SECRET (see .env.example).
   secret:
     process.env.NEXTAUTH_SECRET ??
     process.env.AUTH_SECRET ??
     "development-only-placeholder-secret",
   session: { strategy: "jwt" },
   pages: { signIn: "/admin/login" },
+  // Declare username here so NextAuth v5 doesn't strip it from credentials
   providers: [],
   callbacks: {
     jwt({ token, user }) {
@@ -28,6 +24,10 @@ export const authConfig = {
         session.user.role = (token.role as string | undefined) ?? "ADMIN";
       }
       return session;
+    },
+    authorized({ auth }) {
+      // Used by middleware — just check session exists
+      return !!auth;
     },
   },
 } satisfies NextAuthConfig;

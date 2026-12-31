@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
-import { auth } from "@/src/auth";
+import { getAdminSession } from "@/src/lib/custom-auth";
 
-// Cloudinary upload endpoint for the admin panel. Enforces the NextAuth
-// session and a hard 10MB per-file limit; returns 501 JSON when Cloudinary
-// credentials are absent so the admin pages keep working without uploads.
-const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+export const maxDuration = 60; // allow up to 60s for large uploads
+
+const MAX_UPLOAD_BYTES = 50 * 1024 * 1024; // 50MB
 
 export async function POST(request: Request) {
-  const session = await auth();
-  if (!session?.user) {
+  const session = await getAdminSession();
+  if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

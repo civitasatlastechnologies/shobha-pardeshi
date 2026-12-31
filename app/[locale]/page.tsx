@@ -5,8 +5,12 @@ import AnimatedSection from "@/components/AnimatedSection";
 import GlassCard from "@/components/GlassCard";
 import SectionHeading from "@/components/SectionHeading";
 import StatsBar from "@/components/StatsBar";
+import FloatingBackground from "@/components/FloatingBackground";
+import FeaturedCarousel from "@/components/FeaturedCarousel";
+import HomePressReleases from "@/components/HomePressReleases";
 import { Link } from "@/i18n/navigation";
 import {
+  getFeaturedGallery,
   getPressReleases,
   getSetting,
   getTestimonials,
@@ -58,70 +62,72 @@ export default async function HomePage({
     getSetting("social.whatsappGroup", locale),
   ]);
 
-  const works = (await getWorks()).filter((work) => work.visible);
-  const testimonials = (await getTestimonials()).filter(
-    (testimonial) => testimonial.visible,
-  );
-  const pressReleases = (await getPressReleases())
-    .filter((p) => p.visible)
-    .slice(0, 3);
+  const works = (await getWorks()).filter((w) => w.visible);
+  const testimonials = (await getTestimonials()).filter((t) => t.visible);
+  const pressReleases = (await getPressReleases()).filter((p) => p.visible).slice(0, 4);
+  const featuredItems = await getFeaturedGallery();
 
-  const whatsappGroupHref = whatsappGroup.includes("PLACEHOLDER")
-    ? "#"
-    : whatsappGroup;
+  const whatsappGroupHref = whatsappGroup.includes("PLACEHOLDER") ? "#" : whatsappGroup;
 
   return (
     <>
-      {/* ── Hero ── */}
-      <section className="bjp-bg relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-20 min-h-screen">
-        {/* Large saffron circle top-right — BJP dominant color */}
-        <span
-          aria-hidden
-          className="geo-circle border-saffron"
-          style={{ width: 500, height: 500, top: "-150px", right: "-150px", opacity: 0.18 }}
-        />
-        {/* Smaller saffron ring mid-left */}
-        <span
-          aria-hidden
-          className="geo-circle border-saffron"
-          style={{ width: 200, height: 200, top: "30%", left: "-60px", opacity: 0.10 }}
-        />
-        {/* Green accent circle bottom-left — 30% feel */}
-        <span
-          aria-hidden
-          className="geo-circle border-bjpgreen"
-          style={{ width: 280, height: 280, bottom: "-80px", left: "-80px", opacity: 0.12 }}
-        />
-        {/* Saffron hexagon top-left */}
-        <div aria-hidden className="geo-hex bg-saffron" style={{width:220, height:220, top:'-40px', left:'-40px'}} />
-        {/* Green diamond bottom-right */}
-        <div aria-hidden className="geo-diamond bg-bjpgreen" style={{width:180, height:180, bottom:'-30px', right:'5%'}} />
+      {/* ══════════════════════════════════════════
+          FEATURED GALLERY — full-width before hero
+          ══════════════════════════════════════════ */}
+      {featuredItems.length > 0 && (
+        <section className="bjp-bg relative overflow-hidden pt-6 pb-2">
+          <FloatingBackground />
+          <div className="relative z-10 mx-auto max-w-6xl px-4">
+            <div className="mb-3 text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-saffron">
+                {locale === "mr" ? "निवडक फोटो व व्हिडिओ" : "Featured Gallery"}
+              </p>
+            </div>
+            <FeaturedCarousel
+              items={featuredItems.map((item) => ({
+                id: item.id,
+                type: item.type,
+                url: item.url,
+                captionEn: item.captionEn,
+                captionMr: item.captionMr,
+              }))}
+              locale={locale}
+            />
+          </div>
+        </section>
+      )}
 
-        {/* Saffron glow blob behind card */}
+      {/* ══════════════════════════════════════════
+          HERO
+          ══════════════════════════════════════════ */}
+      <section className="bjp-bg relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-20 min-h-[90vh]">
+        <FloatingBackground />
+
+        {/* Deep glow behind card */}
         <div
           aria-hidden
-          className="absolute top-1/2 left-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron/8 blur-3xl pointer-events-none"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
+          style={{ background: "rgba(255,107,0,0.06)" }}
         />
 
         <AnimatedSection className="relative z-10 w-full max-w-4xl">
           <GlassCard className="text-center">
-            {/* Animated glow ring behind photo */}
+            {/* Animated glow behind photo */}
             <div
               aria-hidden
               className="hero-glow absolute left-1/2 -translate-x-1/2"
               style={{
-                width: 220,
-                height: 220,
-                top: 'calc(20px)',
-                background: 'radial-gradient(circle, rgba(255,107,0,0.3) 0%, transparent 70%)',
+                width: 220, height: 220, top: "20px",
+                background: "radial-gradient(circle, rgba(255,107,0,0.28) 0%, transparent 70%)",
               }}
             />
+
             <div
-              className="mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-saffron shadow-2xl"
+              className="relative mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-saffron shadow-2xl"
               style={{ width: 180, height: 180 }}
             >
               <Image
-                src="/hero-photo.jpg"
+                src="https://res.cloudinary.com/bqzribzw/image/upload/v1798730406/shobha-pardeshi/hero-photo.jpg"
                 alt="Shobha Sunil Pardeshi"
                 width={180}
                 height={180}
@@ -130,21 +136,14 @@ export default async function HomePage({
               />
             </div>
 
-            {/* Marathi name first (larger), English below (smaller muted) */}
             <h1 className="text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl">
               {heroNameMr}
             </h1>
-            <p className="mt-1 text-sm text-[var(--text-primary)]/50">
-              {heroNameEn}
-            </p>
+            <p className="mt-1 text-sm text-[var(--text-primary)]/50">{heroNameEn}</p>
 
-            {/* Marathi title first */}
-            <p className="mt-3 text-xl font-medium text-saffron">
-              {heroTitleMr}
-            </p>
+            <p className="mt-3 text-xl font-medium text-saffron">{heroTitleMr}</p>
             <p className="text-xs text-[var(--text-primary)]/50">{heroTitleEn}</p>
 
-            {/* Marathi party name first */}
             <p className="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-bjpgreen">
               {heroPartyMr}
             </p>
@@ -152,11 +151,8 @@ export default async function HomePage({
               {heroPartyEn}
             </p>
 
-            {/* BJP tricolor bar — 70% saffron, 30% green */}
-            <div
-              aria-hidden
-              className="mt-6 flex h-2 w-full overflow-hidden rounded-full"
-            >
+            {/* BJP tri-color bar */}
+            <div aria-hidden className="mt-6 flex h-2 w-full overflow-hidden rounded-full">
               <span className="h-full bg-saffron" style={{ width: "70%" }} />
               <span className="h-full bg-bjpgreen" style={{ width: "30%" }} />
             </div>
@@ -165,7 +161,6 @@ export default async function HomePage({
               {t("home.heroTagline")}
             </p>
 
-            {/* CTA buttons */}
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a
                 href="#works"
@@ -187,9 +182,7 @@ export default async function HomePage({
                   className="flex items-center gap-2 rounded-full border-2 border-bjpgreen bg-bjpgreen/10 px-6 py-3 font-semibold text-bjpgreen shadow transition-colors hover:bg-bjpgreen hover:text-white"
                 >
                   <FaWhatsapp />
-                  {locale === "mr"
-                    ? "व्हॉट्सअ‍ॅप ग्रुपमध्ये सामील व्हा"
-                    : "Join WhatsApp Group"}
+                  {locale === "mr" ? "व्हॉट्सअ‍ॅप ग्रुपमध्ये सामील व्हा" : "Join WhatsApp Group"}
                 </a>
               )}
             </div>
@@ -197,7 +190,9 @@ export default async function HomePage({
         </AnimatedSection>
       </section>
 
-      {/* ── Stats Bar ── */}
+      {/* ══════════════════════════════════════════
+          STATS
+          ══════════════════════════════════════════ */}
       <section className="bjp-bg relative px-4 pb-16 pt-8">
         <div className="mx-auto max-w-6xl">
           <AnimatedSection delay={0.1}>
@@ -205,32 +200,36 @@ export default async function HomePage({
               items={[
                 { label: t("stats.ward"), value: statsWard },
                 { label: t("stats.yearElected"), value: statsYearElected },
-                {
-                  label: t("stats.worksCompleted"),
-                  value: statsWorksCompleted,
-                },
+                { label: t("stats.worksCompleted"), value: statsWorksCompleted },
               ]}
             />
           </AnimatedSection>
         </div>
       </section>
 
-      {/* ── Works ── */}
-      <section id="works" className="relative section-saffron px-4 pb-16 pt-8">
-        <div className="mx-auto max-w-6xl">
-          <SectionHeading
-            title={t("works.title")}
-            subtitle={t("works.subtitle")}
-          />
+      {/* ══════════════════════════════════════════
+          PRESS RELEASES
+          ══════════════════════════════════════════ */}
+      <section className="bjp-bg relative overflow-hidden">
+        <FloatingBackground />
+        <div className="relative z-10">
+          <HomePressReleases items={pressReleases} locale={locale} />
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════
+          WORKS
+          ══════════════════════════════════════════ */}
+      <section id="works" className="bjp-bg relative overflow-hidden px-4 pb-16 pt-8">
+        <FloatingBackground />
+        <div className="relative z-10 mx-auto max-w-6xl">
+          <SectionHeading title={t("works.title")} subtitle={t("works.subtitle")} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {works.map((work, index) => (
               <AnimatedSection key={work.id} delay={index * 0.05}>
-                <div className="glass-card card-hover relative overflow-hidden border-l-4 border-saffron h-full">
-                  <span
-                    aria-hidden
-                    className="saffron-gradient absolute inset-x-0 top-0 h-1"
-                  />
-                  {isPlaceholderUrl(work.imageUrl) ? null : (
+                <div className="glass-card card-hover relative overflow-hidden h-full border-l-4 border-saffron">
+                  <span aria-hidden className="saffron-gradient absolute inset-x-0 top-0 h-1" />
+                  {!isPlaceholderUrl(work.imageUrl) && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={work.imageUrl as string}
@@ -251,88 +250,23 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* ── Press Releases ── */}
-      <section className="relative section-saffron px-4 pb-16 pt-8">
-        <div className="mx-auto max-w-6xl">
-          <div className="flex items-center justify-between mb-6">
-            <SectionHeading
-              title={
-                locale === "mr"
-                  ? "प्रेस प्रकाशने"
-                  : "Press Releases & Updates"
-              }
-              subtitle={
-                locale === "mr"
-                  ? "महत्त्वाच्या घोषणा आणि अपडेट्स"
-                  : "Important announcements and latest updates from the ward."
-              }
-            />
-            <Link
-              href="/press"
-              className="shrink-0 rounded-full border border-saffron px-4 py-1.5 text-sm text-saffron hover:bg-saffron hover:text-white transition-all"
-            >
-              {locale === "mr" ? "सर्व पहा" : "View All"}
-            </Link>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {pressReleases.map((pr, index) => (
-              <AnimatedSection key={pr.id} delay={index * 0.05}>
-                <Link
-                  href={`/press/${pr.id}`}
-                  className="glass-card border-l-4 border-bjpgreen hover:-translate-y-1 transition-transform h-full flex flex-col block"
-                >
-                  <p className="text-xs text-bjpgreen font-medium mb-2">
-                    {pr.publishedAt instanceof Date
-                      ? pr.publishedAt.toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                        })
-                      : new Date(pr.publishedAt).toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                        })}
-                  </p>
-                  <h3 className="font-semibold text-[var(--text-primary)] line-clamp-2">
-                    {locale === "mr" ? pr.titleMr : pr.titleEn}
-                  </h3>
-                  <p className="mt-2 text-sm text-[var(--text-secondary)] line-clamp-2 flex-1">
-                    {locale === "mr" ? pr.summaryMr : pr.summaryEn}
-                  </p>
-                  <span className="mt-3 text-xs text-saffron font-medium">
-                    {locale === "mr" ? "अधिक वाचा →" : "Read more →"}
-                  </span>
-                </Link>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Testimonials ── */}
-      <section className="relative section-green px-4 pb-20 pt-8">
-        <div className="mx-auto max-w-6xl">
-          <SectionHeading
-            title={t("testimonials.title")}
-            subtitle={t("testimonials.subtitle")}
-          />
+      {/* ══════════════════════════════════════════
+          TESTIMONIALS
+          ══════════════════════════════════════════ */}
+      <section className="bjp-bg relative overflow-hidden px-4 pb-20 pt-8">
+        <FloatingBackground />
+        <div className="relative z-10 mx-auto max-w-6xl">
+          <SectionHeading title={t("testimonials.title")} subtitle={t("testimonials.subtitle")} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((testimonial, index) => (
               <AnimatedSection key={testimonial.id} delay={index * 0.05}>
                 <GlassCard className="h-full">
-                  <span className="text-5xl font-serif leading-none text-saffron/60 select-none">
-                    &ldquo;
-                  </span>
+                  <span className="text-5xl font-serif leading-none text-saffron/60 select-none">&ldquo;</span>
                   <p className="mt-1 text-sm italic leading-relaxed text-[var(--text-secondary)]">
-                    {locale === "mr"
-                      ? testimonial.quoteMr
-                      : testimonial.quoteEn}
+                    {locale === "mr" ? testimonial.quoteMr : testimonial.quoteEn}
                   </p>
                   <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-saffron">
-                    {locale === "mr"
-                      ? testimonial.nameMr
-                      : testimonial.nameEn}
+                    {locale === "mr" ? testimonial.nameMr : testimonial.nameEn}
                   </p>
                 </GlassCard>
               </AnimatedSection>

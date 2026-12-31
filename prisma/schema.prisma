@@ -7,8 +7,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL") // For Neon serverless, add ?connection_limit=5 to the connection string for best results with connection pooling
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_DATABASE_URL")
 }
 
 enum MilestoneType {
@@ -24,10 +25,11 @@ enum GalleryItemType {
 }
 
 model User {
-  id           String @id @default(cuid())
-  email        String @unique
+  id           String  @id @default(cuid())
+  username     String  @unique
+  email        String? @unique
   passwordHash String
-  role         String @default("ADMIN")
+  role         String  @default("ADMIN")
 }
 
 model SiteSettings {
@@ -67,6 +69,7 @@ model GalleryItem {
   captionMr String?
   order     Int             @default(0)
   visible   Boolean         @default(true)
+  featured  Boolean         @default(false)
 }
 
 model ContactSubmission {

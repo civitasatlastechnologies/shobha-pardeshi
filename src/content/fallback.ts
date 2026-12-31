@@ -46,6 +46,7 @@ export interface GalleryItemData {
   captionMr: string | null;
   order: number;
   visible: boolean;
+  featured?: boolean;
 }
 
 export interface TestimonialData {

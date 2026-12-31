@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: blob: https: http:",
+              "media-src * data: blob:",
               "frame-src 'self' https://www.facebook.com https://web.facebook.com https://www.instagram.com https://maps.google.com https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com",
               "connect-src 'self' https:",
               "worker-src 'self' blob:",

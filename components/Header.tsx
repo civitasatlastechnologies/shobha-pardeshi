@@ -44,7 +44,7 @@ export default function Header() {
         {/* Logo + name */}
         <Link href="/" className="flex items-center gap-2 sm:gap-3">
           <Image
-            src="/shobha-logo.jpg"
+            src="https://res.cloudinary.com/bqzribzw/image/upload/v1798730405/shobha-pardeshi/shobha-logo.jpg"
             alt="Shobha Pardeshi"
             width={44}
             height={44}
@@ -63,8 +63,8 @@ export default function Header() {
               href={href}
               className={`rounded-full px-3 py-1.5 transition-colors ${
                 isActive(href)
-                  ? "saffron-gradient text-white"
-                  : "text-[var(--text-primary)] hover:bg-saffron/10"
+                  ? "saffron-gradient text-white font-semibold"
+                  : "text-[var(--text-primary)] hover:text-saffron hover:bg-saffron/10"
               }`}
             >
               {t(key)}
@@ -130,8 +130,8 @@ export default function Header() {
               onClick={() => setMenuOpen(false)}
               className={`rounded-full px-4 py-2 text-sm transition-colors ${
                 isActive(href)
-                  ? "saffron-gradient text-white"
-                  : "text-[var(--text-primary)] hover:bg-saffron/10"
+                  ? "saffron-gradient text-white font-semibold"
+                  : "text-[var(--text-primary)] hover:text-saffron hover:bg-saffron/10"
               }`}
             >
               {t(key)}

@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { PrismaClient } from "@prisma/client";
-import { auth } from "@/src/auth";
+import { getAdminSession } from "@/src/lib/custom-auth";
 import { getDb } from "@/src/lib/db";
 
 // Every admin mutation flows through this module. Each action verifies the
@@ -42,8 +42,8 @@ const MILESTONE_TYPES = ["LOSS", "WORK", "WIN", "ROLE"] as const;
 const GALLERY_TYPES = ["PHOTO", "VIDEO"] as const;
 
 async function requireAdmin() {
-  const session = await auth();
-  if (!session?.user) redirect("/admin/login");
+  const session = await getAdminSession();
+  if (!session) redirect("/admin/login");
 }
 
 async function run(
@@ -273,6 +273,18 @@ export async function deleteGalleryItem(formData: FormData) {
     const id = field(formData, "id");
     if (!id) return;
     await db.galleryItem.delete({ where: { id } });
+  });
+}
+
+export async function updateGalleryFeatured(formData: FormData) {
+  await run(formData, "gallery", async (db) => {
+    const id = field(formData, "id");
+    if (!id) return;
+    const featured = boolField(formData, "featured");
+    await db.galleryItem.update({
+      where: { id },
+      data: { featured },
+    });
   });
 }
 

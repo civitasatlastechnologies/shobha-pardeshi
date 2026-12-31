@@ -73,6 +73,16 @@ export async function getGallery(): Promise<GalleryItemData[]> {
   return rows ?? fallbackGalleryItems;
 }
 
+export async function getFeaturedGallery(): Promise<GalleryItemData[]> {
+  const rows = await fromDb((db) =>
+    db.galleryItem.findMany({
+      where: { featured: true, visible: true },
+      orderBy: [{ order: "asc" }, { id: "asc" }],
+    }),
+  );
+  return rows ?? [];
+}
+
 export async function getTestimonials(): Promise<TestimonialData[]> {
   const rows = await fromDb((db) =>
     db.testimonial.findMany({ orderBy: [{ order: "asc" }, { id: "asc" }] }),

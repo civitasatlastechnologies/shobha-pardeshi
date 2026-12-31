@@ -5,184 +5,168 @@
 :root {
   --saffron: #FF6B00;
   --bjpgreen: #138808;
-  --navy: #0F172A;
+  --navy: #0a0f2e;
   --cream: #FFF8F0;
+  --accent-gold: #c9a84c;
+  --background: #0a0f2e;
 }
 
-/* ── Light mode (DEFAULT) ── */
-html, .light {
-  --bg-primary: #FFF8F0;
-  --bg-secondary: #FFF1E0;
-  --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --glass-bg: rgba(255,255,255,0.80);
-  --glass-border: rgba(255,107,0,0.30);
-  --glass-shadow: rgba(255,107,0,0.10);
-}
-
-/* ── Dark mode (optional, user toggle) ── */
-.dark {
-  --bg-primary: #0F172A;
-  --bg-secondary: #1E293B;
-  --text-primary: #FFF8F0;
-  --text-secondary: #CBD5E1;
-  --glass-bg: rgba(15,23,42,0.75);
-  --glass-border: rgba(255,107,0,0.20);
-  --glass-shadow: rgba(0,0,0,0.40);
+/* ── Royal Dark Theme ── */
+html, .light, .dark {
+  --bg-primary: #0a0f2e;
+  --bg-secondary: #0d1340;
+  --text-primary: #f0e6d3;
+  --text-secondary: #b8a98a;
+  --glass-bg: rgba(255,255,255,0.05);
+  --glass-border: rgba(255,107,0,0.25);
+  --glass-shadow: rgba(0,0,0,0.5);
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
-  transition: background-color 0.3s, color 0.3s;
 }
 
-/* ── BJP geometric background ── */
+/* ══════════════════════════════════════════════════
+   FLOATING CIRCLES — Saffron & Green on dark navy
+   ══════════════════════════════════════════════════ */
+
+@keyframes float-a {
+  0%,100% { transform: translateY(0px) translateX(0px); }
+  30%     { transform: translateY(-22px) translateX(10px); }
+  70%     { transform: translateY(-10px) translateX(-14px); }
+}
+@keyframes float-b {
+  0%,100% { transform: translateY(0px) translateX(0px) scale(1); }
+  50%     { transform: translateY(-28px) translateX(16px) scale(1.06); }
+}
+@keyframes float-c {
+  0%,100% { transform: translateY(0px); }
+  50%     { transform: translateY(-14px); }
+}
+@keyframes glow-pulse {
+  0%,100% { opacity: 0.14; transform: scale(1) translateX(-50%); }
+  50%     { opacity: 0.28; transform: scale(1.07) translateX(-50%); }
+}
+@keyframes ring-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes fade-in-up {
+  0%   { opacity:0; transform:translateY(16px); }
+  100% { opacity:1; transform:translateY(0); }
+}
+@keyframes float {
+  0%,100% { transform:translateY(0px); }
+  50%     { transform:translateY(-8px); }
+}
+
+/* ── Floating background container ── */
+.floating-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Orb helpers (sized by inline style) ── */
+.orb { position: absolute; border-radius: 50%; pointer-events: none; }
+
+/* Pre-defined sizes used by FloatingBackground component */
+.orb-saffron-xl {
+  background: radial-gradient(circle, rgba(255,107,0,0.14) 0%, transparent 70%);
+  animation: float-a 13s ease-in-out infinite;
+}
+.orb-saffron-lg {
+  background: radial-gradient(circle, rgba(255,107,0,0.10) 0%, transparent 70%);
+  animation: float-b 9s ease-in-out infinite;
+}
+.orb-saffron-sm {
+  background: radial-gradient(circle, rgba(255,140,56,0.16) 0%, transparent 70%);
+  animation: float-c 6s ease-in-out infinite;
+}
+.orb-green-xl {
+  background: radial-gradient(circle, rgba(19,136,8,0.11) 0%, transparent 70%);
+  animation: float-a 16s ease-in-out infinite reverse;
+}
+.orb-green-lg {
+  background: radial-gradient(circle, rgba(19,136,8,0.09) 0%, transparent 70%);
+  animation: float-b 11s ease-in-out infinite reverse;
+}
+.orb-green-sm {
+  background: radial-gradient(circle, rgba(26,170,10,0.13) 0%, transparent 70%);
+  animation: float-c 7s ease-in-out infinite reverse;
+}
+
+/* ── bjp-bg base ── */
 .bjp-bg {
   background-color: var(--bg-primary);
   position: relative;
   overflow: hidden;
 }
 
+/* Subtle ambient glow overlay always present */
 .bjp-bg::before {
   content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    /* Saffron diagonal grid — dominant 70% feel */
-    repeating-linear-gradient(
-      -55deg,
-      rgba(255,107,0,0.06) 0px,
-      rgba(255,107,0,0.06) 1.5px,
-      transparent 1.5px,
-      transparent 36px
-    ),
-    repeating-linear-gradient(
-      35deg,
-      rgba(255,107,0,0.03) 0px,
-      rgba(255,107,0,0.03) 1px,
-      transparent 1px,
-      transparent 54px
-    ),
-    /* Green cross-hatch — 30% accent */
-    repeating-linear-gradient(
-      90deg,
-      rgba(19,136,8,0.025) 0px,
-      rgba(19,136,8,0.025) 1px,
-      transparent 1px,
-      transparent 72px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(19,136,8,0.025) 0px,
-      rgba(19,136,8,0.025) 1px,
-      transparent 1px,
-      transparent 72px
-    );
-  pointer-events: none;
-  z-index: 0;
-}
-
-.bjp-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
+  position: absolute; inset: 0;
   background:
-    /* Large saffron spotlight top-right */
-    radial-gradient(ellipse 60% 50% at 90% 5%,  rgba(255,107,0,0.13) 0%, transparent 65%),
-    /* Medium saffron mid-left */
-    radial-gradient(ellipse 40% 35% at 5%  50%,  rgba(255,140,56,0.08) 0%, transparent 60%),
-    /* Green accent bottom-right */
-    radial-gradient(ellipse 35% 30% at 95% 95%,  rgba(19,136,8,0.08)  0%, transparent 60%),
-    /* Green accent top-left */
-    radial-gradient(ellipse 25% 25% at 0%   0%,   rgba(19,136,8,0.05)  0%, transparent 55%);
-  pointer-events: none;
-  z-index: 0;
+    radial-gradient(ellipse 55% 45% at 90%  5%, rgba(255,107,0,0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at  5% 50%, rgba(255,140,56,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 30% at 95% 95%, rgba(19,136,8,0.07)   0%, transparent 60%),
+    radial-gradient(ellipse 25% 25% at  0%  0%, rgba(19,136,8,0.04)   0%, transparent 55%);
+  pointer-events: none; z-index: 0;
 }
 
-/* ── Glassmorphism cards ── */
+/* ── Glassmorphism ── */
 .glass-card {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   box-shadow: 0 4px 24px var(--glass-shadow);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-radius: 0.625rem;
+  border-radius: 0.75rem;
   padding: 1.5rem;
 }
 
 .glass-nav {
-  background: var(--glass-bg);
-  border-bottom: 1px solid var(--glass-border);
+  background: rgba(10,15,46,0.88);
+  border: 1px solid rgba(255,107,0,0.18);
+  border-bottom: 1px solid rgba(255,107,0,0.12);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
 
-/* ── Saffron gradient ── */
+/* ── Gradient utilities ── */
 .saffron-gradient {
   background: linear-gradient(135deg, #FF6B00 0%, #FF8C38 50%, #FFB347 100%);
 }
-
-/* ── Green gradient ── */
 .green-gradient {
   background: linear-gradient(135deg, #0d5c05 0%, #138808 50%, #1aaa0a 100%);
 }
-
-/* ── BJP top bar gradient (saffron → green) ── */
+.gold-gradient {
+  background: linear-gradient(135deg, #a07820 0%, #c9a84c 50%, #f0d080 100%);
+}
 .bjp-gradient {
   background: linear-gradient(90deg, #FF6B00 0%, #FF8C38 60%, #138808 100%);
 }
 
-/* ── Geometric decorative circle ── */
-.geo-circle {
-  position: absolute;
-  border-radius: 50%;
-  border: 1.5px solid;
-  pointer-events: none;
-  opacity: 0.15;
+/* ── Gold glow ── */
+.gold-glow {
+  box-shadow: 0 0 20px rgba(201,168,76,0.3), 0 0 40px rgba(201,168,76,0.1);
 }
 
-/* ── Geometric SVG-like decorators (used as absolute positioned divs) ── */
-.geo-hex {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0.07;
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-}
-
-.geo-diamond {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0.08;
-  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-  transform: rotate(0deg);
-}
-
-/* ── Lotus motif: a layered radial for section backgrounds ── */
-.section-saffron {
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,107,0,0.07) 0%, transparent 70%),
-    rgba(255,107,0,0.03);
-}
-
-.section-green {
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(19,136,8,0.07) 0%, transparent 70%),
-    rgba(19,136,8,0.03);
-}
-
-/* ── Hero glow ring (animated) ── */
+/* ── Hero glow ring ── */
 .hero-glow {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
   animation: glow-pulse 4s ease-in-out infinite;
-}
-
-@keyframes glow-pulse {
-  0%, 100% { opacity: 0.15; transform: scale(1) translateX(-50%); }
-  50%       { opacity: 0.28; transform: scale(1.06) translateX(-50%); }
 }
 
 /* ── Card hover lift ── */
@@ -192,4 +176,45 @@ body {
 .card-hover:hover {
   transform: translateY(-4px);
   box-shadow: 0 16px 40px rgba(255,107,0,0.18);
+}
+
+/* ── Section tints ── */
+.section-saffron {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,107,0,0.05) 0%, transparent 70%),
+    rgba(255,107,0,0.02);
+}
+.section-green {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(19,136,8,0.05) 0%, transparent 70%),
+    rgba(19,136,8,0.02);
+}
+
+/* ── Carousel dots ── */
+.carousel-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,107,0,0.3);
+  border: 1px solid rgba(255,107,0,0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+.carousel-dot.active {
+  background: #FF6B00;
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* ── Admin ── */
+.admin-bg { background-color: #0a0f2e; min-height: 100vh; }
+.dark .admin-bg { background-color: #0a0f2e; }
+.admin-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,107,0,0.2);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.dark .admin-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,107,0,0.15);
 }
