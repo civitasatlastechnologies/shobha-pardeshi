@@ -1,0 +1,7 @@
+{
+  "task_id": "task-works-redesign",
+  "task_description": "Turn the gallery into a serial multi-media Works gallery (Prisma GalleryWork/GalleryWorkMedia), restyle the home featured carousel into the hero, build an Instagram-like admin works manager, give the admin login the royal dark theme isolated from the site theme toggle, then build-verify, commit and push to origin main.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "blocked_reason": null
+}

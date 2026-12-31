@@ -1,0 +1,18 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    "Plaintext admin credentials committed and pushed (confirmed): STATIC_ADMINS in src/lib/custom-auth.ts and scripts/seed-admins.mjs contain five real username/password pairs now public on GitHub. Remove them, rotate every password, and validate logins only against bcrypt hashes in the database.",
+    "JWT secret falls back to a constant (confirmed): getSecret() uses 'fallback-dev-secret-change-in-prod' when ADMIN_JWT_SECRET is unset, so a misconfigured deployment issues forgeable admin tokens. Fail closed when the secret is missing and add ADMIN_JWT_SECRET, DIRECT_DATABASE_URL, and GROK_API_KEY to .env.example.",
+    "Login page enumerates admin usernames (confirmed): quick-fill buttons name sushant, om, tanmay1, tanmay2, and shobha, handing attackers the valid username list. Delete the hint row.",
+    "Credential-adjacent logging in the stale NextAuth path (confirmed): src/auth.ts logs usernames and password-match booleans and accepts ADMIN_PASSWORD defaulting to 'ChangeMe#2025' when no database is present. Remove the logging and env-password path; ideally remove the dead file.",
+    "Two auth stacks coexist (likely): the app uses getAdminSession() while src/auth.ts, src/auth.config.ts, and NextAuth wiring survive unused and will drift. Consolidate on one implementation.",
+    "Gallery is not organized per work (likely): the requirement was one section per work with a scrolling row; the page instead renders one photo carousel and one video carousel reusing the home carousel's center/side pattern. Regroup items by associated work and give each section its own scrollable row.",
+    "Carousels lack swipe and keyboard navigation (confirmed): FeaturedCarousel and GalleryWork advance only via dots, arrows, or side-card clicks; touch users cannot swipe and keyboard users cannot arrow through slides. Add pointer-drag/scroll handling and arrow-key support.",
+    "Autoplay runs over an active center video (confirmed): the 4.5-second timer keeps advancing while a centered video plays, replacing it mid-playback. Pause the timer while the center item is a playing video.",
+    "Featured column deployment not evidenced (possible): schema and fallback data were updated, but nothing records prisma db push against the production database. Confirm the featured column exists before release or the admin toggle and home query will error at runtime.",
+    "Theme toggle is now inert (confirmed): globals.css binds .light and .dark to the same navy variables while ThemeProvider still ships. Either remove the toggle or keep a distinct dark variant.",
+    "Brand imagery hardcoded to Cloudinary URLs (confirmed): the hero photo, header logo, and gallery logo switched from local/settings-driven assets to fixed res.cloudinary.com URLs with an unverified version segment; wrong URLs mean 404'd brand imagery that admins cannot change from the panel. Serve them from settings or the public folder.",
+    "Large unrelated changes bundled into a styling task (confirmed): the auth rewrite, Grok AI assistant and /api/admin/ai, the 50MB upload limit change, and the favicon swap all ride along in one commit. Land such changes in separate commits so they can be reviewed and reverted independently."
+  ],
+  "reviewDoc": "c:\\Users\\OMW\\OneDrive\\Desktop\\PROJECTS\\DPG\\shobha-pardeshi-website\\.agents\\tasks\\royal-redesign\\review.md"
+}

@@ -1,0 +1,10 @@
+﻿server-up: True
+login shobha newpass -> 200 {"ok":true,"username":"shobha","role":"SUPER"}
+login shobha newpass -> HTTP 401
+login om newpass -> 200 {"ok":true,"username":"om","role":"SUPER"}
+/en/gallery -> 200
+/mr/gallery -> 200
+/en -> 200
+/en/press -> 200
+/en/admin/login -> 200
+/mr/admin/login -> 200

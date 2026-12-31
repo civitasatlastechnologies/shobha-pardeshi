@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-005",
+  "type": "chore",
+  "description": "Cutover and ship: rerun the idempotent data copy, remove the obsolete GalleryItem model and every dead gallery code path, run the full verification battery, then commit locally and push to origin main. Nothing user-visible changes in this feature beyond the removal of dead code; the schema reaches its final shape (GalleryWork + GalleryWorkMedia only).",
+  "status": "pending",
+  "steps": [
+    "Re-run node --env-file=.env scripts/copy-gallery-to-works.cjs so any GalleryItem rows created since FEAT-001 are carried into GalleryWork/GalleryWorkMedia.",
+    "prisma/schema.prisma: delete model GalleryItem (keep enum GalleryItemType — GalleryWorkMedia.type uses it); then run npx prisma generate && npx prisma db push (the push drops the now-redundant GalleryItem table after its data was already copied — this is the only accepted destructive step and it is data-safe).",
+    "Remove dead gallery code: getGallery and getFeaturedGallery and the GalleryItemData export from src/lib/content.ts; the fallbackGalleryItems/GalleryItemData remnants from src/content/fallback.ts; any unused gallery action/type leftovers in app/[locale]/admin/actions.ts. Confirm git grep for 'galleryItem' over app/ components/ src/ prisma/ scripts/ returns nothing.",
+    "Final verification: node --env-file=.env scripts/verify-works.cjs (counts still consistent and non-zero); npm run build; npm run lint; npm run dev and smoke GET /, /gallery, /mr/gallery, /press, /journey, /contact for 200s and confirm works-page videos render as direct <video src ... controls>.",
+    "Commit everything except .env (also do not delete the .agents/ artifacts; scripts/smoke-feat004.ps1 may stay) — use a message like 'feat: works gallery — multi-media works model, serial works page, admin works manager, royal admin login' — then push: git -C c:/Users/OMW/OneDrive/Desktop/PROJECTS/DPG/shobha-pardeshi-website push origin main. Never force-push; if the push is rejected for non-fast-forward, stop and report instead of rebasing."
+  ],
+  "acceptance_criteria": [
+    "prisma/schema.prisma contains GalleryWork and GalleryWorkMedia but no GalleryItem model, and the pushed Neon schema matches (db push clean).",
+    "git grep 'galleryItem' over app/, components/, src/, prisma/, scripts/ returns no matches; npm run build and npm run lint pass.",
+    "scripts/verify-works.cjs exits 0 with non-zero, mutually consistent work/media counts.",
+    "origin/main equals local main after the push (git status -sb shows no ahead/behind) and no .env content is committed."
+  ],
+  "verification": [
+    "node --env-file=.env scripts/copy-gallery-to-works.cjs",
+    "npx prisma generate",
+    "npx prisma db push",
+    "node --env-file=.env scripts/verify-works.cjs",
+    "npm run build",
+    "npm run lint",
+    "git -C c:/Users/OMW/OneDrive/Desktop/PROJECTS/DPG/shobha-pardeshi-website grep -n \"galleryItem\" -- app components src prisma scripts (expect empty)",
+    "git -C c:/Users/OMW/OneDrive/Desktop/PROJECTS/DPG/shobha-pardeshi-website push origin main followed by git -C c:/Users/OMW/OneDrive/Desktop/PROJECTS/DPG/shobha-pardeshi-website log --oneline -1 origin/main"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

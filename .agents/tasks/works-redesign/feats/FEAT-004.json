@@ -1,0 +1,23 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Royal dark admin login and admin theme isolation: restyle app/[locale]/admin/login/page.tsx to the same navy royal theme as the rest of the site (navy background with FloatingBackground circles, gold/saffron accents, glass card) without changing its auth logic, and make the user-selected site-wide theme toggle not render or apply on any /admin route so admin pages keep the fixed dark royal theme regardless of the stored toggle state.",
+  "status": "pending",
+  "steps": [
+    "app/[locale]/admin/login/page.tsx: keep ALL logic — fetch to /api/admin/login, INVALID_CREDENTIALS/RATE_LIMITED handling with attempt counting, show/hide password, loading state, router.push(`/${locale}/admin`) after success, and the USERS_HINT quick-fill buttons (restyled, not removed). Restyle only: replace the cream bg-[#FFF8F0] background layer and repeating-linear-gradient pattern with the royal treatment — root wrapper over navy (bg-[#0a0f2e]/admin-bg) rendering <FloatingBackground />; the card becomes a glass card (glass-card classes plus gold-glow ring and a saffron-gradient lock icon block retained); inputs switch to dark styling (border-white/10 bg-white/5 text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-saffron focus:ring-saffron/20); heading/subtext colors move from slate-800/slate-500 to var(--text-primary)/var(--text-secondary) with saffron/gold accents; quick-fill chips become border-saffron/40 bg-saffron/10 text-saffron (active chip saffron-gradient text-white); error block becomes border-red-500/30 bg-red-500/10 text-red-300; footer strip becomes border-white/10 bg-white/5 text-[var(--text-secondary)]. Keep both BJP 70/30 saffron/green bars.",
+    "components/ThemeToggle.tsx: import usePathname from @/i18n/navigation and return null when the pathname contains '/admin', so the Day/Night toggle never renders on admin pages; public pages keep the current toggle.",
+    "components/ThemeProvider.tsx: keep public behavior unchanged (localStorage 'theme', light default, class swap), but in the mounting effect additionally detect window.location.pathname containing '/admin': on admin routes remove both 'light' and 'dark' classes from document.documentElement and skip applying the stored theme, so admin pages always render the fixed navy palette. Do not change app/globals.css variable blocks and do not touch the language toggle or any WhatsApp UI."
+  ],
+  "acceptance_criteria": [
+    "npm run build and npm run lint pass.",
+    "/en/admin/login and /mr/admin/login render the royal navy theme (navy background with floating circles, glass login card, saffron/gold accents) instead of the cream/light card.",
+    "No theme toggle renders on /admin or /admin/login in either locale, and toggling the theme on a public page does not change the admin pages' appearance."
+  ],
+  "verification": [
+    "npm run build",
+    "npm run lint",
+    "powershell -File scripts/smoke-feat004.ps1 (existing dev-server smoke asserting /admin redirects to login, /admin/login returns 200 for en and mr, and /api/admin/upload rejects unauthenticated and oversized requests)"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

@@ -1,0 +1,30 @@
+{
+  "id": "FEAT-001",
+  "type": "chore",
+  "description": "Data layer for multi-media works: add Prisma models GalleryWork + GalleryWorkMedia (a work holds title/caption/description/date/featured/order/visible and many media rows of type PHOTO|VIDEO), migrate every existing GalleryItem row into one work with one media row without losing data, and expose getGalleryWorks()/getFeaturedWorks() in the content layer plus updated seed/fallback content. The existing WorkItem model, admin works page and createWork/updateWork/deleteWork actions are the home-page 'key works' feature and MUST NOT be touched — the new entities are deliberately named GalleryWork/GalleryWorkMedia to avoid that collision. Keep model GalleryItem in the schema during this feature (final removal is FEAT-005) so old code paths still type-check and build.",
+  "status": "pending",
+  "steps": [
+    "Edit prisma/schema.prisma: keep enum GalleryItemType { PHOTO VIDEO }; add model GalleryWork { id String @id @default(cuid()); titleEn String; titleMr String; captionEn String?; captionMr String?; descriptionEn String?; descriptionMr String?; date DateTime?; featured Boolean @default(false); order Int @default(0); visible Boolean @default(true); media GalleryWorkMedia[] } and model GalleryWorkMedia { id String @id @default(cuid()); workId String; work GalleryWork @relation(fields: [workId], references: [id], onDelete: Cascade); type GalleryItemType; url String; captionEn String?; captionMr String?; order Int @default(0) }. Do not rename or recreate the enum; keep model GalleryItem present.",
+    "Create scripts/copy-gallery-to-works.cjs: plain Node script using @prisma/client PrismaClient that executes raw SQL copying GalleryItem rows into GalleryWork and GalleryWorkMedia — INSERT INTO \"GalleryWork\" (\"id\",\"titleEn\",\"titleMr\",\"captionEn\",\"captionMr\",\"descriptionEn\",\"descriptionMr\",\"date\",\"featured\",\"order\",\"visible\") SELECT \"id\", COALESCE(NULLIF(\"captionEn\",''),'Gallery Work'), COALESCE(NULLIF(\"captionMr\",''),'Gallery Work'), \"captionEn\",\"captionMr\", NULL, NULL, NULL, \"featured\", \"order\", \"visible\" FROM \"GalleryItem\" ON CONFLICT (\"id\") DO NOTHING; then INSERT INTO \"GalleryWorkMedia\" (\"id\",\"workId\",\"type\",\"url\",\"captionEn\",\"captionMr\",\"order\") SELECT 'm-' || \"id\", \"id\", \"type\", \"url\", \"captionEn\", \"captionMr\", 0 FROM \"GalleryItem\" ON CONFLICT (\"id\") DO NOTHING. Read DATABASE_URL from process.env (run with node --env-file=.env).",
+    "Create scripts/verify-works.cjs: counts rows in \"GalleryItem\", \"GalleryWork\", \"GalleryWorkMedia\" via $queryRaw, prints them, and exits non-zero unless GalleryWork count == GalleryItem count and GalleryWorkMedia count == GalleryItem count.",
+    "Run: npx prisma generate; npx prisma db push (adds the two new tables only — no destructive change); node --env-file=.env scripts/copy-gallery-to-works.cjs; node --env-file=.env scripts/verify-works.cjs.",
+    "Edit src/content/fallback.ts: add interfaces WorkGalleryMediaData { id: string; type: GalleryItemType; url: string; captionEn: string | null; captionMr: string | null; order: number } and WorkGalleryData { id: string; titleEn: string; titleMr: string; captionEn: string | null; captionMr: string | null; descriptionEn: string | null; descriptionMr: string | null; date: string | null; featured: boolean; order: number; visible: boolean; media: WorkGalleryMediaData[] }; replace export fallbackGalleryItems with fallbackGalleryWorks derived from the same three placeholder entries (one work per item, media: [{ id: 'media-'+oldId, type, url, captions, order: 0 }], featured: false, visible/order preserved); keep everything else (settings, key works, milestones, testimonials, press) unchanged.",
+    "Edit src/lib/content.ts: import and re-export the new types; add getGalleryWorks(): fromDb(db => db.galleryWork.findMany({ include: { media: { orderBy: [{ order: 'asc' }, { id: 'asc' }] } }, orderBy: [{ order: 'asc' }, { id: 'asc' }] })) ?? fallbackGalleryWorks; add getFeaturedWorks(): same include, where: { featured: true, visible: true }, returning [] when the DB helper yields null (mirrors the current getFeaturedGallery no-DB behavior). Leave getGallery/getFeaturedGallery and all other helpers untouched in this feature.",
+    "Edit prisma/seed.ts: replace the prisma.galleryItem upsert loop (~line 78) with a galleryWork loop that upserts each fallbackGalleryWorks row's work fields and nested media (upsert by media id), keeping the script idempotent and the admin/settings/other blocks unchanged."
+  ],
+  "acceptance_criteria": [
+    "npx prisma generate succeeds and npx prisma db push applies only additive changes (no table dropped).",
+    "node --env-file=.env scripts/copy-gallery-to-works.cjs runs without error and scripts/verify-works.cjs exits 0 with GalleryWork and GalleryWorkMedia counts equal to the GalleryItem count.",
+    "npm run build passes with the old GalleryItem code paths still compiling.",
+    "src/lib/content.ts exports getGalleryWorks and getFeaturedWorks; prisma/seed.ts contains no galleryItem reference."
+  ],
+  "verification": [
+    "npx prisma generate",
+    "npx prisma db push",
+    "node --env-file=.env scripts/copy-gallery-to-works.cjs",
+    "node --env-file=.env scripts/verify-works.cjs",
+    "npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
