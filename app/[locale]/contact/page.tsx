@@ -113,7 +113,7 @@ export default async function ContactPage({
                 href={whatsappCtaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="green-gradient rounded-2xl px-8 py-4 text-lg font-bold text-white w-full flex items-center justify-center gap-3 hover:opacity-90 transition-opacity"
+                className="green-gradient rounded-lg px-8 py-4 text-lg font-bold text-white w-full flex items-center justify-center gap-3 hover:opacity-90 transition-opacity"
               >
                 <FaWhatsapp className="text-2xl" />
                 {locale === "mr"
@@ -175,7 +175,7 @@ export default async function ContactPage({
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="block w-full rounded-2xl"
+                className="block w-full rounded-lg"
               />
             )}
           </GlassCard>

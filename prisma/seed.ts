@@ -8,6 +8,7 @@ import { PrismaClient } from "@prisma/client";
 import {
   fallbackGalleryItems,
   fallbackMilestones,
+  fallbackPressReleases,
   fallbackSettings,
   fallbackTestimonials,
   fallbackWorks,
@@ -100,6 +101,26 @@ async function main() {
         order: testimonial.order,
       },
       create: { ...testimonial },
+    });
+  }
+
+  for (const pr of fallbackPressReleases) {
+    await prisma.pressRelease.upsert({
+      where: { id: pr.id },
+      update: {
+        titleEn: pr.titleEn,
+        titleMr: pr.titleMr,
+        summaryEn: pr.summaryEn,
+        summaryMr: pr.summaryMr,
+        contentEn: pr.contentEn,
+        contentMr: pr.contentMr,
+        imageUrl: pr.imageUrl,
+        sourceUrl: pr.sourceUrl,
+        publishedAt: pr.publishedAt,
+        visible: pr.visible,
+        order: pr.order,
+      },
+      create: { ...pr },
     });
   }
 

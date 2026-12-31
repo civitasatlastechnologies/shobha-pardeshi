@@ -143,11 +143,13 @@ export const fallbackSettings: SiteSettingData[] = [
     valueMr: "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshoba.pardeshi&tabs=timeline&width=500&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appid=",
   },
   {
+    // Exact location from https://maps.app.goo.gl/8ikrGv8pztz4uAiPA
+    // Coordinates: 18.718726, 73.688250 — Bhoi Ali, near Amar Khadkeshwar Mandir, Talegaon Dabhade
     key: "embeds.map",
     valueEn:
-      "https://maps.google.com/maps?q=18.729,73.676&output=embed&z=15",
+      "https://maps.google.com/maps?q=18.718726,73.688250&output=embed&z=17&hl=en",
     valueMr:
-      "https://maps.google.com/maps?q=18.729,73.676&output=embed&z=15",
+      "https://maps.google.com/maps?q=18.718726,73.688250&output=embed&z=17&hl=mr",
   },
   {
     // Rendered below the journey timeline; editable through Admin settings.

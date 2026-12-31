@@ -56,7 +56,7 @@ export default async function AdminDashboardLayout({
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 lg:flex-row">
-      <aside className="glass-card h-fit w-full shrink-0 rounded-2xl lg:sticky lg:top-20 lg:w-60">
+      <aside className="glass-card h-fit w-full shrink-0 lg:sticky lg:top-20 lg:w-60">
         <p className="text-sm font-semibold uppercase tracking-widest text-saffron">
           {t("dashboardTitle")}
         </p>

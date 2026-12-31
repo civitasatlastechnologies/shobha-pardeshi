@@ -1,5 +1,5 @@
-// Frosted glassmorphism card with a saffron accent bar, used across every
-// content section of the public pages.
+// Frosted glassmorphism card with a saffron accent top bar.
+// Border-radius is controlled by .glass-card in globals.css (0.625rem).
 
 export default function GlassCard({
   children,

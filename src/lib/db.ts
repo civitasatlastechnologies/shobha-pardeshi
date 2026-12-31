@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 
-// Global singleton to avoid "too many connections" in development hot-reloads.
+// Global singleton — avoids "too many connections" in dev hot-reloads and
+// reuses the connection across Vercel serverless warm invocations.
 declare global {
   var __prismaClient: PrismaClient | undefined;
 }
@@ -8,22 +9,28 @@ declare global {
 let cachedClient: PrismaClient | null = null;
 
 /**
- * Returns a Prisma client only when DATABASE_URL is configured, and null
- * otherwise so callers (content layer, API routes, admin actions) can degrade
- * gracefully instead of attempting a database connection.
+ * Returns a Prisma client when DATABASE_URL is a non-empty string, null
+ * otherwise. All callers (content layer, API routes, admin actions) check for
+ * null and fall back to static content gracefully — no 500s on missing DB.
+ *
+ * Neon: scales to zero after 5 min idle, resumes in ~300ms on first request.
+ * Add ?connection_limit=5&pool_timeout=10 to DATABASE_URL under heavy load.
  */
 export function getDb(): PrismaClient | null {
-  if (!process.env.DATABASE_URL) return null;
+  const url = process.env.DATABASE_URL;
+  // Treat blank, whitespace-only, or obviously invalid URLs as "not configured"
+  if (!url || url.trim() === "" || url.trim() === "undefined") return null;
+
   if (cachedClient) return cachedClient;
+
   try {
-    if (process.env.NODE_ENV === "development") {
-      if (!global.__prismaClient) {
-        global.__prismaClient = new PrismaClient();
-      }
-      cachedClient = global.__prismaClient;
-    } else {
-      cachedClient = new PrismaClient();
-    }
+    const client =
+      process.env.NODE_ENV === "development"
+        ? (global.__prismaClient ??
+           (global.__prismaClient = new PrismaClient({ log: ["warn", "error"] })))
+        : new PrismaClient({ log: ["error"] });
+
+    cachedClient = client;
     return cachedClient;
   } catch {
     return null;
@@ -31,12 +38,11 @@ export function getDb(): PrismaClient | null {
 }
 
 /**
- * Returns the Prisma client or throws a clear error when the database is not
- * configured. Use for write paths (seed, admin mutations, contact submissions)
- * that genuinely require a live database.
+ * Returns the Prisma client or throws. Use only on write paths where a live
+ * database is strictly required (seed, admin actions, contact submission).
  */
 export function prisma(): PrismaClient {
   const db = getDb();
-  if (!db) throw new Error("DATABASE_URL not configured");
+  if (!db) throw new Error("DATABASE_URL not configured.");
   return db;
 }

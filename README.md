@@ -1,100 +1,90 @@
 # Shobha Sunil Pardeshi — Corporator Website
 
-Bilingual (English / मराठी) website for Shobha Sunil Pardeshi, BJP Corporator of
-Ward 13, Talegaon Dabhade. Built with Next.js 15 (App Router), TypeScript,
-Tailwind CSS v3, Framer Motion, next-intl, PostgreSQL + Prisma, NextAuth v5 and
-Cloudinary uploads. Deployable on Vercel.
+Bilingual (English / मराठी) website for Shobha Sunil Pardeshi, BJP Corporator of Ward 13, Talegaon Dabhade. Built with **Next.js 15** (App Router), TypeScript, Tailwind CSS v3, Framer Motion, next-intl, PostgreSQL + Prisma, NextAuth v5 and Cloudinary.
 
 > **Designed & Developed by Civitas Atlas Technologies, Pune.**
 
-## Getting started
+---
 
-```bash
+## Quick Start (local dev)
+
+```powershell
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. English pages are served at `/`, `/gallery`,
-`/journey`, `/contact`, `/admin`; Marathi lives under the `/mr` prefix and the
-header toggle (English / मराठी) switches locales.
+Open http://localhost:3000. The site works with **no database** — it renders fallback content until you connect Neon.
+
+Marathi pages live at `/mr/...`, English at `/...`. The header toggle switches locales.
+
+---
+
+## Stack
+
+| Layer | Service | Free Plan |
+|---|---|---|
+| Hosting | [Vercel](https://vercel.com) | 100 GB bandwidth/month, permanent |
+| Database | [Neon PostgreSQL](https://neon.tech) | 1 GB, 100 CU-hr/month, permanent |
+| Images | [Cloudinary](https://cloudinary.com) | 25 GB storage + CDN, permanent |
+
+---
 
 ## Scripts
 
 | Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build (works with no `DATABASE_URL`, using fallback content) |
+|---|---|
+| `npm run dev` | Dev server with Turbopack |
+| `npm run build` | Production build (works without `DATABASE_URL`) |
 | `npm run lint` | ESLint |
-| `npx prisma generate` | Generate the Prisma client |
-| `npx prisma migrate dev` | Create/apply a development migration |
-| `npm run db:push` | Push `prisma/schema.prisma` to the database |
-| `npm run db:migrate` | Apply committed migrations in production (`prisma migrate deploy`) |
-| `npm run db:seed` | Seed settings, works, journey, gallery and admin user |
+| `npx prisma generate` | Regenerate Prisma client after schema changes |
+| `npm run db:push` | Push schema to database (dev / initial setup) |
+| `npm run db:seed` | Seed all content + admin user |
+| `npm run db:migrate` | Apply migrations in production |
 
-The seed and database scripts need a live `DATABASE_URL`; without one,
-`npm run db:seed` fails fast with a clear "DATABASE_URL not configured"
-message. They are not part of the build gate: the site renders
-seed-equivalent fallback content whenever `DATABASE_URL` is absent, so
-builds and previews never require a live database.
+---
 
-## Environment variables
+## Environment Variables
 
-Copy `.env.example` to `.env` and fill in the values:
+Copy `.env.example` → `.env` and fill in the values. See [DEPLOYMENT.md](./DEPLOYMENT.md) for step-by-step instructions on obtaining each value.
 
 | Variable | Purpose |
-| --- | --- |
-| `DATABASE_URL` | PostgreSQL connection string (Prisma) |
-| `NEXTAUTH_SECRET` / `NEXTAUTH_URL` | NextAuth admin session signing and base URL |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary uploads (10MB limit) |
-| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Public cloud name for media URLs |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Credentials seeded for the admin login (`admin@example.com` / `ChangeMe#2025` placeholders — always change them) |
+|---|---|
+| `DATABASE_URL` | Neon PostgreSQL connection string |
+| `NEXTAUTH_SECRET` | 32-byte random string for session signing |
+| `NEXTAUTH_URL` | Base URL (`http://localhost:3000` for dev) |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
+| `CLOUDINARY_API_KEY` | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Same as `CLOUDINARY_CLOUD_NAME` |
+| `ADMIN_EMAIL` | Admin login email (seeded) |
+| `ADMIN_PASSWORD` | Admin login password (seeded) |
+| `NEXT_PUBLIC_WHATSAPP_GROUP` | WhatsApp group invite link (optional) |
 
-## Database setup
+---
 
-```bash
-npx prisma generate
-npx prisma migrate dev
-npm run db:seed
-```
+## Deployment
 
-## Neon Database Setup
+See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for the complete 6-step guide covering:
 
-1. Create a free project at https://neon.tech
-2. Copy the connection string (postgresql://...)
-3. Paste into `.env` as `DATABASE_URL=postgresql://...?sslmode=require`
-4. Run `npx prisma db push` to create tables
-5. Run `npm run db:seed` to populate with placeholder content
-6. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before seeding
+1. Push to GitHub
+2. Create Neon database → push schema → seed
+3. Set up Cloudinary
+4. Deploy to Vercel with all env vars
+5. Connect custom domain
+6. Change admin credentials
 
-## Deployment (Vercel)
+---
 
-1. Push the repository to your Git host and import it in Vercel.
-2. Set every environment variable from the table above in the Vercel project
-   settings (use the production PostgreSQL and Cloudinary credentials, and
-   replace the placeholder admin credentials before seeding).
-3. Deploy — `vercel.json` pins the framework (`nextjs`) and the Mumbai region
-   (`bom1`).
-4. Run `npx prisma migrate deploy` and `npm run db:seed` against the production
-   database once, with production admin credentials in the environment.
+## Admin Panel
 
-## Admin
+`/admin` — content management for the entire site. Requires sign-in.
 
-`/admin` hosts the content management panel. Unauthenticated visits are
-redirected to `/admin/login` by the middleware, and the admin layout enforces
-the session again before rendering any CRUD page. The panel manages site
-settings (every text in English and Marathi), works, testimonials, journey
-milestones, gallery items and contact submissions (read/unread toggle and
-delete). All editable content is available in both English and Marathi.
+- **Site Settings** — every text string in English and Marathi
+- **Works** — key ward works shown on the home page
+- **Journey** — timeline milestones
+- **Gallery** — photos and videos (URL or upload up to 10MB via Cloudinary)
+- **Press Releases** — announcements shown on home + press page
+- **Testimonials** — resident quotes
+- **Submissions** — contact form messages (read/unread/delete)
 
-Sign in with the seeded `ADMIN_EMAIL` / `ADMIN_PASSWORD` credentials. The
-seed defaults are placeholders (`admin@example.com` / `ChangeMe#2025`) —
-always replace them before deploying.
-
-### Uploads
-
-Media uploads go through `POST /api/admin/upload`, which requires an admin
-session, rejects any file over 10MB (HTTP 413) and returns
-`501 {"error":"Cloudinary credentials not configured"}` when the
-`CLOUDINARY_*` variables are absent, so the admin panel keeps working without
-uploads. Every gallery/work/journey form also accepts a pasted URL.
-
+Default credentials (change before going live): `admin@example.com` / `ChangeMe#2025`

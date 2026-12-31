@@ -42,7 +42,7 @@ export default function AdminLoginPage() {
     <section className="bjp-bg flex flex-1 items-center justify-center px-4 py-16">
       {/* BJP 70/30 bar at top */}
       <div className="w-full max-w-md">
-        <div className="mb-6 overflow-hidden rounded-2xl">
+        <div className="mb-6 overflow-hidden rounded-lg">
           <div className="flex h-1.5 w-full">
             <span className="h-full bg-saffron" style={{ width: "70%" }} />
             <span className="h-full bg-bjpgreen" style={{ width: "30%" }} />
@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
 
         <form
           onSubmit={onSubmit}
-          className="glass-card w-full space-y-5 rounded-2xl"
+          className="glass-card w-full space-y-5"
         >
           {/* Logo area */}
           <div className="text-center">
