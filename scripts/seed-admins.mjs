@@ -1,24 +1,51 @@
+// Seeds the admin users into the database with bcrypt password hashes.
+//
+// Passwords are NEVER hardcoded: each user's password comes from the
+// ADMIN_PASSWORD_<USERNAME> environment variable; when absent a strong random
+// one is generated, seeded, and printed once to this console. Copy those
+// values out of the terminal — they are not stored anywhere else.
+//
+// Usage: node --env-file=.env scripts/seed-admins.mjs
+
+import { randomBytes } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
 import { hashSync } from "bcryptjs";
 
 const db = new PrismaClient();
 
-const users = [
-  { username: "sushant", password: "Sushant@2025",    role: "ADMIN" },
-  { username: "om",      password: "Om@Ward13",        role: "ADMIN" },
-  { username: "tanmay1", password: "Tanmay1#BJP",      role: "ADMIN" },
-  { username: "tanmay2", password: "Tanmay2#BJP",      role: "ADMIN" },
-  { username: "shobha",  password: "Shobha@Pardeshi1", role: "ADMIN" },
+const admins = [
+  { username: "sushant", role: "ADMIN" },
+  { username: "om", role: "SUPER" },
+  { username: "tanmay1", role: "ADMIN" },
+  { username: "tanmay2", role: "ADMIN" },
+  { username: "shobha", role: "SUPER" },
 ];
 
-for (const u of users) {
+function passwordFor(username) {
+  const fromEnv = process.env[`ADMIN_PASSWORD_${username.toUpperCase()}`];
+  return { value: fromEnv ?? randomBytes(9).toString("base64url"), fromEnv: Boolean(fromEnv) };
+}
+
+for (const admin of admins) {
+  const { value, fromEnv } = passwordFor(admin.username);
   await db.user.upsert({
-    where: { username: u.username },
-    update: { passwordHash: hashSync(u.password, 10), role: u.role },
-    create: { username: u.username, passwordHash: hashSync(u.password, 10), role: u.role },
+    where: { username: admin.username },
+    update: { passwordHash: hashSync(value, 10), role: admin.role },
+    create: { username: admin.username, passwordHash: hashSync(value, 10), role: admin.role },
   });
-  console.log("✅ seeded:", u.username);
+  console.log(`seeded: ${admin.username} (${admin.role}) password: ${value}${fromEnv ? " (from env)" : " (generated — save it now)"}`);
+}
+
+// Remove any leftover account created before credentials moved to the
+// database, so no default-password user can ever sign in.
+const keep = new Set(admins.map((a) => a.username));
+const stale = await db.user.findMany({ select: { username: true } });
+for (const user of stale) {
+  if (!keep.has(user.username)) {
+    await db.user.delete({ where: { username: user.username } });
+    console.log(`removed stale admin user: ${user.username}`);
+  }
 }
 
 await db.$disconnect();
-console.log("\n✅ All 5 admin users ready in Neon.");
+console.log("\nAll admin users seeded with hashed passwords.");

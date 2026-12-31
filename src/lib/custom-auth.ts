@@ -1,6 +1,7 @@
 /**
  * Custom JWT-based admin authentication.
- * Completely replaces NextAuth Credentials provider.
+ * Credentials are validated against the User table (bcrypt password hashes)
+ * by the login route handler — this module stays edge-safe (jose only).
  *
  * Cookie: admin_session (httpOnly, secure, sameSite=lax, 8h expiry)
  * JWT signed with ADMIN_JWT_SECRET using HS256 via jose.
@@ -18,19 +19,13 @@ export interface AdminUser {
   role: "ADMIN" | "SUPER";
 }
 
-// ── Static admin list (no DB needed) ────────────────────────────────────────
-// username → { password, role }
-export const STATIC_ADMINS: Record<string, { password: string; role: "ADMIN" | "SUPER" }> = {
-  sushant:  { password: "Sushant@2025",     role: "ADMIN" },
-  om:       { password: "Om@Ward13",         role: "SUPER" },
-  tanmay1:  { password: "Tanmay1#BJP",       role: "ADMIN" },
-  tanmay2:  { password: "Tanmay2#BJP",       role: "ADMIN" },
-  shobha:   { password: "Shobha@Pardeshi1",  role: "SUPER" },
-};
-
 // ── JWT helpers ──────────────────────────────────────────────────────────────
 function getSecret(): Uint8Array {
-  const raw = process.env.ADMIN_JWT_SECRET ?? "fallback-dev-secret-change-in-prod";
+  const raw = process.env.ADMIN_JWT_SECRET;
+  if (!raw) {
+    // Fail closed: never sign or accept tokens with a known fallback secret.
+    throw new Error("ADMIN_JWT_SECRET is not configured — admin auth is disabled.");
+  }
   return new TextEncoder().encode(raw);
 }
 
@@ -55,18 +50,6 @@ export async function verifyAdminToken(token: string): Promise<AdminUser | null>
   } catch {
     return null;
   }
-}
-
-// ── Credential validation ────────────────────────────────────────────────────
-export function validateCredentials(
-  username: string,
-  password: string,
-): AdminUser | null {
-  const normalised = username.trim().toLowerCase();
-  const admin = STATIC_ADMINS[normalised];
-  if (!admin) return null;
-  if (admin.password !== password.trim()) return null;
-  return { username: normalised, role: admin.role };
 }
 
 // ── Server-side session helpers (use in server components / route handlers) ──

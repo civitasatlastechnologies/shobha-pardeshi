@@ -4,14 +4,6 @@ import { useState, useRef } from "react";
 import { useRouter, useParams } from "next/navigation";
 import FloatingBackground from "@/components/FloatingBackground";
 
-const USERS_HINT = [
-  { label: "Sushant", user: "sushant" },
-  { label: "Om", user: "om" },
-  { label: "Tanmay 1", user: "tanmay1" },
-  { label: "Tanmay 2", user: "tanmay2" },
-  { label: "Shobha", user: "shobha" },
-];
-
 export default function AdminLoginPage() {
   const router = useRouter();
   const params = useParams();
@@ -143,23 +135,6 @@ export default function AdminLoginPage() {
                 />
               </div>
 
-              {/* Quick user buttons */}
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {USERS_HINT.map(({ label, user }) => (
-                  <button
-                    key={user}
-                    type="button"
-                    onClick={() => { setUsername(user); passRef.current?.focus(); }}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-all ${
-                      username === user
-                        ? "border-saffron bg-saffron text-white shadow-sm"
-                        : "border-saffron/30 bg-saffron/10 text-saffron hover:border-saffron/60 hover:bg-saffron/20"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
             </div>
 
             {/* Password */}

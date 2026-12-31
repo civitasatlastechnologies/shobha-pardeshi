@@ -87,4 +87,7 @@ See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for the complete 6-step guide covering:
 - **Testimonials** — resident quotes
 - **Submissions** — contact form messages (read/unread/delete)
 
-Default credentials (change before going live): `admin@example.com` / `ChangeMe#2025`
+Admin accounts live in the database (bcrypt-hashed passwords) and are seeded with
+`node --env-file=.env scripts/seed-admins.mjs`. Never commit admin passwords: set them
+via `ADMIN_PASSWORD_<USERNAME>` env vars or copy the generated values from the script's
+console output.

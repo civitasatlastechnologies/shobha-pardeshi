@@ -24,8 +24,14 @@ if (!process.env.DATABASE_URL) {
 const prisma = new PrismaClient();
 
 async function main() {
-  const username = (process.env.ADMIN_USERNAME ?? "admin").toLowerCase();
-  const password = process.env.ADMIN_PASSWORD ?? "ChangeMe#2025";
+  const username = process.env.ADMIN_USERNAME?.toLowerCase();
+  const password = process.env.ADMIN_PASSWORD;
+  if (!username || !password) {
+    console.error(
+      "ADMIN_USERNAME and ADMIN_PASSWORD must be set (no defaults) to seed the admin login user. See scripts/seed-admins.mjs for the named admin accounts.",
+    );
+    process.exit(1);
+  }
 
   await prisma.user.upsert({
     where: { username },
