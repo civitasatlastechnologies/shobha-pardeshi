@@ -96,7 +96,7 @@ export default async function AdminDashboardLayout({
       </div>
 
       {/* AI Assistant floating */}
-      <AiAssistant />
+      <AiAssistant locale={locale} />
     </div>
   );
 }

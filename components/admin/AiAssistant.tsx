@@ -10,16 +10,49 @@ interface Message {
 
 interface AiAssistantProps {
   defaultOpen?: boolean;
+  locale?: string;
 }
 
-export default function AiAssistant({ defaultOpen = false }: AiAssistantProps) {
+const COPY = {
+  en: {
+    greeting:
+      "Namaste! I am Civi AI — the assistant for TDMC Corporator Shobha Sunil Pardeshi, Ward 13, Talegaon Dabhade.\n\nI can help you:\n• Write press releases, speeches and letters\n• Create content in both English and Marathi\n• Caption photos for the works gallery\n• Answer questions about managing this website\n\nHow can I help you today?",
+    headerTitle: "Civi AI Assistant",
+    headerSubtitle: "TDMC Corporator's AI helper · Admin only",
+    toggleLabel: "Civi AI",
+    closeLabel: "Close AI",
+    placeholder: "Ask Civi AI in English or Marathi… (Enter to send, Shift+Enter for newline)",
+    thinking: "Civi AI is thinking…",
+    prompts: [
+      "Write a press release summary about road repair work",
+      "Translate 'Ward 13 cleanliness drive' to Marathi",
+      "Write a short caption for a community event photo",
+      "Generate content about women welfare committee work",
+    ],
+  },
+  mr: {
+    greeting:
+      "नमस्ते! मी सिव्ही आय आहे — तालुका परिषद पार्षद शोभा सुनील परदेशी यांचा (प्रभाग १३, तळेगाव दाभाडे) समर्पित साहाय्यक.\n\nमी तुम्हाला मदत करू शकतो:\n• प्रेस रिलीज, भाषणे व पत्रे लिहिणे\n• इंग्रजी आणि मराठीत संकेतस्थळाचा मजकूर तयार करणे\n• कार्य गॅलरीसाठी फोटो कॅप्शन लिहिणे\n• संकेतस्थळ व्यवस्थापनाविषयी प्रश्नांची उत्तरे देणे\n\nआज तुम्हाला कशी मदत हवी आहे?",
+    headerTitle: "सिव्ही आय साहाय्यक",
+    headerSubtitle: "पार्षदांचा एआय साहाय्यक · केवळ प्रशासक",
+    toggleLabel: "सिव्ही आय",
+    closeLabel: "एआय बंद करा",
+    placeholder: "सिव्ही आय ला मराठीत किंवा इंग्रजीत विचारा… (Enter पाठवा, Shift+Enter नवीन ओळ)",
+    thinking: "सिव्ही आय विचार करत आहे…",
+    prompts: [
+      "प्रभाग १३ मधील रस्ते दुरुस्तीवर प्रेस रिलीज लिहा",
+      "'Ward 13 cleanliness drive' चे मराठी भाषांतर करा",
+      "सामुदायिक कार्यक्रमाच्या फोटोसाठी कॅप्शन लिहा",
+      "महिला कल्याण समितीच्या कार्यावर मजकूर तयार करा",
+    ],
+  },
+};
+
+export default function AiAssistant({ defaultOpen = false, locale = "en" }: AiAssistantProps) {
+  const copy = locale === "mr" ? COPY.mr : COPY.en;
   const [open, setOpen] = useState(defaultOpen);
   const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      content:
-        "नमस्ते! I'm your Civi AI assistant for this admin panel. I can help you:\n• Write press release descriptions & summaries\n• Generate content in English & Marathi\n• Caption images\n• Answer questions about the website\n\nWhat would you like help with?",
-    },
+    { role: "assistant", content: copy.greeting },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -85,12 +118,7 @@ export default function AiAssistant({ defaultOpen = false }: AiAssistantProps) {
     }
   }
 
-  const quickPrompts = [
-    "Write a press release summary about road repair work",
-    "Translate 'Ward 13 cleanliness drive' to Marathi",
-    "Write a short caption for a community event photo",
-    "Generate content about women welfare committee work",
-  ];
+  const quickPrompts = copy.prompts;
 
   return (
     <>
@@ -108,14 +136,14 @@ export default function AiAssistant({ defaultOpen = false }: AiAssistantProps) {
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
               <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
             </svg>
-            <span className="text-sm">Close AI</span>
+            <span className="text-sm">{copy.closeLabel}</span>
           </>
         ) : (
           <>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
               <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
             </svg>
-            <span className="text-sm">Civi AI</span>
+            <span className="text-sm">{copy.toggleLabel}</span>
           </>
         )}
       </button>
@@ -129,8 +157,8 @@ export default function AiAssistant({ defaultOpen = false }: AiAssistantProps) {
               AI
             </div>
             <div>
-              <p className="text-sm font-semibold text-[var(--text-primary)]">Civi AI Assistant</p>
-              <p className="text-xs text-[var(--text-secondary)]">Powered by Civi AI · Admin Only</p>
+              <p className="text-sm font-semibold text-[var(--text-primary)]">{copy.headerTitle}</p>
+              <p className="text-xs text-[var(--text-secondary)]">{copy.headerSubtitle}</p>
             </div>
           </div>
 
@@ -187,7 +215,7 @@ export default function AiAssistant({ defaultOpen = false }: AiAssistantProps) {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={onKeyDown}
-                placeholder="Ask AI… (Enter to send, Shift+Enter for newline)"
+                placeholder={copy.placeholder}
                 rows={2}
                 className="flex-1 resize-none rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-xs text-[var(--text-primary)] placeholder-[var(--text-secondary)] focus:border-saffron/50 focus:outline-none focus:ring-1 focus:ring-saffron/30"
               />

@@ -87,11 +87,11 @@ export default async function HomePage({
           HERO CAROUSEL — full-width, first thing below header
           ══════════════════════════════════════════ */}
       {featuredItems.length > 0 && (
-        <section className="bjp-bg relative overflow-hidden pt-20 pb-0">
+        <section className="bjp-bg relative overflow-hidden pt-24 pb-2">
           <FloatingBackground />
           <div className="relative z-10 mx-auto w-full max-w-7xl px-2 sm:px-4">
-            <div className="mb-3 text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-saffron">
+            <div className="mb-2 text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-saffron/80">
                 {locale === "mr" ? "निवडक फोटो व व्हिडिओ" : "Featured Gallery"}
               </p>
             </div>

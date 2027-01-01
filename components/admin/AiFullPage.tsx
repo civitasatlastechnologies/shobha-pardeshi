@@ -26,8 +26,8 @@ export default function AiFullPage({ locale }: { locale: string }) {
     {
       role: "assistant",
       content: isMr
-        ? "नमस्ते! मी Civi AI आहे — TDMC पार्षद शोभा सुनील परदेशी यांच्यासाठी तुमचा AI सहाय्यक.\n\n✅ मी काय करू शकतो:\n• प्रेस रिलीज, भाषणे, पत्रे लिहिणे\n• इंग्रजी ↔ मराठी अनुवाद\n• फोटो कॅप्शन व सोशल मीडिया पोस्ट\n• कागदपत्रे अपलोड करून त्यांचे विश्लेषण\n• TDMC / पार्षद कार्य संबंधित प्रश्न\n\nआपल्याला काय मदत हवी आहे?"
-        : "Namaste! I'm Civi AI — your AI assistant for TDMC Corporator Shobha Sunil Pardeshi.\n\n✅ What I can do:\n• Write press releases, speeches, letters\n• Translate English ↔ Marathi\n• Generate photo captions & social media posts\n• Analyse uploaded documents\n• Answer questions about TDMC / corporator work\n\nWhat would you like help with?",
+        ? "नमस्ते! मी सिव्ही आय आहे — तालुका परिषद पार्षद शोभा सुनील परदेशी यांचा (प्रभाग १३, तळेगाव दाभाडे) समर्पित एआय साहाय्यक.\n\n✅ मी काय करू शकतो:\n• प्रेस रिलीज, भाषणे आणि पत्रे लिहिणे\n• इंग्रजी ↔ मराठी अनुवाद\n• फोटो कॅप्शन आणि सोशल मीडिया मजकूर तयार करणे\n• अपलोड केलेल्या कागदपत्रांचे विश्लेषण करणे\n• परिषद व पार्षद कार्याविषयी प्रश्नांची उत्तरे देणे\n\nआपल्याला काय मदत हवी आहे?"
+        : "Namaste! I am Civi AI — the dedicated AI assistant for TDMC Corporator Shobha Sunil Pardeshi, Ward 13, Talegaon Dabhade.\n\n✅ What I can do:\n• Write press releases, speeches and letters\n• Translate English ↔ Marathi\n• Generate photo captions and social media posts\n• Analyse uploaded documents\n• Answer questions about TDMC and corporator work\n\nHow can I help you today?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -150,7 +150,7 @@ export default function AiFullPage({ locale }: { locale: string }) {
           AI
         </div>
         <div>
-          <h1 className="text-lg font-bold text-[var(--text-primary)]">Civi AI Assistant</h1>
+          <h1 className="text-lg font-bold text-[var(--text-primary)]">Civi AI — TDMC Corporator Assistant</h1>
           <p className="text-xs text-[var(--text-secondary)]">
             {isMr
               ? "TDMC पार्षद शोभा सुनील परदेशी यांच्यासाठी — प्रेस रिलीज, भाषणे, अनुवाद, कागदपत्र विश्लेषण"
@@ -204,7 +204,7 @@ export default function AiFullPage({ locale }: { locale: string }) {
                   <span className="h-2 w-2 rounded-full bg-saffron animate-bounce" style={{ animationDelay: "0ms" }} />
                   <span className="h-2 w-2 rounded-full bg-saffron animate-bounce" style={{ animationDelay: "150ms" }} />
                   <span className="h-2 w-2 rounded-full bg-saffron animate-bounce" style={{ animationDelay: "300ms" }} />
-                  <span className="ml-2 text-xs text-[var(--text-secondary)]">Civi AI is thinking…</span>
+                  <span className="ml-2 text-xs text-[var(--text-secondary)]">{isMr ? "सिव्ही आय विचार करत आहे…" : "Civi AI is thinking…"}</span>
                 </div>
               </div>
             </div>

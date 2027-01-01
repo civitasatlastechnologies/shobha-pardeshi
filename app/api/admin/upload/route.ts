@@ -26,7 +26,7 @@ export async function POST(request: Request) {
 
   if (!cloudName || !apiKey || !apiSecret) {
     return NextResponse.json(
-      { error: "Cloudinary credentials not configured" },
+      { error: "Media uploads are not configured on this server. Please contact the administrator." },
       { status: 501 },
     );
   }

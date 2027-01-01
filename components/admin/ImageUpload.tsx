@@ -79,7 +79,7 @@ export default function ImageUpload({
       setSuccess(true);
       onAiCaption?.(data.url);
     } catch {
-      setError("Upload failed — check Cloudinary credentials in .env");
+      setError("Upload failed — please check your connection and try again.");
     } finally {
       setBusy(false);
     }
@@ -140,7 +140,7 @@ export default function ImageUpload({
             </button>
             {success && (
               <div className="absolute bottom-2 left-2 rounded-full bg-bjpgreen/90 px-2 py-0.5 text-xs text-white">
-                ✅ Uploaded to Cloudinary
+                ✅ Uploaded
               </div>
             )}
           </div>
@@ -188,7 +188,7 @@ export default function ImageUpload({
                 </svg>
                 Uploading…
               </span>
-            ) : "☁️ Upload to Cloudinary"}
+            ) : "⬆️ Upload Media"}
           </Button>
         )}
         {!file && (
@@ -219,7 +219,7 @@ export default function ImageUpload({
         name={name}
         value={url}
         onChange={(e) => { setUrl(e.target.value); if (e.target.value) setPreview(e.target.value); }}
-        placeholder="https://res.cloudinary.com/… or any image URL"
+        placeholder="Paste any image or video URL"
         className="font-mono text-xs"
       />
 

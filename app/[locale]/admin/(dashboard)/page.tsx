@@ -2,7 +2,6 @@ import { connection } from "next/server";
 import { setRequestLocale } from "next-intl/server";
 import { getGalleryWorks, getMilestones, getPressReleases, getTestimonials, getWorks } from "@/src/lib/content";
 import { getDb } from "@/src/lib/db";
-import AiAssistant from "@/components/admin/AiAssistant";
 
 export const dynamic = "force-dynamic";
 
@@ -128,60 +127,31 @@ export default async function AdminDashboardPage({
         <div className="flex items-center gap-3 mb-4">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-saffron text-white text-sm font-bold">AI</div>
           <div>
-            <h2 className="text-base font-semibold text-[var(--text-primary)]">Grok AI Assistant</h2>
-            <p className="text-xs text-[var(--text-secondary)]">Powered by xAI · Available on every page via the floating button</p>
+            <h2 className="text-base font-semibold text-[var(--text-primary)]">Civi AI — TDMC Corporator Assistant</h2>
+            <p className="text-xs text-[var(--text-secondary)]">
+              तालुका परिषद पार्षद शोभा सुनील परदेशी यांच्या कार्यासाठी समर्पित साहाय्यक · Available on every page via the floating button
+            </p>
           </div>
         </div>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: "✍️", title: "Write Descriptions", desc: "Auto-generate English & Marathi descriptions from titles" },
-            { icon: "📸", title: "Image Captions", desc: "Generate captions for uploaded photos and gallery items" },
-            { icon: "📰", title: "Press Summaries", desc: "Draft press release summaries with one click" },
-            { icon: "💬", title: "Admin Chat", desc: "Ask anything about managing the site or generating content" },
-          ].map(({ icon, title, desc }) => (
-            <div key={title} className="rounded-xl border border-white/10 bg-white/5 p-3">
+            { icon: "✍️", titleEn: "Write Descriptions", titleMr: "वर्णन लिहा", descEn: "Auto-generate English & Marathi descriptions from titles", descMr: "शीर्षकावरून इंग्रजी व मराठी वर्णन तयार करा" },
+            { icon: "📸", titleEn: "Image Captions", titleMr: "फोटो कॅप्शन", descEn: "Generate captions for uploaded photos and gallery items", descMr: "अपलोड केलेल्या फोटो व गॅलरीसाठी कॅप्शन तयार करा" },
+            { icon: "📰", titleEn: "Press Summaries", titleMr: "प्रेस सारांश", descEn: "Draft press release summaries with one click", descMr: "एका क्लिकवर प्रेस रिलीजचा सारांश तयार करा" },
+            { icon: "💬", titleEn: "Admin Chat", titleMr: "संवाद", descEn: "Ask anything about managing the site or generating content", descMr: "संकेतस्थळ व्यवस्थापन किंवा मजकूर तयारीबद्दल विचारा" },
+          ].map(({ icon, titleEn, titleMr, descEn, descMr }) => (
+            <div key={titleEn} className="rounded-xl border border-white/10 bg-white/5 p-3">
               <p className="text-lg mb-1">{icon}</p>
-              <p className="text-xs font-semibold text-[var(--text-primary)]">{title}</p>
-              <p className="mt-0.5 text-xs text-[var(--text-secondary)] leading-relaxed">{desc}</p>
+              <p className="text-xs font-semibold text-[var(--text-primary)]">{titleEn}</p>
+              <p className="text-[11px] font-semibold text-saffron/90">{titleMr}</p>
+              <p className="mt-0.5 text-xs text-[var(--text-secondary)] leading-relaxed">{descEn}</p>
+              <p className="mt-0.5 text-[11px] text-[var(--text-secondary)] leading-relaxed">{descMr}</p>
             </div>
           ))}
         </div>
         <p className="mt-3 text-xs text-[var(--text-secondary)]">
-          👉 Click the <span className="text-saffron font-semibold">🤍 AI Assistant</span> button (bottom-right) to start chatting.
-          Use the <span className="text-saffron font-semibold">✨ AI Generate</span> buttons inside each content form.
+          👉 Click the <span className="text-saffron font-semibold">Civi AI</span> button (bottom-right) to start chatting in English or Marathi.
+          Use the <span className="text-saffron font-semibold">✨ Civi AI Generate</span> buttons inside each content form.
         </p>
       </div>
 
-      {/* Cloudinary status */}
-      <div className="glass-card border border-white/10">
-        <h2 className="text-sm font-semibold text-[var(--text-primary)] mb-3">☁️ Cloudinary Media Upload</h2>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-            <p className="text-xs font-semibold text-[var(--text-primary)] mb-1">Setup Required</p>
-            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              Add your Cloudinary credentials to <code className="font-mono bg-white/10 px-1 rounded text-saffron">.env</code> to enable direct image/video uploads:
-            </p>
-            <code className="mt-2 block rounded-lg bg-black/20 p-2 text-xs text-bjpgreen leading-relaxed">
-              CLOUDINARY_CLOUD_NAME=…<br/>
-              CLOUDINARY_API_KEY=…<br/>
-              CLOUDINARY_API_SECRET=…
-            </code>
-          </div>
-          <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-            <p className="text-xs font-semibold text-[var(--text-primary)] mb-1">Free Tier Limits</p>
-            <ul className="text-xs text-[var(--text-secondary)] space-y-1 leading-relaxed">
-              <li>✅ 25 GB storage — permanent free</li>
-              <li>✅ 25 GB bandwidth/month</li>
-              <li>✅ Global CDN delivery</li>
-              <li>✅ No credit card needed</li>
-              <li>✅ Images + Videos supported</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      {/* AI Assistant floating widget */}
-      <AiAssistant />
-    </div>
-  );
-}
