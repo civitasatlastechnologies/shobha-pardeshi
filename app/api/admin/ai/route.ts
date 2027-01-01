@@ -9,8 +9,8 @@ export const maxDuration = 30;
 //   mode: "describe"    — generate description from title + optional imageUrl
 //   mode: "suggest"     — suggest press release summary from title
 
-const GROK_API_URL = "https://api.x.ai/v1/chat/completions";
-const GROK_MODEL = "grok-3-mini";
+const GROK_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+const GROK_MODEL = "openai/gpt-oss-120b";
 
 const SYSTEM_PROMPT = `You are a helpful AI assistant for the admin panel of Shobha Sunil Pardeshi's official website. 
 She is a BJP Corporator of Ward 13, Talegaon Dabhade, Maharashtra, India. 
