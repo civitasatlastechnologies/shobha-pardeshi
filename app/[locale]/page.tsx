@@ -84,25 +84,12 @@ export default async function HomePage({
     <>
 
       {/* ══════════════════════════════════════════
-          HERO — featured media carousel sits directly
-          below the header, inside the hero section
+          HERO CAROUSEL — full-width, first thing below header
           ══════════════════════════════════════════ */}
-      <section
-        className={`bjp-bg relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 min-h-[90vh] ${
-          featuredItems.length > 0 ? "pt-28 pb-16" : "py-20"
-        }`}
-      >
-        <FloatingBackground />
-
-        {/* Deep glow behind card */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
-          style={{ background: "rgba(255,107,0,0.06)" }}
-        />
-
-        {featuredItems.length > 0 && (
-          <div className="relative z-10 mx-auto mb-10 w-full max-w-6xl">
+      {featuredItems.length > 0 && (
+        <section className="bjp-bg relative overflow-hidden pt-20 pb-0">
+          <FloatingBackground />
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-2 sm:px-4">
             <div className="mb-3 text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-saffron">
                 {locale === "mr" ? "निवडक फोटो व व्हिडिओ" : "Featured Gallery"}
@@ -110,8 +97,16 @@ export default async function HomePage({
             </div>
             <FeaturedCarousel items={featuredItems} locale={locale} />
           </div>
-        )}
+        </section>
+      )}
 
+      {/* ══════════════════════════════════════════
+          HERO — profile card
+          ══════════════════════════════════════════ */}
+      <section
+        className="bjp-bg relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-16"
+      >
+        <FloatingBackground />
         <AnimatedSection className="relative z-10 w-full max-w-4xl">
           <GlassCard className="text-center">
             {/* Animated glow behind photo */}

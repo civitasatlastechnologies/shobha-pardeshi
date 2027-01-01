@@ -11,8 +11,8 @@
   --background: #0a0f2e;
 }
 
-/* ── Royal Dark Theme ── */
-html, .light, .dark {
+/* ── Royal Dark Theme (default / dark mode) ── */
+html, html.dark {
   --bg-primary: #0a0f2e;
   --bg-secondary: #0d1340;
   --text-primary: #f0e6d3;
@@ -20,6 +20,38 @@ html, .light, .dark {
   --glass-bg: rgba(255,255,255,0.05);
   --glass-border: rgba(255,107,0,0.25);
   --glass-shadow: rgba(0,0,0,0.5);
+}
+
+/* ── Light Mode ── */
+html.light {
+  --bg-primary: #fffaf4;
+  --bg-secondary: #fff3e0;
+  --text-primary: #1a0a00;
+  --text-secondary: #5a3a1a;
+  --glass-bg: rgba(255,255,255,0.75);
+  --glass-border: rgba(255,107,0,0.30);
+  --glass-shadow: rgba(0,0,0,0.12);
+  --background: #fffaf4;
+}
+
+html.light body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+html.light .bjp-bg {
+  background-color: #fff6ec;
+}
+
+html.light .glass-nav {
+  background: rgba(255,250,244,0.92);
+  border-color: rgba(255,107,0,0.22);
+}
+
+html.light .glass-card {
+  background: rgba(255,255,255,0.80);
+  border-color: rgba(255,107,0,0.22);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
 }
 
 body {

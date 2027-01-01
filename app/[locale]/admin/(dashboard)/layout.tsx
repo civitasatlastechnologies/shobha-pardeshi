@@ -8,14 +8,15 @@ import AiAssistant from "@/components/admin/AiAssistant";
 export const dynamic = "force-dynamic";
 
 const NAV = [
-  { href: "/admin",             label: "🏠 Dashboard" },
-  { href: "/admin/press",       label: "📰 Press Releases" },
-  { href: "/admin/works",       label: "🏗️ Key Works" },
-  { href: "/admin/gallery",     label: "🖼️ Works Gallery" },
-  { href: "/admin/journey",     label: "🛤️ Journey" },
-  { href: "/admin/testimonials",label: "💬 Testimonials" },
-  { href: "/admin/submissions", label: "📩 Messages" },
-  { href: "/admin/settings",    label: "⚙️ Settings" },
+  { href: "/admin",              label: "🏠 Dashboard" },
+  { href: "/admin/ai",           label: "🤖 Civi AI" },
+  { href: "/admin/press",        label: "📰 Press Releases" },
+  { href: "/admin/works",        label: "🏗️ Key Works" },
+  { href: "/admin/gallery",      label: "🖼️ Works Gallery" },
+  { href: "/admin/journey",      label: "🛤️ Journey" },
+  { href: "/admin/testimonials", label: "💬 Testimonials" },
+  { href: "/admin/submissions",  label: "📩 Messages" },
+  { href: "/admin/settings",     label: "⚙️ Settings" },
 ];
 
 export default async function AdminDashboardLayout({
