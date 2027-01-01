@@ -34,6 +34,16 @@ function formatDate(date: Date | string | null, locale: Locale): string | null {
   });
 }
 
+// Rewrite a Cloudinary URL to use auto format + quality for best performance.
+function optimizeCloudinaryUrl(url: string): string {
+  if (!url || !url.includes("res.cloudinary.com")) return url;
+  // Insert f_auto,q_auto into the upload path if not already there
+  return url.replace(
+    /\/upload\/((?!f_auto|q_auto)[^/]+\/)?/,
+    "/upload/f_auto,q_auto/$1",
+  );
+}
+
 export default async function GalleryPage({
   params,
 }: {
@@ -94,7 +104,7 @@ export default async function GalleryPage({
             .map((item) => ({
               id: item.id,
               type: item.type,
-              url: item.url,
+              url: item.type === "PHOTO" ? optimizeCloudinaryUrl(item.url) : item.url,
               captionEn: item.captionEn,
               captionMr: item.captionMr,
             }));
@@ -159,6 +169,7 @@ export default async function GalleryPage({
                     media={media}
                     locale={locale}
                     swipeHint={tWorks("swipeHint")}
+                    priority={index === 0}
                   />
                 )}
               </AnimatedSection>

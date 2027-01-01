@@ -19,6 +19,7 @@ type Props = {
   media: WorkMediaItem[];
   locale: string;
   swipeHint?: string;
+  priority?: boolean;
 };
 
 function caption(item: WorkMediaItem, locale: string): string {
@@ -27,7 +28,7 @@ function caption(item: WorkMediaItem, locale: string): string {
     : (item.captionEn ?? item.captionMr ?? "");
 }
 
-export default function WorkMediaStrip({ media, locale, swipeHint }: Props) {
+export default function WorkMediaStrip({ media, locale, swipeHint, priority = false }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const [active, setActive] = useState(0);
@@ -112,7 +113,9 @@ export default function WorkMediaStrip({ media, locale, swipeHint }: Props) {
                     alt={caption(item, locale)}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 640px) 92vw, 860px"
+                    sizes="(max-width: 768px) 95vw, 860px"
+                    priority={priority && idx === 0}
+                    quality={85}
                   />
                 )}
               </div>

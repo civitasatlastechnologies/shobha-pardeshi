@@ -90,6 +90,7 @@ export default function WorkMediaManager({ media, labels }: Props) {
   function uploadWithProgress(item: PendingFile): Promise<string> {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
+      xhr.withCredentials = true; // send session cookie so /api/admin/upload doesn't 401
       xhr.open("POST", "/api/admin/upload");
       xhr.upload.addEventListener("progress", (event) => {
         if (event.lengthComputable) {

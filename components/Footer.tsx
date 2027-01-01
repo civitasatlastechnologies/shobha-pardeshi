@@ -127,6 +127,17 @@ export default async function Footer() {
             {t("about")}
           </p>
           <p className="mt-3 text-xs text-white/70">{t("affiliation")}</p>
+
+          {/* Roles */}
+          <ul className="mt-3 space-y-1.5">
+            {(t.raw("roles") as string[]).map((role: string, i: number) => (
+              <li key={i} className="flex items-start gap-1.5 text-xs text-white/70">
+                <span className="mt-0.5 text-gold shrink-0">▸</span>
+                {role}
+              </li>
+            ))}
+          </ul>
+
           <p className="mt-3 text-xs text-white/70">
             {settingOrMessage(officeHours, t("officeHours"))}
           </p>
