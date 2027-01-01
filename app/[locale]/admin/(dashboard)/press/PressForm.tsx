@@ -31,6 +31,7 @@ interface PressFormProps {
   createAction?: (data: FormData) => Promise<void>;
   updateAction?: (data: FormData) => Promise<void>;
   accentColor?: "saffron" | "green";
+  onAiError?: (message: string) => void;
 }
 
 export default function PressForm({
@@ -40,6 +41,7 @@ export default function PressForm({
   createAction,
   updateAction,
   accentColor = "saffron",
+  onAiError,
 }: PressFormProps) {
   const [titleEn, setTitleEn] = useState(pr?.titleEn ?? "");
   const [titleMr, setTitleMr] = useState(pr?.titleMr ?? "");
@@ -50,6 +52,12 @@ export default function PressForm({
   const [imageUrl, setImageUrl] = useState(pr?.imageUrl ?? "");
   const [sourceUrl, setSourceUrl] = useState(pr?.sourceUrl ?? "");
   const [visible, setVisible] = useState(pr?.visible ?? true);
+  const [aiError, setAiError] = useState<string | null>(null);
+
+  function reportAiError(message: string) {
+    setAiError(message);
+    onAiError?.(message);
+  }
 
   const action = mode === "create" ? createAction : updateAction;
 
@@ -79,6 +87,13 @@ export default function PressForm({
       <input type="hidden" name="imageUrl" value={imageUrl} />
       <input type="hidden" name="visible" value={visible ? "on" : ""} />
 
+      {aiError && (
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-2 text-xs text-red-300">
+          <span>❌ {aiError}</span>
+          <button type="button" onClick={() => setAiError(null)} className="text-red-400 hover:text-red-300">✕</button>
+        </div>
+      )}
+
       {/* Titles */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
@@ -87,6 +102,7 @@ export default function PressForm({
             mode="suggest"
             title={titleEn || titleMr}
             onResult={applyAiResult}
+            onError={reportAiError}
             label="✨ AI: Auto Summary"
           />
         </div>
@@ -165,6 +181,7 @@ export default function PressForm({
             title={titleEn}
             imageUrl={imageUrl || undefined}
             onResult={(r) => { if (!summaryEn) setSummaryEn(r); }}
+            onError={reportAiError}
             label="✨ AI Caption"
           />
         </div>

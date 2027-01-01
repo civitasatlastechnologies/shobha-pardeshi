@@ -46,27 +46,32 @@ export default function AiAssistant({ defaultOpen = false }: AiAssistantProps) {
       const res = await fetch("/api/admin/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        // history for context only: drop the greeting (index 0) and the current
+        // user turn — the API appends the current message itself.
         body: JSON.stringify({
           mode: "chat",
           message: text,
-          messages: history
-            .slice(-8)
-            .filter((m) => m.role !== "assistant" || m !== messages[0])
-            .map((m) => ({ role: m.role, content: m.content })),
+          messages: history.slice(1, -1).map((m) => ({ role: m.role, content: m.content })),
         }),
       });
-      const data = (await res.json()) as { reply?: string; error?: string };
+      const data = (await res.json().catch(() => null)) as { reply?: string; error?: string } | null;
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content: data.reply ?? data.error ?? "Sorry, something went wrong.",
+          content:
+            data?.reply ??
+            data?.error ??
+            `Sorry, something went wrong (HTTP ${res.status}${res.status === 401 ? " — please log in again" : ""}).`,
         },
       ]);
     } catch {
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: "❌ Could not reach Civi AI. Please try again shortly." },
+        {
+          role: "assistant",
+          content: "❌ Could not reach Civi AI — network error. Is the server running? Please try again.",
+        },
       ]);
     } finally {
       setLoading(false);
