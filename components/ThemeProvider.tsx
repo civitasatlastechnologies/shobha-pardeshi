@@ -30,10 +30,12 @@ export default function ThemeProvider({
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    // Admin pages keep the fixed royal dark palette: strip any stored theme
-    // class so the navy palette always applies there.
+    // Admin pages keep the fixed royal dark palette: force the dark class so
+    // dark: variants and dark tokens always apply there, whatever the stored
+    // site theme is.
     if (isAdminPath(window.location.pathname)) {
       document.documentElement.classList.remove("dark", "light");
+      document.documentElement.classList.add("dark");
       return;
     }
     // Default is always light; only use stored value if user explicitly chose dark

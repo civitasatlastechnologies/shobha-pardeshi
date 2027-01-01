@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
@@ -34,6 +35,12 @@ export default async function LocaleLayout({
 }>) {
   const { locale } = await params;
 
+  // Admin requests carry x-admin-theme (set in middleware) so the whole admin
+  // area renders with the dark palette on the server — no light flash and no
+  // dependency on the stored visitor theme. Public pages keep the light
+  // default that the ThemeProvider upgrades from localStorage.
+  const isAdminTheme = (await headers()).get("x-admin-theme") === "dark";
+
   if (!routing.locales.includes(locale as never)) {
     notFound();
   }
@@ -42,7 +49,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} dir="ltr" suppressHydrationWarning className="light">
+    <html lang={locale} dir="ltr" suppressHydrationWarning className={isAdminTheme ? "dark" : "light"}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen`}
         style={{ backgroundColor: "#0a0f2e" }}

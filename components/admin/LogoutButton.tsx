@@ -18,7 +18,7 @@ export default function LogoutButton({ label }: { label: string }) {
     <button
       onClick={logout}
       disabled={loading}
-      className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 transition-all hover:border-red-300 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10 dark:hover:text-red-400 disabled:opacity-50"
+      className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition-all hover:border-red-400/40 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
     >
       {loading ? "Signing out…" : label}
     </button>

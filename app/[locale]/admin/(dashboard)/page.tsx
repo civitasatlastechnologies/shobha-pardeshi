@@ -77,7 +77,7 @@ export default async function AdminDashboardPage({
           </div>
 
           {!dbAvailable && (
-            <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-600 dark:text-amber-300">
+            <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-300">
               ⚠️ <strong>No database connected.</strong> Content is showing fallback data. Add <code className="font-mono bg-amber-500/10 px-1 rounded">DATABASE_URL</code> to <code className="font-mono bg-amber-500/10 px-1 rounded">.env</code> and run <code className="font-mono bg-amber-500/10 px-1 rounded">npx prisma db push</code> to enable saving.
             </div>
           )}

@@ -35,7 +35,7 @@ export default async function AdminPressPage({
           Add dates, images, source links, and bilingual content. Use ✨ AI Generate for summaries.
         </p>
         {!dbAvailable && (
-          <div className="mt-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-600 dark:text-amber-300">
+          <div className="mt-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-300">
             ⚠️ No database — changes won&apos;t save. Add DATABASE_URL to .env
           </div>
         )}
@@ -45,7 +45,7 @@ export default async function AdminPressPage({
           </div>
         )}
         {error && (
-          <div className="mt-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-red-500">
+          <div className="mt-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-red-300">
             ❌ Save failed — database error
           </div>
         )}

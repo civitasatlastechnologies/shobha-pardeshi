@@ -53,7 +53,7 @@ export default async function AdminDashboardLayout({
             {/* Brand */}
             <div className="rounded-xl bg-gradient-to-r from-saffron/15 to-bjpgreen/10 px-4 py-3 border border-saffron/20">
               <p className="text-xs font-black uppercase tracking-widest text-saffron">⚡ Admin Panel</p>
-              <p className="mt-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-400">
+              <p className="mt-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
                 Shobha Pardeshi · Ward 13
               </p>
             </div>
@@ -64,7 +64,7 @@ export default async function AdminDashboardLayout({
                 <Link
                   key={href}
                   href={href}
-                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 transition-all hover:bg-saffron/10 hover:text-saffron hover:translate-x-0.5"
+                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-all hover:bg-saffron/10 hover:text-saffron hover:translate-x-0.5"
                 >
                   {label}
                 </Link>
@@ -72,12 +72,12 @@ export default async function AdminDashboardLayout({
             </nav>
 
             {/* User card */}
-            <div className="border-t border-slate-200 dark:border-white/10 pt-4 space-y-3">
-              <div className="rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 px-3 py-3">
-                <p className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            <div className="border-t border-white/10 pt-4 space-y-3">
+              <div className="rounded-xl bg-white/5 border border-white/10 px-3 py-3">
+                <p className="text-[10px] uppercase tracking-widest text-[var(--text-secondary)]">
                   Signed in as
                 </p>
-                <p className="mt-1 text-sm font-bold text-slate-800 dark:text-slate-200 capitalize">
+                <p className="mt-1 text-sm font-bold text-[var(--text-primary)] capitalize">
                   {session.username}
                 </p>
                 <span className={`mt-1.5 inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${roleColor}`}>

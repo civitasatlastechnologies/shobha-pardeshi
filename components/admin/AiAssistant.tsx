@@ -127,7 +127,7 @@ export default function AiAssistant({ defaultOpen = false, locale = "en" }: AiAs
         type="button"
         onClick={() => setOpen((v) => !v)}
         className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full px-4 py-3 font-semibold text-white shadow-2xl transition-all ${
-          open ? "bg-gray-700 shadow-gray-900/50" : "bg-gradient-to-r from-saffron to-orange-500 shadow-saffron/40 hover:scale-105"
+          open ? "bg-navy/90 border border-white/20 shadow-black/50" : "bg-gradient-to-r from-saffron to-orange-500 shadow-saffron/40 hover:scale-105"
         }`}
         title="AI Assistant"
       >

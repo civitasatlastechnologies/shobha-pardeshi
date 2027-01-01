@@ -45,6 +45,9 @@ export async function middleware(request: NextRequest) {
 
   // ── Admin pages: guard with session check ─────────────────────────────────
   if (isAdminPage(pathname)) {
+    // Admin pages always render with the fixed dark palette: mark the request
+    // so the locale layout can set html class "dark" on the server (no flash).
+    request.headers.set("x-admin-theme", "dark");
     if (isLoginPage(pathname)) {
       // Already logged in? redirect to dashboard
       const session = await getSessionFromRequest(request);
