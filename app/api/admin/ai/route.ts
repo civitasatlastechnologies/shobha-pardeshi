@@ -3,7 +3,8 @@ import { getAdminSession } from "@/src/lib/custom-auth";
 
 export const maxDuration = 30;
 
-// Grok AI API route — admin-only. Supports:
+// Civi AI API route — admin-only (powered internally, branding: Civi AI).
+// Supports:
 //   mode: "chat"        — freeform admin chat
 //   mode: "describe"    — generate description from title + optional imageUrl
 //   mode: "suggest"     — suggest press release summary from title
@@ -27,8 +28,8 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.GROK_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json({ error: "GROK_API_KEY not configured" }, { status: 501 });
+  if (!apiKey || apiKey.trim() === "") {
+    return NextResponse.json({ error: "Civi AI is not configured on this server. Please contact the administrator." }, { status: 501 });
   }
 
   let body: { mode?: string; message?: string; title?: string; imageUrl?: string; messages?: { role: string; content: string }[] };
@@ -86,9 +87,20 @@ Provide: 1) English caption, 2) Marathi caption.`;
     });
 
     if (!res.ok) {
-      const err = await res.text();
-      console.error("Grok API error:", err);
-      return NextResponse.json({ error: "AI request failed" }, { status: 502 });
+      const errText = await res.text();
+      console.error("Civi AI error:", errText);
+      let userMsg = "Civi AI request failed. Please try again.";
+      try {
+        const errJson = JSON.parse(errText) as { error?: string };
+        if (errJson.error?.toLowerCase().includes("api key") || res.status === 401) {
+          userMsg = "Civi AI authentication failed. Please check the API key configuration.";
+        } else if (res.status === 429) {
+          userMsg = "Civi AI is busy right now. Please wait a moment and try again.";
+        } else if (res.status >= 500) {
+          userMsg = "Civi AI service is temporarily unavailable. Please try again shortly.";
+        }
+      } catch { /* ignore json parse errors */ }
+      return NextResponse.json({ error: userMsg }, { status: 502 });
     }
 
     const data = await res.json() as {
@@ -97,7 +109,7 @@ Provide: 1) English caption, 2) Marathi caption.`;
     const reply = data.choices?.[0]?.message?.content ?? "";
     return NextResponse.json({ reply });
   } catch (err) {
-    console.error("Grok fetch error:", err);
-    return NextResponse.json({ error: "AI service unavailable" }, { status: 503 });
+    console.error("Civi AI fetch error:", err);
+    return NextResponse.json({ error: "Civi AI service unavailable. Please check your connection." }, { status: 503 });
   }
 }

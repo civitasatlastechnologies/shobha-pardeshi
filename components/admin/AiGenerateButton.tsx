@@ -15,7 +15,7 @@ export default function AiGenerateButton({
   title,
   imageUrl,
   onResult,
-  label = "✨ AI Generate",
+  label = "✨ Civi AI Generate",
 }: AiGenerateButtonProps) {
   const [loading, setLoading] = useState(false);
 
