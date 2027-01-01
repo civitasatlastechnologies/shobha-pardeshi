@@ -154,4 +154,7 @@ export default async function AdminDashboardPage({
           Use the <span className="text-saffron font-semibold">✨ Civi AI Generate</span> buttons inside each content form.
         </p>
       </div>
+    </div>
+  );
+}
 
