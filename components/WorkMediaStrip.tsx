@@ -73,7 +73,7 @@ export default function WorkMediaStrip({ media, locale, swipeHint }: Props) {
       <div
         ref={scrollRef}
         onScroll={onScroll}
-        className="snap-x snap-mandatory overflow-x-auto scroll-smooth px-[calc(50%_-_min(41vw,280px))] py-2"
+        className="snap-x snap-mandatory overflow-x-auto scroll-smooth px-[calc(50%_-_min(46vw,430px))] py-2"
         style={{ scrollbarWidth: "none" }}
       >
         <div className="flex items-stretch gap-4">
@@ -83,7 +83,7 @@ export default function WorkMediaStrip({ media, locale, swipeHint }: Props) {
               ref={(el) => {
                 cardRefs.current[idx] = el;
               }}
-              className="w-[82vw] shrink-0 snap-center sm:w-[560px]"
+              className="w-[92vw] shrink-0 snap-center sm:w-[860px]"
             >
               <div
                 className="relative overflow-hidden rounded-2xl"
@@ -112,13 +112,13 @@ export default function WorkMediaStrip({ media, locale, swipeHint }: Props) {
                     alt={caption(item, locale)}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 640px) 82vw, 560px"
+                    sizes="(max-width: 640px) 92vw, 860px"
                   />
                 )}
               </div>
 
               {caption(item, locale) && (
-                <p className="mt-3 text-center text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-3 text-center text-base leading-relaxed text-[var(--text-secondary)]">
                   {caption(item, locale)}
                 </p>
               )}

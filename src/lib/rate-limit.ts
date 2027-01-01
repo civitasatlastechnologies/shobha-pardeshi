@@ -1,7 +1,7 @@
 /**
  * In-memory rate limiter for the admin login endpoint.
- * Tracks failed attempts per IP. After 5 failures within 15 min,
- * the IP is locked out for 30 minutes.
+ * Tracks failed attempts per IP. After 10 failures within 15 min,
+ * the IP waits 10 minutes before trying again.
  *
  * Works in both Node runtime (API routes) and Edge (middleware).
  * On Vercel serverless, each function instance has its own store —
@@ -16,9 +16,9 @@ interface Attempt {
 
 const store = new Map<string, Attempt>();
 
-const MAX_ATTEMPTS = 5;
+const MAX_ATTEMPTS = 10;
 const WINDOW_MS = 15 * 60 * 1000;   // 15 minutes
-const LOCKOUT_MS = 30 * 60 * 1000;  // 30 minutes
+const LOCKOUT_MS = 10 * 60 * 1000;  // 10 minutes
 
 export interface RateLimitResult {
   allowed: boolean;

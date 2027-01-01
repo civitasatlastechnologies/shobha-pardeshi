@@ -87,7 +87,7 @@ export default function FeaturedCarousel({ items, locale = "en" }: Props) {
     <div className="relative w-full overflow-hidden select-none">
       {/* Carousel viewport */}
       <div
-        className="relative z-10 flex h-[300px] items-center justify-center sm:h-[380px] md:h-[460px]"
+        className="relative z-10 flex h-[340px] items-center justify-center sm:h-[460px] md:h-[560px] lg:h-[620px]"
         tabIndex={0}
         role="group"
         aria-roledescription="carousel"
@@ -137,14 +137,14 @@ export default function FeaturedCarousel({ items, locale = "en" }: Props) {
                 transform: isCenter
                   ? "translateX(0%) scale(1)"
                   : isLeft
-                  ? "translateX(-68%) scale(0.82)"
+                  ? "translateX(-72%) scale(0.85)"
                   : isRight
-                  ? "translateX(68%) scale(0.82)"
+                  ? "translateX(72%) scale(0.85)"
                   : "translateX(0%) scale(0.7)",
-                opacity: isCenter ? 1 : 0.5,
+                opacity: isCenter ? 1 : 0.55,
                 zIndex: isCenter ? 20 : 10,
                 cursor: isCenter ? "default" : "pointer",
-                width: "min(72vw, 640px)",
+                width: "min(86vw, 860px)",
               }}
             >
               <div
@@ -174,7 +174,7 @@ export default function FeaturedCarousel({ items, locale = "en" }: Props) {
                     onPlay={isCenter ? () => setVideoPlaying(true) : undefined}
                     onPause={isCenter ? () => setVideoPlaying(false) : undefined}
                     onEnded={isCenter ? () => setVideoPlaying(false) : undefined}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full bg-black object-contain"
                     style={{ display: "block" }}
                   />
                 ) : (
@@ -183,7 +183,7 @@ export default function FeaturedCarousel({ items, locale = "en" }: Props) {
                     alt={caption(item)}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 768px) 90vw, 640px"
+                    sizes="(max-width: 768px) 95vw, 860px"
                     priority={isCenter}
                   />
                 )}
@@ -191,7 +191,7 @@ export default function FeaturedCarousel({ items, locale = "en" }: Props) {
 
               {/* Caption — only on center card */}
               {isCenter && caption(item) && (
-                <p className="mt-3 text-center text-sm text-[var(--text-secondary)] line-clamp-1">
+                <p className="mt-3 text-center text-base text-[var(--text-secondary)] line-clamp-1">
                   {caption(item)}
                 </p>
               )}

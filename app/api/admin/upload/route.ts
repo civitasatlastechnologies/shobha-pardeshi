@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const declaredLength = Number(request.headers.get("content-length") ?? "0");
   if (declaredLength > MAX_UPLOAD_BYTES) {
     return NextResponse.json(
-      { error: "File exceeds the 10MB upload limit" },
+      { error: "File exceeds the 50MB upload limit" },
       { status: 413 },
     );
   }
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
 
   if (file.size > MAX_UPLOAD_BYTES) {
     return NextResponse.json(
-      { error: "File exceeds the 10MB upload limit" },
+      { error: "File exceeds the 50MB upload limit" },
       { status: 413 },
     );
   }

@@ -27,6 +27,7 @@ type PendingFile = {
   preview: string;
   type: "PHOTO" | "VIDEO";
   error: string | null;
+  progress: number; // 0-100 upload progress
 };
 
 type Props = {
@@ -44,6 +45,7 @@ export default function WorkMediaManager({ media, labels }: Props) {
   const [entries, setEntries] = useState<ManagedMedia[]>(media);
   const [pending, setPending] = useState<PendingFile[]>([]);
   const [busyKey, setBusyKey] = useState<string | null>(null);
+  const [uploadingAll, setUploadingAll] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   function serialize(list: ManagedMedia[]): string {
@@ -71,9 +73,44 @@ export default function WorkMediaManager({ media, labels }: Props) {
         file.size > MAX_UPLOAD_BYTES
           ? `${file.name} — max ${MAX_UPLOAD_BYTES / 1024 / 1024}MB`
           : null,
+      progress: 0,
     }));
     setPending((prev) => [...prev, ...next]);
     event.target.value = "";
+  }
+
+  function setPendingProgress(key: string, progress: number) {
+    setPending((prev) =>
+      prev.map((entry) => (entry.key === key ? { ...entry, progress } : entry)),
+    );
+  }
+
+  // XHR upload so the browser can report real upload progress per file —
+  // fetch() cannot, which made multi-file uploads look frozen.
+  function uploadWithProgress(item: PendingFile): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", "/api/admin/upload");
+      xhr.upload.addEventListener("progress", (event) => {
+        if (event.lengthComputable) {
+          setPendingProgress(item.key, Math.round((event.loaded / event.total) * 100));
+        }
+      });
+      xhr.addEventListener("load", () => {
+        try {
+          const data = JSON.parse(xhr.responseText) as { url?: string; error?: string };
+          if (xhr.status >= 200 && xhr.status < 300 && data.url) resolve(data.url);
+          else reject(new Error(data.error ?? "upload failed"));
+        } catch {
+          reject(new Error("upload failed"));
+        }
+      });
+      xhr.addEventListener("error", () => reject(new Error("network error")));
+      xhr.addEventListener("abort", () => reject(new Error("aborted")));
+      const body = new FormData();
+      body.append("file", item.file);
+      xhr.send(body);
+    });
   }
 
   async function uploadOne(item: PendingFile) {
@@ -81,35 +118,42 @@ export default function WorkMediaManager({ media, labels }: Props) {
     setBusyKey(item.key);
     setError(null);
     try {
-      const body = new FormData();
-      body.append("file", item.file);
-      const res = await fetch("/api/admin/upload", { method: "POST", body });
-      const data = await res.json() as { url?: string; error?: string };
-      if (!res.ok || !data.url) {
-        setError(data.error ?? t("uploadFailed"));
-        return;
-      }
+      const url = await uploadWithProgress(item);
       setEntries((prev) => [
         ...prev,
         {
           type: item.type,
-          url: data.url as string,
+          url,
           captionEn: "",
           captionMr: "",
         },
       ]);
       setPending((prev) => prev.filter((entry) => entry.key !== item.key));
       URL.revokeObjectURL(item.preview);
-    } catch {
-      setError(t("uploadFailed"));
+    } catch (err) {
+      setError(err instanceof Error && err.message !== "upload failed" && err.message !== "network error" && err.message !== "aborted" ? err.message : t("uploadFailed"));
     } finally {
       setBusyKey(null);
     }
   }
 
   async function uploadAll() {
-    for (const item of pending) {
-      if (item.file.size <= MAX_UPLOAD_BYTES) await uploadOne(item);
+    const queue = pending.filter((item) => item.file.size <= MAX_UPLOAD_BYTES);
+    if (queue.length === 0) return;
+    setUploadingAll(true);
+    try {
+      // Upload up to 3 files in parallel — dramatically faster for multi-select.
+      const concurrency = 3;
+      let cursor = 0;
+      const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+        while (cursor < queue.length) {
+          const item = queue[cursor++];
+          await uploadOne(item);
+        }
+      });
+      await Promise.all(workers);
+    } finally {
+      setUploadingAll(false);
     }
   }
 
@@ -162,10 +206,10 @@ export default function WorkMediaManager({ media, labels }: Props) {
             type="button"
             size="sm"
             onClick={uploadAll}
-            disabled={busyKey !== null}
+            disabled={busyKey !== null || uploadingAll}
             className="saffron-gradient h-auto px-4 py-1.5 text-xs font-semibold text-white"
           >
-            {busyKey !== null ? t("uploadingMedia") : t("uploadAll")}
+            {uploadingAll || busyKey !== null ? t("uploadingMedia") : t("uploadAll")}
           </Button>
         )}
       </div>
@@ -207,6 +251,19 @@ export default function WorkMediaManager({ media, labels }: Props) {
                 </p>
                 {item.error && (
                   <p className="mt-1 text-xs text-red-300">❌ {item.error}</p>
+                )}
+                {item.progress > 0 && !item.error && (
+                  <div className="mt-2">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                      <div
+                        className="h-full rounded-full bg-saffron transition-[width] duration-150"
+                        style={{ width: `${item.progress}%` }}
+                      />
+                    </div>
+                    <p className="mt-1 text-[10px] text-saffron">
+                      {item.progress}%{busyKey === item.key ? ` · ${t("uploadingMedia")}` : ""}
+                    </p>
+                  </div>
                 )}
                 <div className="mt-2 flex gap-2">
                   <Button
