@@ -117,7 +117,7 @@ export default async function GalleryPage({
             >
               <FloatingBackground />
 
-              <AnimatedSection className="relative z-10 w-full max-w-5xl">
+              <AnimatedSection className="relative z-10 mx-auto w-full max-w-5xl text-center">
                 {/* Work header — single compact line */}
                 <div className="mb-5 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1.5 text-center">
                   <span className="text-sm font-semibold uppercase tracking-[0.25em] text-gold sm:text-base">
