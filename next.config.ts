@@ -6,6 +6,7 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const nextConfig: NextConfig = {
   // ── Image remote patterns ──────────────────────────────────────────────────
   images: {
+    qualities: [95, 100],
     remotePatterns: [
       // Cloudinary CDN — the main upload target
       { protocol: "https", hostname: "res.cloudinary.com" },
