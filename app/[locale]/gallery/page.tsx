@@ -73,7 +73,7 @@ export default async function GalleryPage({
   return (
     <>
       {/* Page heading */}
-      <section className="bjp-bg relative overflow-hidden px-4 pt-16 pb-8">
+      <section className="bjp-bg relative overflow-hidden px-4 pt-12 pb-4">
         <FloatingBackground />
         <div className="relative z-10">
           <SectionHeading
@@ -113,27 +113,27 @@ export default async function GalleryPage({
             <section
               key={work.id}
               id={`work-${work.id}`}
-              className="bjp-bg relative flex min-h-[calc(100vh-8rem)] snap-start flex-col items-center justify-center overflow-hidden px-4 py-16"
+              className="bjp-bg relative overflow-hidden px-4 py-6 sm:py-8"
             >
               <FloatingBackground />
 
               <AnimatedSection className="relative z-10 w-full max-w-5xl">
                 {/* Work header — single compact line */}
-                <div className="mb-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
-                  <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+                <div className="mb-5 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1.5 text-center">
+                  <span className="text-sm font-semibold uppercase tracking-[0.25em] text-gold sm:text-base">
                     {isMr ? `काम ${index + 1}` : `Work ${index + 1}`}
                   </span>
                   <span className="text-gold/40">·</span>
-                  <h2 className="text-lg font-bold tracking-tight text-saffron sm:text-xl">
+                  <h2 className="text-2xl font-bold tracking-tight text-saffron sm:text-3xl md:text-4xl">
                     {isMr ? work.titleMr : work.titleEn}
                   </h2>
                   {dateLabel && (
                     <>
                       <span className="text-gold/40">·</span>
-                      <span className="text-xs font-medium text-gold">🗓 {dateLabel}</span>
+                      <span className="text-sm font-medium text-gold sm:text-base">🗓 {dateLabel}</span>
                     </>
                   )}
-                  <span className="rounded-full border border-saffron/30 bg-saffron/10 px-2.5 py-0.5 text-xs font-semibold text-saffron">
+                  <span className="rounded-full border border-saffron/30 bg-saffron/10 px-3 py-0.5 text-sm font-semibold text-saffron sm:text-base">
                     {isMr
                       ? `${media.length} मीडिया`
                       : `${media.length} ${media.length === 1 ? "media item" : "media items"}`}
@@ -141,7 +141,7 @@ export default async function GalleryPage({
                 </div>
 
                 {caption && (
-                  <p className="mx-auto mb-4 max-w-2xl text-center text-sm italic text-[var(--text-secondary)]">
+                  <p className="mx-auto mb-5 max-w-2xl text-center text-base italic text-[var(--text-secondary)] sm:text-lg">
                     {caption}
                   </p>
                 )}

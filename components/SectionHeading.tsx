@@ -17,7 +17,7 @@ export default function SectionHeading({
         align === "center" ? "text-center" : "text-left"
       }`}
     >
-      <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+      <h2 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl">
         {title}
       </h2>
       <div
@@ -28,7 +28,7 @@ export default function SectionHeading({
         <div className="h-1 w-4 rounded-full green-gradient" />
       </div>
       {subtitle ? (
-        <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
+        <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg md:text-xl">
           {subtitle}
         </p>
       ) : null}
