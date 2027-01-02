@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
+import TestimonialMediaUpload from "@/components/admin/TestimonialMediaUpload";
 
 export const dynamic = "force-dynamic";
 
@@ -99,27 +100,11 @@ function TestimonialFields({ locale, labels, testimonial }: TestimonialFieldsPro
           <Label htmlFor={`visible-${suffix}`}>{t("visible")}</Label>
         </div>
       </div>
-      <div className="space-y-1">
-        <Label htmlFor={`mediaUrl-${suffix}`}>Media URL (photo or video)</Label>
-        <Input
-          id={`mediaUrl-${suffix}`}
-          name="mediaUrl"
-          defaultValue={testimonial?.mediaUrl ?? ''}
-        />
-      </div>
-      <div className="space-y-1">
-        <Label htmlFor={`mediaType-${suffix}`}>Media Type</Label>
-        <select
-          id={`mediaType-${suffix}`}
-          name="mediaType"
-          defaultValue={testimonial?.mediaType ?? ''}
-          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background"
-        >
-          <option value="">None</option>
-          <option value="Photo">Photo</option>
-          <option value="Video">Video</option>
-        </select>
-      </div>
+      <TestimonialMediaUpload
+        defaultUrl={testimonial?.mediaUrl ?? ""}
+        defaultType={testimonial?.mediaType ?? ""}
+        suffix={suffix}
+      />
     </div>
   );
 }
