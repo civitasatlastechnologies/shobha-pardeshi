@@ -3,6 +3,7 @@
     "siteName": "Shobha Sunil Pardeshi",
     "home": "Home",
     "gallery": "Works",
+    "testimonials": "Testimonials",
     "journey": "Journey",
     "press": "Press Releases",
     "contact": "Contact",
@@ -41,6 +42,8 @@
     "contactSubtitle": "Reach the ward office on WhatsApp — no forms, just a direct message.",
     "adminTitle": "Admin",
     "adminSubtitle": "Content management area for the website administrator.",
+    "testimonialsTitle": "Testimonials",
+    "testimonialsSubtitle": "Feedback from the people of Ward 13 and Talegaon Dabhade.",
     "placeholder": "Content coming soon. — PLACEHOLDER"
   },
   "worksGallery": {

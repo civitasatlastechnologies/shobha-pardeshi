@@ -29,6 +29,8 @@ type TestimonialFieldsProps = {
     quoteMr: string;
     order: number;
     visible: boolean;
+    mediaUrl?: string | null;
+    mediaType?: string | null;
   };
 };
 
@@ -97,6 +99,27 @@ function TestimonialFields({ locale, labels, testimonial }: TestimonialFieldsPro
           <Label htmlFor={`visible-${suffix}`}>{t("visible")}</Label>
         </div>
       </div>
+      <div className="space-y-1">
+        <Label htmlFor={`mediaUrl-${suffix}`}>Media URL (photo or video)</Label>
+        <Input
+          id={`mediaUrl-${suffix}`}
+          name="mediaUrl"
+          defaultValue={testimonial?.mediaUrl ?? ''}
+        />
+      </div>
+      <div className="space-y-1">
+        <Label htmlFor={`mediaType-${suffix}`}>Media Type</Label>
+        <select
+          id={`mediaType-${suffix}`}
+          name="mediaType"
+          defaultValue={testimonial?.mediaType ?? ''}
+          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background"
+        >
+          <option value="">None</option>
+          <option value="Photo">Photo</option>
+          <option value="Video">Video</option>
+        </select>
+      </div>
     </div>
   );
 }
@@ -164,8 +187,7 @@ export default async function AdminTestimonialsPage({
                 locale={locale}
                 labels={labels}
                 testimonial={testimonial}
-              />
-              <Button type="submit">{t("update")}</Button>
+              />              <Button type="submit">{t("update")}</Button>
             </form>
             <form action={deleteTestimonial}>
               <input type="hidden" name="locale" value={locale} />

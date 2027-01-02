@@ -70,6 +70,7 @@ async function run(
   revalidatePath(`/${locale}/journey`);
   revalidatePath(`/${locale}/contact`);
   revalidatePath(`/${locale}/press`);
+  revalidatePath(`/${locale}/testimonials`);
   revalidatePath(`/${locale}/admin/${adminPath}`);
   redirect(back("?saved=1"));
 }
@@ -155,6 +156,8 @@ export async function createTestimonial(formData: FormData) {
         quoteMr: field(formData, "quoteMr"),
         order: numberField(formData, "order"),
         visible: boolField(formData, "visible"),
+        mediaUrl: optionalField(formData, "mediaUrl"),
+        mediaType: optionalField(formData, "mediaType"),
       },
     });
   });
@@ -173,6 +176,8 @@ export async function updateTestimonial(formData: FormData) {
         quoteMr: field(formData, "quoteMr"),
         order: numberField(formData, "order"),
         visible: boolField(formData, "visible"),
+        mediaUrl: optionalField(formData, "mediaUrl"),
+        mediaType: optionalField(formData, "mediaType"),
       },
     });
   });

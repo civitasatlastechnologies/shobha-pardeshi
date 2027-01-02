@@ -9,6 +9,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 const NAV_ITEMS = [
   { href: "/", key: "home" },
   { href: "/gallery", key: "gallery" },
+  { href: "/testimonials", key: "testimonials" },
   { href: "/journey", key: "journey" },
   { href: "/press", key: "press" },
   { href: "/contact", key: "contact" },

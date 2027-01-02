@@ -70,6 +70,8 @@ export interface TestimonialData {
   quoteMr: string;
   visible: boolean;
   order: number;
+  mediaUrl?: string | null;
+  mediaType?: string | null;
 }
 
 const currentRolesEn =
@@ -403,6 +405,8 @@ export const fallbackTestimonials: TestimonialData[] = [
       "आमच्या गल्लीतील पाण्याची समस्या सोडवेपर्यंत त्यांनी स्वतः पाठपुरावा केला. कार्यालयात कधीही संपर्क करता येतो.",
     visible: true,
     order: 1,
+    mediaUrl: null,
+    mediaType: null,
   },
   {
     id: "testimonial-2",
@@ -414,6 +418,8 @@ export const fallbackTestimonials: TestimonialData[] = [
       "माझी वृद्धापेतनाची कागदपत्रे महिन्यांची अडकून होती. त्यांनी कार्यालयात माझ्यासोबत बसून पूर्ण करून दिली.",
     visible: true,
     order: 2,
+    mediaUrl: null,
+    mediaType: null,
   },
   {
     id: "testimonial-3",
@@ -425,6 +431,8 @@ export const fallbackTestimonials: TestimonialData[] = [
       "आमच्या रस्त्यावरील दिवे एका हंगामात पूर्ण बंद होते. कार्यालयात एक तक्रार केली आणि दिवे बदलण्यात आले.",
     visible: true,
     order: 3,
+    mediaUrl: null,
+    mediaType: null,
   },
 ];
 

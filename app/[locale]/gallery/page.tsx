@@ -39,8 +39,8 @@ function optimizeCloudinaryUrl(url: string): string {
   if (!url || !url.includes("res.cloudinary.com")) return url;
   // Insert f_auto,q_auto into the upload path if not already there
   return url.replace(
-    /\/upload\/((?!f_auto|q_auto)[^/]+\/)?/,
-    "/upload/f_auto,q_auto/$1",
+    /\/upload\/((?!f_auto|q_100)[^/]+\/)?/,
+    "/upload/f_auto,q_100/$1",
   );
 }
 

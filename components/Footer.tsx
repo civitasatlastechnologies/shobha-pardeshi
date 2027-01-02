@@ -6,6 +6,7 @@ import { getSetting } from "@/src/lib/content";
 const FOOTER_LINKS = [
   { href: "/", key: "home" },
   { href: "/gallery", key: "gallery" },
+  { href: "/testimonials", key: "testimonials" },
   { href: "/journey", key: "journey" },
   { href: "/press", key: "press" },
   { href: "/contact", key: "contact" },

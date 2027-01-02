@@ -3,6 +3,7 @@
     "siteName": "शोभा सुनील परदेशी",
     "home": "मुख्यपृष्ठ",
     "gallery": "कामे",
+    "testimonials": "अभिप्राय",
     "journey": "प्रवास",
     "press": "प्रेस प्रकाशने",
     "contact": "संपर्क",
@@ -41,6 +42,8 @@
     "contactSubtitle": "प्रभाग कार्यालयाशी व्हॉट्सअ‍ॅपवर थेट संपर्क करा.",
     "adminTitle": "प्रशासन",
     "adminSubtitle": "संकेतस्थळाच्या प्रशासकासाठी मजकूर व्यवस्थापन विभाग.",
+    "testimonialsTitle": "अभिप्राय",
+    "testimonialsSubtitle": "प्रभाग क्र. १३ आणि तळेगाव दाभाडेतील नागरिकांचे अभिप्राय.",
     "placeholder": "सद्यस्थितीत मजकूर येथे येईल. — PLACEHOLDER"
   },
   "worksGallery": {

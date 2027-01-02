@@ -99,13 +99,15 @@ model ContactSubmission {
 }
 
 model Testimonial {
-  id      String  @id @default(cuid())
-  nameEn  String
-  nameMr  String
-  quoteEn String
-  quoteMr String
-  visible Boolean @default(true)
-  order   Int     @default(0)
+  id        String  @id @default(cuid())
+  nameEn    String
+  nameMr    String
+  quoteEn   String
+  quoteMr   String
+  visible   Boolean @default(true)
+  order     Int     @default(0)
+  mediaUrl  String?
+  mediaType String?
 }
 
 model PressRelease {

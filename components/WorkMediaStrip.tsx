@@ -115,7 +115,7 @@ export default function WorkMediaStrip({ media, locale, swipeHint, priority = fa
                     className="object-cover"
                     sizes="(max-width: 768px) 95vw, 860px"
                     priority={priority && idx === 0}
-                    quality={85}
+                    quality={100}
                   />
                 )}
               </div>
