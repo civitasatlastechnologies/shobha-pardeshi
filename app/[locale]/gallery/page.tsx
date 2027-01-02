@@ -118,50 +118,33 @@ export default async function GalleryPage({
               <FloatingBackground />
 
               <AnimatedSection className="relative z-10 w-full max-w-5xl">
-                {/* Work header block */}
-                <div className="mb-8 text-center">
-                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+                {/* Work header — single compact line */}
+                <div className="mb-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+                  <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
                     {isMr ? `काम ${index + 1}` : `Work ${index + 1}`}
-                  </p>
-
-                  <div className="mt-3 flex items-center justify-center gap-3">
-                    <span aria-hidden className="h-px w-12 bg-gradient-to-r from-transparent to-saffron/60" />
-                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-saffron" />
-                    <span aria-hidden className="h-px w-12 bg-gradient-to-l from-transparent to-saffron/60" />
-                  </div>
-
-                  <h2 className="mt-4 text-3xl font-bold tracking-tight text-saffron sm:text-4xl">
+                  </span>
+                  <span className="text-gold/40">·</span>
+                  <h2 className="text-lg font-bold tracking-tight text-saffron sm:text-xl">
                     {isMr ? work.titleMr : work.titleEn}
                   </h2>
-
                   {dateLabel && (
-                    <p className="mt-2 text-sm font-medium uppercase tracking-[0.2em] text-gold">
-                      🗓 {dateLabel}
-                    </p>
+                    <>
+                      <span className="text-gold/40">·</span>
+                      <span className="text-xs font-medium text-gold">🗓 {dateLabel}</span>
+                    </>
                   )}
-
-                  {caption && (
-                    <p className="mx-auto mt-3 max-w-2xl text-base italic text-[var(--text-secondary)]">
-                      {caption}
-                    </p>
-                  )}
-
-                  {description && (
-                    <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {description}
-                    </p>
-                  )}
-
-                  <div className="mt-4 flex items-center justify-center gap-2">
-                    <span className="rounded-full border border-saffron/30 bg-saffron/10 px-3 py-1 text-xs font-semibold text-saffron">
-                      {isMr
-                        ? `${media.length} मीडिया`
-                        : `${media.length} ${media.length === 1 ? "media item" : "media items"}`}
-                    </span>
-                  </div>
-
-                  <div aria-hidden className="mx-auto mt-5 h-0.5 w-24 rounded-full bg-gradient-to-r from-saffron via-gold to-bjpgreen" />
+                  <span className="rounded-full border border-saffron/30 bg-saffron/10 px-2.5 py-0.5 text-xs font-semibold text-saffron">
+                    {isMr
+                      ? `${media.length} मीडिया`
+                      : `${media.length} ${media.length === 1 ? "media item" : "media items"}`}
+                  </span>
                 </div>
+
+                {caption && (
+                  <p className="mx-auto mb-4 max-w-2xl text-center text-sm italic text-[var(--text-secondary)]">
+                    {caption}
+                  </p>
+                )}
 
                 {/* Instagram-style media strip */}
                 {media.length > 0 && (
@@ -231,16 +214,11 @@ export default async function GalleryPage({
                 </div>
               )}
 
-              <p className="mt-3 rounded-lg border border-gold/20 bg-gold/5 px-3 py-2 text-xs text-[var(--text-secondary)]">
-                {isMr
-                  ? "Instagram embed काही ब्राउझर्समध्ये कार्य करत नाही. थेट प्रोफाइल पाहण्यासाठी वरील बटण वापरा."
-                  : "Instagram embeds may not load in browsers with strict cookie settings. Use the button above to view her profile directly."}
-              </p>
             </GlassCard>
           </AnimatedSection>
 
           {/* ── Social quick-links bar ── */}
-          <AnimatedSection>
+          <AnimatedSection className="mt-6">
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a
                 href={isPlaceholderUrl(socialFacebook) ? "https://www.facebook.com/shoba.pardeshi" : socialFacebook}
